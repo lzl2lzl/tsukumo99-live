@@ -278,6 +278,7 @@ function showProfile(m){
 /* interaction: tap = roll / re-roll · drag right to roll · drag left from a result to reset */
 var KLEFT=9,KRIGHT=200-74-9;
 function resetToStart(){
+  if(window.DiZPlayInteractionSound)window.DiZPlayInteractionSound('violet');
   clearInterval(ki);phase='off';toggle.setAttribute('aria-checked','false');
   knob.style.transition='left .5s cubic-bezier(.7,0,.2,1),background .4s';
   knob.style.left=KLEFT+'px';knob.style.background='var(--hot)';setKnobPips(5);
@@ -338,6 +339,6 @@ cheer.addEventListener("pointerdown",function(e){var r=cheer.getBoundingClientRe
 cheer.addEventListener("pointermove",function(e){if(!drag)return;if(Math.abs(e.movementX)+Math.abs(e.movementY)>1)drag.moved=true;var w=cheer.offsetWidth,h=cheer.offsetHeight;var nx=Math.max(4,Math.min(innerWidth-w-4,e.clientX-drag.dx)),ny=Math.max(4,Math.min(innerHeight-h-4,e.clientY-drag.dy));cheer.style.left=nx+"px";cheer.style.top=ny+"px";cheer.style.right="auto";cheer.style.bottom="auto";});
 cheer.addEventListener("pointerup",function(){if(drag&&!drag.moved)wave();drag=null;});
 </script>
-<script src="page-transition.js?v=20260831e"></script>
+<script src="page-transition.js?v=20260831f"></script>
 </body>
 </html>
