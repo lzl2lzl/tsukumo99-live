@@ -49,12 +49,21 @@
     bubble:{src:"assets/audio/grape-nectar/bubble-grain.wav",volume:.8},
     violet:{src:"assets/audio/grape-nectar/violet-pad.wav",volume:.92}
   };
+  var muteStorageKey="tsukumo99.site.muted";
+  var interactionMuted=false;
+  try{interactionMuted=localStorage.getItem(muteStorageKey)==="1";}catch(error){}
   var activeSound=null;
   function rewindSound(audio){
     try{audio.pause();}catch(error){}
     try{if(audio.readyState>0)audio.currentTime=0;}catch(error){}
   }
+  function stopInteractionSound(){
+    if(!activeSound)return;
+    rewindSound(activeSound);
+    activeSound=null;
+  }
   window.DiZPlayInteractionSound=function(name){
+    if(interactionMuted)return;
     try{
       var layer=interactionSoundLayers[name];
       if(!layer.audio){
@@ -70,10 +79,49 @@
     }catch(error){}
   };
   document.addEventListener("visibilitychange",function(){
-    if(!document.hidden||!activeSound)return;
-    rewindSound(activeSound);
-    activeSound=null;
+    if(document.hidden)stopInteractionSound();
   });
+
+  (function initMuteButton(){
+    var burger=document.querySelector(".topbar #burger");
+    if(!burger)return;
+    var labels={
+      cn:{label:"静音音效",on:"有声",off:"静音"},
+      jp:{label:"効果音をミュート",on:"音あり",off:"消音"},
+      en:{label:"Mute sound effects",on:"SOUND",off:"MUTED"}
+    };
+    var button=document.createElement("button");
+    button.type="button";
+    button.className="sound-toggle";
+
+    function renderMuteButton(){
+      var language=window.DiZLanguage?window.DiZLanguage.get():window.DiZLang;
+      var copy=labels[language]||labels.cn;
+      button.textContent=interactionMuted?copy.off:copy.on;
+      button.setAttribute("aria-label",copy.label);
+      button.setAttribute("aria-pressed",String(interactionMuted));
+    }
+    function setMuted(muted){
+      interactionMuted=muted;
+      if(muted)stopInteractionSound();
+      renderMuteButton();
+    }
+
+    renderMuteButton();
+    burger.before(button);
+    button.addEventListener("click",function(){
+      setMuted(!interactionMuted);
+      try{localStorage.setItem(muteStorageKey,interactionMuted?"1":"0");}catch(error){}
+    });
+    document.addEventListener("dizlanguagechange",renderMuteButton);
+    window.addEventListener("storage",function(event){
+      if(event.key===muteStorageKey||event.key===null)setMuted(event.newValue==="1");
+    });
+    window.addEventListener("pageshow",function(event){
+      if(!event.persisted)return;
+      try{setMuted(localStorage.getItem(muteStorageKey)==="1");}catch(error){}
+    });
+  })();
 
   // Utsugi plays three quiet taps, then one louder tap.
   (function initCheerSounds(){
@@ -93,6 +141,7 @@
     };
 
     function playCheerSound(){
+      if(interactionMuted)return;
       var now=Date.now();
       if(now-lastTap>2400)soundStep=0;
       lastTap=now;

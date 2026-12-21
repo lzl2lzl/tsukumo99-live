@@ -2,6 +2,21 @@
 
 .tsu-mark{width:150px;height:auto;color:var(--paper);opacity:.85;}
 
+.sound-toggle{
+  flex:0 0 3.5rem;
+  width:3.5rem;
+  min-height:44px;
+  padding:0 .25rem;
+  border:1px solid rgba(255,244,247,.28);
+  background:var(--ink);
+  color:var(--paper);
+  font:700 .6rem/1 var(--mono);
+  letter-spacing:.04em;
+  white-space:nowrap;
+}
+.sound-toggle:hover,.sound-toggle[aria-pressed="true"]{border-color:var(--pink);color:var(--pink);}
+.sound-toggle:focus-visible{outline:2px solid var(--paper);outline-offset:3px;}
+
 .qtybox,.qtybox button{touch-action:manipulation;}
 .qtybox button{-webkit-user-select:none;user-select:none;}
 
