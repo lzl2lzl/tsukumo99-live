@@ -46,8 +46,7 @@
   // Share the LIVE tap samples between the profile switch and Utsugi.
   var interactionSoundLayers={
     core:{src:"assets/audio/grape-nectar/main-core.wav",volume:.68},
-    bubble:{src:"assets/audio/grape-nectar/bubble-grain.wav",volume:.8},
-    violet:{src:"assets/audio/grape-nectar/violet-pad.wav",volume:.92}
+    bubble:{src:"assets/audio/grape-nectar/bubble-grain.wav",volume:.8}
   };
   var activeSound=null;
   function rewindSound(audio){
@@ -75,13 +74,13 @@
     activeSound=null;
   });
 
-  // Deliberate taps on Utsugi cycle through the layers and restart after a pause.
+  // Utsugi plays three quiet taps, then one louder tap.
   (function initCheerSounds(){
     var cheer=document.getElementById("cheer");
     var originalWave=window.wave;
     if(!cheer||typeof originalWave!=="function")return;
 
-    var cheerLayers=["core","bubble","violet"];
+    var cheerLayers=["bubble","bubble","bubble","core"];
     var soundStep=0;
     var lastTap=0;
     var resetTimer=0;
