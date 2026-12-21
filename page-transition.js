@@ -1,15 +1,6 @@
 (function(){
   "use strict";
   var reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var arrival=false;
-  try{arrival=sessionStorage.getItem("diz-curtain-arrival")==="1";sessionStorage.removeItem("diz-curtain-arrival");}catch(error){}
-  function makeCurtain(){
-    var el=document.createElement("div");
-    el.className="page-curtain";
-    el.setAttribute("aria-hidden","true");
-    el.innerHTML='<svg class="page-curtain__wave" viewBox="0 0 100 20" preserveAspectRatio="none"><path d="M0 20 L0 12 Q 12.5 -2 25 8 T 50 8 T 75 8 T 100 8 L100 20 Z" fill="#ec0050"></path></svg><div class="page-curtain__body"></div>';
-    return el;
-  }
   function makeLoader(){
     var el=document.createElement("div");
     el.className="page-loader";
@@ -17,14 +8,7 @@
     el.innerHTML='<div class="page-loader__fx" aria-hidden="true"><span class="page-loader__beam b1"></span><span class="page-loader__beam b2"></span><span class="page-loader__beam b3"></span><span class="page-loader__glow"></span></div><svg class="page-loader__word" viewBox="70 -6 620 292" fill="none" aria-hidden="true"><g transform="translate(40,70)"><g transform="skewX(-13)" stroke="#fff4f7" stroke-width="46" stroke-linecap="butt" stroke-linejoin="miter" fill="none"><path class="page-loader__draw" pathLength="1" d="M104 194 L104 0 C224 0 258 58 258 97 C258 136 224 194 104 194"></path><path class="page-loader__draw" pathLength="1" d="M300 76 L300 194" style="animation-delay:.2s"></path><path class="page-loader__draw" pathLength="1" d="M356 18 L508 18 L366 194 L520 194" style="animation-delay:.35s"></path></g><rect class="page-loader__pop" x="262" y="30" width="46" height="46" transform="rotate(45 285 53) skewX(-13)" fill="#fff4f7" style="animation-delay:.55s"></rect><g class="page-loader__pop" transform="skewX(-13) rotate(12 512 -22)" fill="#fff4f7" style="animation-delay:.68s"><rect x="470" y="-64" width="84" height="84" rx="16" fill="none" stroke="#fff4f7" stroke-width="11"></rect><circle cx="491" cy="-43" r="8"></circle><circle cx="533" cy="-43" r="8"></circle><circle cx="512" cy="-22" r="8"></circle><circle cx="491" cy="-1" r="8"></circle><circle cx="533" cy="-1" r="8"></circle></g></g></svg><div class="page-loader__gate"><b>请复制链接，用浏览器打开</b><span>Copy the link &amp; open it in your browser</span></div>';
     return el;
   }
-  var curtain=makeCurtain();
-  document.body.prepend(curtain);
-
-  if(arrival){
-    curtain.style.transform="translate3d(0,-8%,0)";
-    requestAnimationFrame(function(){requestAnimationFrame(function(){curtain.style.transform="";curtain.classList.add("is-revealing");});});
-    window.setTimeout(function(){curtain.className="page-curtain";},reduce?220:540);
-  }else{
+  if(!window.frameElement?.classList.contains("site-page")){
     var loader=makeLoader();
     document.body.prepend(loader);
     window.setTimeout(function(){loader.classList.add("is-leaving");window.setTimeout(function(){loader.remove();},reduce?170:420);},reduce?80:800);
@@ -84,30 +68,78 @@
       }
     }
     var frame=null;
+    var sections=new Map();
+    var initialPath=location.pathname;
+    var initialTitle=document.title;
+    var initialLanguage=window.DiZLanguage.get();
+    var initialScroll=0;
+    var navigationId=0;
 
-    function showPage(url){
-      var next=document.createElement("iframe");
+    function showPage(url,push){
+      var request=++navigationId;
+      var language=url.searchParams.get("lang")||window.DiZLanguage.get();
+      var path=url.pathname;
+      var reusable=/\/(index|news|ticket|profile|shop)\.html$/.test(path);
+      var useInitial=reusable&&path===initialPath&&language===initialLanguage;
+      var next=useInitial?null:sections.get(path);
+      if(next&&next.contentWindow.DiZLanguage.get()!==language){
+        sections.delete(path);
+        if(next!==frame)next.remove();
+        next=null;
+      }
+
+      function activate(){
+        if(request!==navigationId)return;
+        if(push&&url.href!==location.href)history.pushState(null,"",url.href);
+        var page=next?next.contentDocument:document;
+        var view=next?next.contentWindow:window;
+        if(!frame)initialScroll=window.scrollY;
+        if(frame&&frame!==next){
+          if(sections.get(frame.dataset.path)===frame)frame.hidden=true;
+          else frame.remove();
+        }
+        frame=next;
+        document.body.classList.toggle("music-host",!!next);
+        document.body.classList.remove("menu-open");
+        if(next){
+          next.hidden=false;
+          document.title=next.title=page.title;
+          next.focus();
+        }else{
+          document.title=initialTitle;
+          window.scrollTo(0,initialScroll);
+        }
+        state.sound=page.querySelector(".sound-toggle");
+        state.language=view.DiZLanguage.get();
+        document.documentElement.lang=page.documentElement.lang;
+        state.render();
+        view.dispatchEvent(new view.Event("dizsectionshow"));
+      }
+
+      if(useInitial||next){
+        activate();
+        return;
+      }
+      next=document.createElement("iframe");
       next.className="site-page";
+      next.dataset.path=path;
+      next.hidden=true;
       next.title=document.title;
       next.src=url.href;
       next.onload=function(){
-        if(frame!==next)return;
-        var page=next.contentDocument;
-        if(!page||!next.contentWindow.DiZLanguage){
+        if(request!==navigationId){
+          next.remove();
+          return;
+        }
+        if(!next.contentWindow.DiZLanguage||!next.contentDocument.querySelector(".sound-toggle")){
+          next.remove();
           location.replace(url.href);
           return;
         }
-        document.title=next.title=page.title;
-        document.documentElement.lang=page.documentElement.lang;
-        next.focus();
+        if(reusable)sections.set(path,next);
+        activate();
       };
-      document.body.className="music-host";
-      // Leave the record and light beams mounted so their animations keep time.
-      for(var child of Array.from(document.body.children)){
-        if(child!==state.deck&&child!==state.lights)child.remove();
-      }
-      document.body.prepend(next);
-      frame=next;
+      document.body.append(next);
     }
     function navigate(href){
       var url=new URL(href,location.href);
@@ -116,11 +148,11 @@
         location.assign(url.href);
         return;
       }
-      if(url.href!==location.href)history.pushState(null,"",url.href);
-      showPage(url);
+      if(!frame)initialLanguage=window.DiZLanguage.get();
+      showPage(url,true);
     }
     window.addEventListener("popstate",function(){
-      if(frame&&frame.contentWindow.location.href!==location.href)showPage(new URL(location.href));
+      if(frame||location.pathname!==initialPath)showPage(new URL(location.href));
     });
     function update(){
       if(state.render)state.render();
@@ -178,8 +210,10 @@
     sound.className="sound-toggle";
     sound.innerHTML='<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h4l5-4v14l-5-4H3z"/><path class="muted" d="M16 9l6 6m0-6-6 6"/><path class="audible" d="M16 8q4 4 0 8m3-11q7 7 0 14"/></svg>';
     burger.before(sound);
-    player.sound=sound;
-    player.language=window.DiZLanguage.get();
+    if(!player.deck){
+      player.sound=sound;
+      player.language=window.DiZLanguage.get();
+    }
     sound.addEventListener("click",function(){
       stopInteractionSound();
       player.toggleMute();
@@ -192,10 +226,7 @@
         window.parent.document.documentElement.lang=document.documentElement.lang;
       }
     });
-    if(player.deck){
-      player.render();
-      return;
-    }
+    if(player.deck)return;
 
     var deck=document.createElement("button");
     deck.type="button";
@@ -478,8 +509,6 @@
     if(url.origin!==window.location.origin||link.getAttribute("href").startsWith("#")||link.target==="_blank"||link.hasAttribute("download")||url.protocol==="mailto:"||url.protocol==="tel:")return;
     event.preventDefault();
     document.body.classList.remove("menu-open");
-    curtain.className="page-curtain";curtain.style.transform="";curtain.getBoundingClientRect();curtain.classList.add("is-covering");
-    window.setTimeout(function(){try{sessionStorage.setItem("diz-curtain-arrival","1");}catch(error){}window.DiZNavigate(url.href);},reduce?190:450);
-  });
-  window.addEventListener("pageshow",function(event){if(event.persisted){curtain.className="page-curtain";curtain.style.transform="";}});
+    window.DiZNavigate(url.href);
+  },true);
 })();

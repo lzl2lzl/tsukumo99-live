@@ -2,8 +2,10 @@
 
 .tsu-mark{width:150px;height:auto;color:var(--paper);opacity:.85;}
 
+body.music-host>:not(.site-page,.music-disc,.concert-lights){display:none!important;}
+.site-page[hidden]{visibility:hidden;pointer-events:none;}
+.site-page{position:fixed;inset:0;width:100%;height:100%;border:0;display:block;}
 body.music-host{margin:0;overflow:hidden;}
-.music-host .site-page{position:fixed;inset:0;width:100%;height:100%;border:0;display:block;}
 .sound-toggle{
   display:grid;place-items:center;width:44px;height:44px;padding:0;
   color:var(--paper);background:transparent;border:0;

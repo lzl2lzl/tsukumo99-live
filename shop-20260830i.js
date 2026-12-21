@@ -328,5 +328,9 @@
   });
   document.addEventListener("keydown",function(e){ if(e.key==="Escape")closeCart(); });
 
+  window.addEventListener("dizsectionshow",function(){
+    renderCart();
+    updateBadge();
+  });
   renderAll();
 })();
