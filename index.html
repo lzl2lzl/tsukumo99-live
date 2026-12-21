@@ -21,7 +21,7 @@
   --hot:#ec0050; --pink:#ff86bd; --paper:#fff4f7; --muted:#e4afbf;
   --display:"Oswald","Noto Sans SC","Noto Sans JP",sans-serif;
   --mono:"Space Mono",ui-monospace,monospace;
-  --body:"Noto Sans SC","Noto Sans JP",system-ui,sans-serif;
+  --body:var(--site-sans);
 }
 *{box-sizing:border-box;}
 html,body{margin:0;padding:0;}
@@ -76,7 +76,7 @@ body.menu-open .burger span:nth-child(3){transform:translateY(-9px) rotate(-45de
 .hero-floor{z-index:3;left:52%;right:-6%;bottom:-16%;top:auto;height:42%;border-radius:50%;mix-blend-mode:screen;filter:blur(24px);background:radial-gradient(ellipse,rgba(255,244,247,.2),rgba(236,0,80,.1) 38%,transparent 72%);}
 .hero-spot{z-index:3;mix-blend-mode:screen;background:radial-gradient(40% 32% at 55% 33%,rgba(255,244,247,.24),rgba(255,134,189,.08) 46%,transparent 70%);animation:heroSpotPulse 5.5s ease-in-out infinite;}
 .hero-vignette{z-index:4;box-shadow:inset 0 0 200px 24px rgba(0,0,0,.5),inset 0 0 70px rgba(0,0,0,.4);}
-.hero-copy{position:absolute;z-index:5;left:0;top:0;height:100%;display:flex;flex-direction:column;justify-content:center;padding:0 40px 0 clamp(22px,6vw,64px);max-width:min(640px,56vw);opacity:var(--hero-copy-opacity,1);transform:translateY(var(--hero-copy-shift,0));will-change:opacity,transform;}
+.hero-copy{position:absolute;z-index:5;left:0;top:0;height:100%;display:flex;flex-direction:column;justify-content:center;padding:0 40px 0 var(--site-edge);max-width:min(640px,56vw);opacity:var(--hero-copy-opacity,1);transform:translateY(var(--hero-copy-shift,0));will-change:opacity,transform;}
 .hero-eyebrow{font-family:var(--mono);font-weight:700;font-size:clamp(11px,1.3vw,14px);letter-spacing:.42em;color:var(--pink);}
 .hero-title{margin:6px 0 0;font-family:var(--display);font-weight:700;font-style:italic;text-transform:uppercase;font-size:clamp(6rem,20vw,190px);line-height:.72;letter-spacing:-.03em;color:var(--hot);text-shadow:0 .05em 0 #4c001a,0 18px 44px rgba(236,0,80,.35);}
 .hero-tourline{margin-top:22px;display:flex;align-items:center;gap:14px;font-family:var(--mono);font-weight:700;font-size:13px;letter-spacing:.34em;color:var(--pink);text-transform:uppercase;}
@@ -98,11 +98,53 @@ body.menu-open .burger span:nth-child(3){transform:translateY(-9px) rotate(-45de
 @keyframes heroSpotPulse{0%,100%{opacity:.5}50%{opacity:.92}}100%{transform:rotate(-9deg) scaleX(1.06)}}
 @keyframes dizIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 
-.hero-more{display:inline-flex;align-items:center;gap:.6rem;margin-top:clamp(1.3rem,3.5vh,2.2rem);font-family:var(--mono);font-weight:700;font-size:.64rem;letter-spacing:.22em;text-transform:uppercase;color:var(--paper);transition:color .25s,gap .25s;width:fit-content;}
-.hero-more svg{width:13px;height:13px;stroke:currentColor;animation:heroMoreBob 1.9s ease-in-out infinite;}
-.hero-more:hover{color:var(--pink);gap:.9rem;}
+.hero-more,.more,.portal-enter,.sf-cta{
+  display:inline-flex;
+  align-items:center;
+  gap:.625rem;
+  min-height:44px;
+  font:600 .875rem/1.5 var(--body);
+  letter-spacing:.05em;
+  text-decoration:none;
+  color:var(--paper);
+}
+.hero-more .action-mark,.focus-zoom{
+  --line:linear-gradient(currentColor,currentColor);
+  --arm:6px;
+  --stroke:1.5px;
+  flex:none;
+  width:16px;
+  height:16px;
+  color:var(--pink);
+  background:
+    var(--line) left top/var(--arm) var(--stroke) no-repeat,
+    var(--line) left top/var(--stroke) var(--arm) no-repeat,
+    var(--line) right top/var(--arm) var(--stroke) no-repeat,
+    var(--line) right top/var(--stroke) var(--arm) no-repeat,
+    var(--line) left bottom/var(--arm) var(--stroke) no-repeat,
+    var(--line) left bottom/var(--stroke) var(--arm) no-repeat,
+    var(--line) right bottom/var(--arm) var(--stroke) no-repeat,
+    var(--line) right bottom/var(--stroke) var(--arm) no-repeat,
+    radial-gradient(circle,currentColor var(--dot,2px),transparent calc(var(--dot,2px) + .5px));
+}
+.focus-zoom{
+  position:fixed;
+  z-index:68;
+  pointer-events:none;
+  --dot:9%;
+  --arm:30%;
+  --stroke:4%;
+  filter:drop-shadow(0 0 6px #ff005e);
+}
+#news{scroll-margin-top:4.5rem;}
+@media(prefers-reduced-motion:no-preference){
+  html{scroll-behavior:smooth;}
+  .hero-more .action-mark{transition:transform .24s ease;}
+  .hero-more:is(:hover,:focus-visible) .action-mark{transform:scale(1.22);}
+}
+.hero-more{margin-top:clamp(1.3rem,3.5vh,2.2rem);width:fit-content;transition:color .25s;}
+.hero-more:hover{color:var(--pink);}
 .hero-more:focus-visible{outline:2px solid var(--paper);outline-offset:4px;}
-@keyframes heroMoreBob{0%,100%{transform:translateY(0)}50%{transform:translateY(3px)}}
 @keyframes cue{0%,100%{opacity:.3;transform:scaleY(.6)}50%{opacity:1;transform:scaleY(1)}}
 
 /* ---------- MENU (default: translucent fullscreen) ---------- */
@@ -140,26 +182,24 @@ body.menu-panel .menu-list a{font-size:clamp(1.9rem,5vw,2.7rem);}
 /* ---------- HOME SECTIONS ---------- */
 main{display:block;position:relative;z-index:2;margin-top:-1px;background:var(--ink);}
 main>.sec:first-child{border-top:0;padding-top:clamp(4.4rem,11vh,7.5rem);}
-.sec{padding:clamp(3.4rem,9vh,6.5rem) clamp(1.2rem,5vw,3.4rem);border-top:1px solid rgba(255,134,189,.1);}
-.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-bottom:clamp(1.4rem,4vh,2.4rem);}
-.sec-ey{font-family:var(--mono);font-size:.56rem;font-weight:700;letter-spacing:.28em;color:var(--pink);text-transform:uppercase;margin:0;}
+.sec{padding:clamp(3rem,5vw,5rem) var(--site-edge);border-top:1px solid rgba(255,134,189,.16);}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:.75rem;flex-wrap:wrap;margin-bottom:clamp(1rem,2vw,1.75rem);}
+.sec-ey{font:700 .75rem/1.4 var(--mono);letter-spacing:.2em;color:var(--pink);text-transform:uppercase;margin:0;}
 .sec-ey b{color:var(--muted);margin-right:.6rem;font-weight:400;}
-.sec-title{font-family:var(--display);font-weight:700;text-transform:uppercase;font-size:clamp(2rem,6vw,3.4rem);line-height:.95;margin:.35rem 0 0;letter-spacing:-.01em;}
-.sec-intro{max-width:36rem;margin:calc(clamp(1.4rem,4vh,2.4rem) * -.45) 0 clamp(1rem,2.4vh,1.5rem);color:var(--muted);font-size:clamp(.78rem,1.4vw,.92rem);line-height:1.75;}
-.more{font-family:var(--mono);font-size:.66rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--paper);white-space:nowrap;text-decoration:none;transition:color .25s;}
+.sec-title{font:700 clamp(2rem,1.5rem + 2vw,3.25rem)/1.2 var(--body);margin:.375rem 0 0;letter-spacing:.015em;text-wrap:balance;}
+.sec-intro{max-width:36rem;margin:-.25rem 0 1rem;color:var(--muted);font-size:1rem;line-height:1.7;}
+.more{white-space:nowrap;transition:color .25s;}
 .more:hover{color:var(--pink);}
-.more span{display:inline-block;transition:transform .25s;}
-.more:hover span{transform:translateX(4px);}
 .reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1);}
 .reveal.in{opacity:1;transform:none;}
 .news-row{display:flex;gap:1.2rem;align-items:baseline;padding:1rem 0;border-bottom:1px solid rgba(255,134,189,.1);text-decoration:none;color:var(--paper);transition:color .2s;}
 .news-row:hover{color:var(--pink);}
-.news-row time{font-family:var(--mono);font-size:.66rem;color:var(--muted);letter-spacing:.06em;flex-shrink:0;width:6.4rem;}
-.news-row p{margin:0;font-size:.92rem;}
+.news-row time{font:400 .8125rem/1.5 var(--mono);color:var(--muted);letter-spacing:.04em;flex-shrink:0;}
+.news-row p{margin:0;font-size:1rem;line-height:1.6;}
 .live-row{display:flex;gap:1rem;align-items:center;padding:1rem 0;border-bottom:1px solid rgba(255,134,189,.1);}
 .live-row .no{font-family:var(--mono);color:var(--muted);font-size:.7rem;width:2rem;}
-.live-row .city{font-family:var(--display);font-weight:700;text-transform:uppercase;font-size:1.15rem;flex:1;}
-.live-row .date{font-family:var(--mono);color:var(--muted);font-size:.72rem;}
+.live-row .city{font:600 clamp(1rem,.9rem + .35vw,1.125rem)/1.6 var(--body);flex:1;text-wrap:pretty;}
+.live-row .date{font:400 .8125rem/1.5 var(--mono);letter-spacing:.04em;color:var(--muted);}
 .live-row .st{font-family:var(--mono);font-size:.58rem;letter-spacing:.1em;text-transform:uppercase;padding:.22rem .55rem;border-radius:99px;}
 .st.ok{color:var(--pink);border:1px solid rgba(255,134,189,.4);}
 .st.few{color:var(--hot);border:1px solid rgba(236,0,80,.5);}
@@ -182,45 +222,29 @@ main>.sec:first-child{border-top:0;padding-top:clamp(4.4rem,11vh,7.5rem);}
 .shop-feature:hover{border-color:var(--pink);transform:translateY(-4px);}
 .sf-cover{position:relative;}
 .sf-cover img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:.5rem;display:block;}
-.sf-badge{position:absolute;top:.6rem;left:.6rem;font-family:var(--mono);font-weight:700;font-size:.48rem;letter-spacing:.16em;color:var(--paper);background:rgba(236,0,80,.92);padding:.28rem .5rem;border-radius:999px;}
-.sf-cat{font-family:var(--mono);font-size:.56rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin:0;}
+.sf-badge{position:absolute;top:.6rem;left:.6rem;font-family:var(--mono);font-weight:700;font-size:.75rem;letter-spacing:.06em;color:var(--paper);background:rgba(236,0,80,.92);padding:.28rem .5rem;border-radius:999px;}
+.sf-cat{font:600 .75rem/1.5 var(--body);letter-spacing:.1em;color:var(--muted);margin:0;}
 .sf-title{font-family:var(--display);font-weight:700;font-style:italic;text-transform:uppercase;font-size:clamp(1.6rem,4vw,2.4rem);line-height:.95;margin:.3rem 0 0;color:var(--paper);}
-.sf-sub{font-family:var(--body);font-size:.8rem;color:var(--pink);margin:.4rem 0 0;}
+.sf-sub{font:400 1rem/1.65 var(--body);color:var(--pink);margin:.5rem 0 0;}
 .sf-price{font-family:var(--display);font-weight:700;font-size:1.6rem;color:var(--hot);margin:.6rem 0 0;}
-.sf-cta{display:inline-block;margin-top:.8rem;font-family:var(--mono);font-weight:700;font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:var(--paper);}
-.sf-cta span{display:inline-block;transition:transform .25s;}
-.shop-feature:hover .sf-cta span{transform:translateX(4px);}
-@media (max-width:560px){.shop-feature{grid-template-columns:1fr;}}
+.sf-cta{margin-top:.5rem;}
 .portal-preview{position:relative;isolation:isolate;min-height:clamp(13rem,25vw,19rem);display:grid;grid-template-columns:minmax(0,1fr) minmax(17rem,.72fr);align-items:stretch;overflow:hidden;border-top:1px solid rgba(255,134,189,.2);border-bottom:1px solid rgba(255,134,189,.2);color:var(--paper);text-decoration:none;background:rgba(255,244,247,.015);transition:border-color .25s,background-color .25s;}
 .portal-preview:hover{border-color:rgba(255,134,189,.7);background-color:rgba(255,134,189,.025);}
 .portal-preview:focus-visible{outline:2px solid var(--paper);outline-offset:4px;}
 .portal-copy{position:relative;z-index:2;display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(1.4rem,3.5vw,2.8rem);}
-.portal-label{display:flex;align-items:center;gap:.6rem;width:fit-content;margin-bottom:clamp(1rem,2.4vw,1.6rem);font-family:var(--mono);font-size:.56rem;font-weight:700;letter-spacing:.22em;color:var(--pink);text-transform:uppercase;}
-.portal-label i{width:.48rem;height:.48rem;border-radius:50%;background:var(--hot);box-shadow:0 0 0 .28rem rgba(236,0,80,.13);animation:signalPulse 1.6s ease-out infinite;}
 .portal-title{margin:0;font-family:var(--display);font-size:clamp(2rem,5.2vw,4.2rem);font-weight:700;font-style:italic;line-height:.9;letter-spacing:-.02em;text-transform:uppercase;text-wrap:balance;}
-.portal-desc{max-width:34rem;margin:.9rem 0 0;color:var(--muted);font-size:clamp(.82rem,1.5vw,1rem);line-height:1.75;}
-.portal-enter{display:inline-flex;align-items:center;gap:.55rem;width:fit-content;margin-top:1.25rem;font-family:var(--mono);font-size:.62rem;font-weight:700;letter-spacing:.16em;color:var(--paper);text-transform:uppercase;}
-.portal-enter span{transition:transform .25s;}
-.portal-preview:hover .portal-enter span{transform:translateX(5px);}
-.live-visual{position:relative;min-height:100%;overflow:hidden;background:radial-gradient(circle at 50% 50%,rgba(236,0,80,.26),transparent 42%);}
-.live-visual::before,.live-visual::after{content:"";position:absolute;left:50%;top:50%;width:min(28vw,20rem);aspect-ratio:1;border:1px solid rgba(255,134,189,.32);border-radius:50%;transform:translate(-50%,-50%);}
-.live-visual::after{width:min(18vw,13rem);border-color:rgba(255,244,247,.45);box-shadow:0 0 3rem rgba(236,0,80,.22);}
-.live-word{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--display);font-size:clamp(5rem,14vw,11rem);font-weight:700;font-style:italic;line-height:1;color:rgba(255,244,247,.05);letter-spacing:-.04em;transform:rotate(-8deg);}
-.live-cross{position:absolute;left:50%;top:50%;width:1px;height:72%;background:linear-gradient(transparent,rgba(255,134,189,.5),transparent);transform:translate(-50%,-50%);}
-.live-cross::after{content:"";position:absolute;left:50%;top:50%;width:clamp(10rem,24vw,20rem);height:1px;background:linear-gradient(90deg,transparent,rgba(255,134,189,.5),transparent);transform:translate(-50%,-50%);}
+.portal-desc{max-width:34rem;margin:.9rem 0 0;color:var(--muted);font-size:1rem;line-height:1.7;}
+.portal-enter{width:fit-content;margin-top:.875rem;}
 .profile-preview{grid-template-columns:minmax(17rem,.72fr) minmax(0,1fr);}
 .profile-copy{grid-column:2;grid-row:1;}
 .roster{grid-column:1;grid-row:1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-content:end;padding:clamp(1rem,2.8vw,2rem);background:linear-gradient(135deg,rgba(141,0,44,.28),transparent 60%);}
-.roster span{min-height:4.25rem;display:flex;flex-direction:column;justify-content:flex-end;padding:.8rem;border-top:1px solid rgba(255,134,189,.22);font-family:var(--mono);font-size:.48rem;letter-spacing:.14em;color:var(--muted);text-transform:uppercase;}
+.roster span{min-height:4.25rem;display:flex;flex-direction:column;justify-content:flex-end;padding:.8rem;border-top:1px solid rgba(255,134,189,.22);font:400 .75rem/1.5 var(--body);letter-spacing:.06em;color:var(--muted);text-transform:uppercase;}
 .roster span:nth-child(odd){border-right:1px solid rgba(255,134,189,.16);}
 .roster b{margin-bottom:.22rem;font-family:var(--display);font-size:clamp(1rem,2vw,1.35rem);font-weight:700;letter-spacing:.02em;color:var(--paper);}
 .roster i{font-style:normal;}
-@keyframes signalPulse{0%{box-shadow:0 0 0 0 rgba(236,0,80,.42)}70%,100%{box-shadow:0 0 0 .5rem rgba(236,0,80,0)}}
 @media (max-width:700px){
   .portal-preview,.profile-preview{grid-template-columns:1fr;min-height:0;}
   .portal-copy,.profile-copy{grid-column:1;grid-row:1;padding:1.35rem 1.2rem 1.6rem;min-height:13.5rem;}
-  .live-visual{grid-column:1;grid-row:1;opacity:.6;}
-  .live-visual::before{width:17rem}.live-visual::after{width:11rem}
   .roster{grid-column:1;grid-row:2;padding:.4rem 1.2rem 1.1rem;background:rgba(141,0,44,.12);}
   .roster span{min-height:3.5rem;padding:.65rem .55rem;}
 }
@@ -256,8 +280,8 @@ main>.sec:first-child{border-top:0;padding-top:clamp(4.4rem,11vh,7.5rem);}
   .hero-art-wrap{left:0;right:0;width:100%;transform:translate3d(0,var(--hero-art-shift,0),0);transition:none;}
   .hero-art{object-position:center 12%;-webkit-mask-image:none;mask-image:none;}
   .hero-art-wrap::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,0,5,.5) 0%,transparent 26%,rgba(18,0,5,.3) 56%,rgba(18,0,5,.97) 100%);}
-  .hero-copy{top:auto;bottom:0;height:auto;max-width:100%;padding:0 clamp(1.3rem,6vw,2rem) clamp(2.4rem,8vh,3.6rem);}
-  .hero-eyebrow{font-size:.64rem;letter-spacing:.26em;}
+  .hero-copy{top:auto;bottom:0;height:auto;max-width:100%;padding:0 var(--site-edge) clamp(2.4rem,8vh,3.6rem);}
+  .hero-eyebrow{font-size:.75rem;letter-spacing:.26em;}
   .hero-title{font-size:clamp(4.4rem,30vw,8rem);}
   .hero-tourline{font-size:11px;margin-top:14px;}
   .hero-tagline{font-size:clamp(1rem,4.4vw,1.35rem);}
@@ -267,8 +291,10 @@ main>.sec:first-child{border-top:0;padding-top:clamp(4.4rem,11vh,7.5rem);}
   .lang{display:none;}
   .pf-grid{grid-template-columns:repeat(3,1fr);}
   .shop-grid{grid-template-columns:repeat(2,1fr);}
-  .live-row{flex-wrap:wrap;}
-  .live-row .date{margin-left:auto;}
+  .news-row,.live-row{flex-direction:column;align-items:flex-start;gap:.375rem;}
+  .live-row .date{order:-1;}
+  .live-row .city{flex:auto;}
+  .shop-feature{grid-template-columns:1fr;}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.2s!important;}
@@ -279,8 +305,7 @@ main>.sec:first-child{border-top:0;padding-top:clamp(4.4rem,11vh,7.5rem);}
 .menu-lang button.on{color:var(--paper);opacity:1;}
 .menu-lang button.on::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:2px;background:var(--hot);}
 </style>
-<link rel="stylesheet" href="live-entry.css" />
-<link rel="stylesheet" href="site-chrome.css?v=20260830d" />
+<link rel="stylesheet" href="site-chrome.css?v=20260830o" />
 <script src="site-language.js?v=20260830a"></script>
 </head>
 <body>
@@ -302,9 +327,6 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
       <button data-lang="jp">JP</button>
       <button data-lang="en">EN</button>
     </div>
-    <a class="live-now" href="live-experience.html" aria-label="进入正在进行的 LIVE" data-home-aria="liveNow">
-      <span>LIVE</span><i aria-hidden="true"></i>
-    </a>
     <button class="burger" id="burger" aria-label="菜单"><span></span><span></span><span></span></button>
   </div>
 </header>
@@ -332,7 +354,7 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
     <h1 class="hero-title hero-anim hero-d2" id="heroTitle">DiŹ</h1>
     <div class="hero-tourline hero-anim hero-d3">WORLD TOUR 2026</div>
     <p class="hero-tagline hero-anim hero-d3">“Once and for all, dice away.”</p>
-    <a class="hero-more hero-anim hero-d3" href="#news" aria-label="了解更多" data-home="heroMore" data-home-aria="heroMore">了解更多<svg viewBox="0 0 16 16" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v11M3.5 8.5 8 13l4.5-4.5"/></svg></a>
+    <a class="hero-more hero-anim hero-d3" href="#news" aria-label="了解更多" data-home="heroMore" data-home-aria="heroMore">了解更多<i class="action-mark" aria-hidden="true"></i></a>
   </section>
 </section>
 
@@ -341,7 +363,7 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
   <section class="sec" id="news">
     <div class="sec-head reveal">
       <div><p class="sec-ey">NEWS</p><h2 class="sec-title" data-home="newsTitle">情报</h2></div>
-      <a class="more" href="news.html" data-home="viewAll">查看全部 <span>→</span></a>
+      <a class="more" href="news.html" data-home="viewAll">查看全部 <i class="action-mark" aria-hidden="true"></i></a>
     </div>
     <div class="reveal">
       <a class="news-row" href="news.html"><time>2026.08.31</time><p data-home="news0">东京 · 出道演唱会公告</p></a>
@@ -351,7 +373,7 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
   <section class="sec" id="tickets">
     <div class="sec-head reveal">
       <div><p class="sec-ey">TICKETS</p><h2 class="sec-title" data-home="ticketTitle">巡演场次</h2></div>
-      <a class="more" href="ticket.html" data-home="viewAll">查看全部 <span>→</span></a>
+      <a class="more" href="ticket.html" data-home="viewAll">查看全部 <i class="action-mark" aria-hidden="true"></i></a>
     </div>
     <p class="sec-intro reveal" data-home="ticketDesc">选择你希望参加的场次，下载电子票卷。</p>
     <div class="reveal">
@@ -359,21 +381,6 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
       <div class="live-row"><span class="city" data-home="venue1">广州 · 宝宁广州国际体育演艺中心</span><span class="date">2026.07.26</span></div>
       <div class="live-row"><span class="city" data-home="venue2">北京 · 凯迪拉刻中心</span><span class="date">2026.08.02</span></div>
     </div>
-  </section>
-
-  <section class="sec" id="live">
-    <div class="sec-head reveal">
-      <div><p class="sec-ey">LIVE</p><h2 class="sec-title" data-home="liveTitle">直播公演</h2></div>
-    </div>
-    <a class="portal-preview reveal" href="live-experience.html">
-      <div class="portal-copy">
-        <span class="portal-label"><i aria-hidden="true"></i>ON AIR · LIVE FEED</span>
-        <h3 class="portal-title">DiŹ WORLD TOUR 2026</h3>
-        <p class="portal-desc" data-home="liveDesc">直播信号现已接入。横屏进入公演，参与实时应援。</p>
-        <span class="portal-enter" data-home="liveEnter">进入直播 <span>→</span></span>
-      </div>
-      <div class="live-visual" aria-hidden="true"><span class="live-word">LIVE</span><i class="live-cross"></i></div>
-    </a>
   </section>
 
   <section class="sec" id="profile">
@@ -384,7 +391,7 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
       <div class="portal-copy profile-copy">
         <h3 class="portal-title">TOUR MEMBERS</h3>
         <p class="portal-desc" data-home="profileDesc">乐队成员档案现已开放，拨动中央旋钮切换查看。</p>
-        <span class="portal-enter" data-home="profileEnter">查看成员档案 <span>→</span></span>
+        <span class="portal-enter" data-home="profileEnter">查看成员档案 <i class="action-mark" aria-hidden="true"></i></span>
       </div>
       <div class="roster" aria-hidden="true">
         <span><b>Ryo</b><i data-home="role0">主唱</i></span><span><b>Toma</b><i data-home="role1">吉他</i></span>
@@ -397,7 +404,7 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
   <section class="sec" id="shop">
     <div class="sec-head reveal">
       <div><p class="sec-ey">GOODS</p><h2 class="sec-title" data-home="goodsTitle">周边</h2></div>
-      <a class="more" href="shop.html" data-home="viewAll">查看全部 <span>→</span></a>
+      <a class="more" href="shop.html" data-home="viewAll">查看全部 <i class="action-mark" aria-hidden="true"></i></a>
     </div>
         <a class="shop-feature reveal" href="product.html?id=diz-album-01">
         <div class="sf-cover"><img src="assets/hero-desktop-square.webp" alt="ONCE AND FOR ALL" loading="lazy" /><span class="sf-badge" data-home="goodsBadge">限定 / LIMITED</span></div>
@@ -406,7 +413,7 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
         <h3 class="sf-title">ONCE AND FOR ALL</h3>
         <p class="sf-sub" data-home="goodsSub">DiŹ 首张世界巡演纪念专辑</p>
         <div class="sf-price">◈128</div>
-        <span class="sf-cta" data-home="goodsEnter">查看详情 <span>→</span></span>
+        <span class="sf-cta" data-home="goodsEnter">查看详情 <i class="action-mark" aria-hidden="true"></i></span>
       </div>
     </a>
   </section>
@@ -466,37 +473,34 @@ document.getElementById("close").onclick=function(){b.classList.remove("menu-ope
 // PROFILE and GOODS so the same destination is described the same way.
 var HOME_COPY={
   cn:{
-    heroMore:"了解更多",viewAll:"查看全部",newsTitle:"情报",ticketTitle:"巡演场次",liveTitle:"直播公演",profileTitle:"巡演阵容",goodsTitle:"周边",
+    heroMore:"了解更多",viewAll:"查看全部",newsTitle:"情报",ticketTitle:"巡演场次",profileTitle:"巡演阵容",goodsTitle:"周边",
     ticketDesc:"选择你希望参加的场次，下载电子票卷。",
     news:["东京 · 出道演唱会公告"],
     venues:["上海 · 梅赛德斯-奔弛文化中心","广州 · 宝宁广州国际体育演艺中心","北京 · 凯迪拉刻中心"],
-    liveDesc:"直播信号现已接入。横屏进入公演，参与实时应援。",liveEnter:"进入直播",
     profileDesc:"乐队成员档案现已开放，拨动中央旋钮切换查看。",profileEnter:"查看成员档案",roles:["主唱","吉他","鼓","键盘","贝斯","经纪人"],
     goodsBadge:"限定 / LIMITED",goodsCat:"专辑 · CD",goodsSub:"DiŹ 首张世界巡演纪念专辑",goodsEnter:"查看详情",
     disclaimer:"非官方粉丝同人企划，与任何真实艺人、乐队、场馆或票务平台无关，仅供娱乐。所有场次、地址、座位、票券、商品与支付均为虚构模拟。不收集用户信息，不涉及真实支付。",
-    creditWeb:"网页设计",creditVisual:"主视觉",creditSound:"互动音效",aria:{heroMore:"了解更多",liveNow:"进入正在进行的 LIVE"}
+    creditWeb:"网页设计",creditVisual:"主视觉",creditSound:"互动音效",aria:{heroMore:"了解更多"}
   },
   jp:{
-    heroMore:"詳しく見る",viewAll:"一覧を見る",newsTitle:"お知らせ",ticketTitle:"公演日程",liveTitle:"",profileTitle:"ツアーラインナップ",goodsTitle:"",
+    heroMore:"詳しく見る",viewAll:"一覧を見る",newsTitle:"お知らせ",ticketTitle:"公演日程",profileTitle:"ツアーラインナップ",goodsTitle:"",
     ticketDesc:"参加したい公演を選び、電子チケットをダウンロードしてください。",
     news:["東京 · デビューライブのお知らせ"],
     venues:["上海 · メルセデス・ベンヅアリーナ","広州 · 宝寧広州国際体育演芸センター","北京 · キャデラッグ・アリーナ"],
-    liveDesc:"ライブ配信に接続しました。横画面で公演に参加し、リアルタイムで応援しましょう。",liveEnter:"LIVEに入る",
     profileDesc:"バンドメンバーのプロフィールを公開しました。中央のダイヤルを回して切り替えられます。",profileEnter:"メンバーを見る",roles:["ボーカル","ギター","ドラム","キーボード","ベース","マネージャー"],
     goodsBadge:"限定",goodsCat:"アルバム · CD",goodsSub:"DiŹ 初のワールドツアー記念アルバム",goodsEnter:"詳細を見る",
     disclaimer:"本サイトは非公式のファン企画であり、実在する出演者、バンド、会場、チケット販売事業者とは関係ありません。公演、住所、座席、チケット、商品、決済はすべて架空のシミュレーションです。個人情報の収集や実際の決済は行いません。",
-    creditWeb:"ウェブデザイン",creditVisual:"メインビジュアル",creditSound:"インタラクティブ音響",aria:{heroMore:"詳しく見る",liveNow:"配信中のLIVEに入る"}
+    creditWeb:"ウェブデザイン",creditVisual:"メインビジュアル",creditSound:"インタラクティブ音響",aria:{heroMore:"詳しく見る"}
   },
   en:{
-    heroMore:"DISCOVER",viewAll:"VIEW ALL",newsTitle:"",ticketTitle:"TOUR DATES",liveTitle:"",profileTitle:"TOUR LINEUP",goodsTitle:"",
+    heroMore:"DISCOVER",viewAll:"VIEW ALL",newsTitle:"",ticketTitle:"TOUR DATES",profileTitle:"TOUR LINEUP",goodsTitle:"",
     ticketDesc:"Choose the show you want to attend and download your e-ticket.",
     news:["Tokyo · Debut concert announcement"],
     venues:["SHANGHAI · MERCEDES-BENS ARENA","GUANGZHOU · BAONANG GUANGZHOU INTERNATIONAL SPORTS AND PERFORMING ARTS CENTER","BEIJING · CADILLAX ARENA"],
-    liveDesc:"The live feed is now connected. Enter in landscape and join the real-time support.",liveEnter:"ENTER LIVE",
     profileDesc:"The band member files are now open. Turn the center dial to browse.",profileEnter:"VIEW MEMBER FILES",roles:["VOCAL","GUITAR","DRUMS","KEYBOARD","BASS","MANAGER"],
     goodsBadge:"LIMITED",goodsCat:"ALBUM · CD",goodsSub:"DiŹ First World Tour Album",goodsEnter:"VIEW DETAILS",
     disclaimer:"This is an unofficial fan-made project for entertainment only and is not affiliated with any real performers, bands, venues or ticketing platforms. All shows, addresses, seats, tickets, goods and payment flows are fictional simulations. No personal information is collected and no real payment is made.",
-    creditWeb:"WEB DESIGN",creditVisual:"KEY VISUAL",creditSound:"INTERACTIVE SOUND",aria:{heroMore:"Discover more",liveNow:"Enter the LIVE now in progress"}
+    creditWeb:"WEB DESIGN",creditVisual:"KEY VISUAL",creditSound:"INTERACTIVE SOUND",aria:{heroMore:"Discover more"}
   }
 };
 function setHomeText(key,value){
@@ -513,8 +517,8 @@ function applyHomeLanguage(L){
   document.documentElement.lang=L==="jp"?"ja":L==="en"?"en":"zh-CN";
   window.DiZLang=L;
   document.querySelectorAll("button[data-lang]").forEach(function(x){x.classList.toggle("on",x.dataset.lang===L);});
-  ["newsTitle","ticketTitle","ticketDesc","liveTitle","profileTitle","goodsTitle","liveDesc","profileDesc","goodsBadge","goodsCat","goodsSub","disclaimer","creditWeb","creditVisual","creditSound"].forEach(function(key){setHomeText(key,c[key]);});
-  ["heroMore","viewAll","liveEnter","profileEnter","goodsEnter"].forEach(function(key){setHomeLead(key,c[key]);});
+  ["newsTitle","ticketTitle","ticketDesc","profileTitle","goodsTitle","profileDesc","goodsBadge","goodsCat","goodsSub","disclaimer","creditWeb","creditVisual","creditSound"].forEach(function(key){setHomeText(key,c[key]);});
+  ["heroMore","viewAll","profileEnter","goodsEnter"].forEach(function(key){setHomeLead(key,c[key]);});
   c.news.forEach(function(value,i){setHomeText("news"+i,value);});
   c.venues.forEach(function(value,i){setHomeText("venue"+i,value);});
   c.roles.forEach(function(value,i){setHomeText("role"+i,value);});
@@ -526,6 +530,34 @@ document.querySelectorAll("button[data-lang]").forEach(function(btn){btn.onclick
   applyHomeLanguage(lang);
 };});
 applyHomeLanguage(window.DiZLanguage?window.DiZLanguage.get():(window.DiZLang||"cn"));
+
+// Let the native #news link handle scrolling, focus and browser history.
+document.querySelector(".hero-more").addEventListener("click",function(event){
+  if(event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  var mark=this.querySelector(".action-mark");
+  var source=mark.getBoundingClientRect();
+  var size=Math.min(144,innerWidth*.32);
+  var centerY=source.top+source.height/2;
+  var zoom=document.createElement("div");
+  zoom.className="focus-zoom";
+  zoom.setAttribute("aria-hidden","true");
+  zoom.style.width=zoom.style.height=size+"px";
+  zoom.style.left=source.left+(source.width-size)/2+"px";
+  zoom.style.top=centerY-size/2+"px";
+  document.querySelector(".focus-zoom")?.getAnimations().forEach(function(a){a.cancel();});
+  document.body.append(zoom);
+  mark.style.visibility="hidden";
+  var animation=zoom.animate([
+    {transform:"translateY(0) scale("+source.width/size+")"},
+    {transform:"translateY("+(-centerY*.18)+"px) scale(.62)",offset:.34},
+    {transform:"translateY("+(-centerY-size/2-24)+"px) scale(1)"}
+  ],{duration:480,easing:"cubic-bezier(.35,.04,.66,1)",fill:"forwards"});
+  animation.onfinish=animation.oncancel=function(){
+    zoom.remove();
+    if(!document.querySelector(".focus-zoom"))mark.style.visibility="";
+  };
+});
 
 // Claude Design hero motion, adapted to the existing site chrome and assets.
 (function(){
@@ -600,6 +632,6 @@ cheer.addEventListener("pointerup",function(){if(drag&&!drag.moved)wave();drag=n
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}});},{threshold:.12,rootMargin:"0px 0px -8% 0px"});
 document.querySelectorAll(".reveal").forEach(function(el){io.observe(el);});
 </script>
-<script src="page-transition.js?v=20260831b"></script>
+<script src="page-transition.js?v=20260831q"></script>
 </body>
 </html>

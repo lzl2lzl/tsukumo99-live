@@ -111,7 +111,7 @@ body.menu-open .menu-list li:nth-child(5) a{transition-delay:.40s}
 .toggle{touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab;}
 .toggle:active{cursor:grabbing;}
 </style>
-<link rel="stylesheet" href="site-chrome.css?v=20260830d" />
+<link rel="stylesheet" href="site-chrome.css?v=20260830o" />
 <script src="site-language.js?v=20260830a"></script>
 </head>
 <body>
@@ -247,7 +247,8 @@ function fireFx(){flash.style.animation='none';void flash.offsetWidth;flash.styl
   toggle.style.animation='none';void toggle.offsetWidth;toggle.style.animation='shake .5s ease-in-out';}
 function setField(on){field.style.opacity=on?'1':'0';field.style.filter=on?'none':'blur(6px)';}
 
-function startRoll(){
+function startRoll(soundLayer){
+  if(window.DiZPlayInteractionSound)window.DiZPlayInteractionSound(soundLayer);
   phase='rolling';toggle.setAttribute('aria-checked','true');
   overview.style.display='none';profile.style.display='none';document.getElementById('center').style.opacity='1';
   hint.textContent='掷骰中…';knob.style.transition='left .5s cubic-bezier(.7,0,.2,1),background .4s';knob.style.left=(200-74-9)+'px';
@@ -277,6 +278,7 @@ function showProfile(m){
 /* interaction: tap = roll / re-roll · drag right to roll · drag left from a result to reset */
 var KLEFT=9,KRIGHT=200-74-9;
 function resetToStart(){
+  if(window.DiZPlayInteractionSound)window.DiZPlayInteractionSound('violet');
   clearInterval(ki);phase='off';toggle.setAttribute('aria-checked','false');
   knob.style.transition='left .5s cubic-bezier(.7,0,.2,1),background .4s';
   knob.style.left=KLEFT+'px';knob.style.background='var(--hot)';setKnobPips(5);
@@ -286,35 +288,45 @@ function resetToStart(){
 }
 var pd=null;
 toggle.addEventListener('pointerdown',function(e){
-  if(phase==='rolling')return;
-  pd={x:e.clientX,moved:false,drag:false};
+  if(phase==='rolling'||pd||!e.isPrimary||e.button!==0)return;
+  pd={id:e.pointerId,x:e.clientX,moved:false,drag:false};
   try{toggle.setPointerCapture(e.pointerId);}catch(_){}
 });
 toggle.addEventListener('pointermove',function(e){
-  if(!pd)return;var dx=e.clientX-pd.x;if(Math.abs(dx)>6)pd.moved=true;
+  if(!pd||pd.id!==e.pointerId)return;
+  var dx=e.clientX-pd.x;
+  if(Math.abs(dx)>6)pd.moved=true;
+  if(!pd.moved)return;
   if(phase==='off'&&dx>0){pd.drag=true;knob.style.transition='none';
     knob.style.left=Math.max(KLEFT,Math.min(KRIGHT,KLEFT+dx))+'px';}
   else if(phase==='result'&&dx<0){pd.drag=true;knob.style.transition='none';
     knob.style.left=Math.max(KLEFT,Math.min(KRIGHT,KRIGHT+dx))+'px';}
 });
 toggle.addEventListener('pointerup',function(e){
-  if(!pd)return;var info=pd;pd=null;if(phase==='rolling')return;
+  if(!pd||pd.id!==e.pointerId)return;
+  var info=pd;pd=null;if(phase==='rolling')return;
   if(phase==='result'){
     if(info.drag){
       var dx=e.clientX-info.x,nl=Math.max(KLEFT,Math.min(KRIGHT,KRIGHT+dx));
       knob.style.transition='left .4s cubic-bezier(.7,0,.2,1),background .4s';
       if(nl<(KLEFT+KRIGHT)/2){resetToStart();}else{knob.style.left=KRIGHT+'px';}
-    }else if(!info.moved){startRoll();}   /* tap on a result = re-roll */
+    }else if(!info.moved){startRoll('core');}   /* tap on a result = re-roll */
     return;
   }
   if(info.drag){
     var dx=e.clientX-info.x,nl=Math.max(KLEFT,Math.min(KRIGHT,KLEFT+dx));
     knob.style.transition='left .4s cubic-bezier(.7,0,.2,1),background .4s';
-    if(nl>(KLEFT+KRIGHT)/2){startRoll();}else{knob.style.left=KLEFT+'px';}
-  }else if(!info.moved)startRoll();        /* tap on first screen = roll */
+    if(nl>(KLEFT+KRIGHT)/2){startRoll('bubble');}else{knob.style.left=KLEFT+'px';}
+  }else if(!info.moved)startRoll('core');        /* tap on first screen = roll */
 });
-toggle.addEventListener('pointercancel',function(){if(pd&&pd.drag){knob.style.transition='left .4s cubic-bezier(.7,0,.2,1)';knob.style.left=(phase==='result'?KRIGHT:KLEFT)+'px';}pd=null;});
-toggle.addEventListener('click',function(e){if(e.detail===0&&phase!=='rolling')startRoll();});
+function cancelToggleDrag(e){
+  if(!pd||pd.id!==e.pointerId)return;
+  if(pd.drag){knob.style.transition='left .4s cubic-bezier(.7,0,.2,1)';knob.style.left=(phase==='result'?KRIGHT:KLEFT)+'px';}
+  pd=null;
+}
+toggle.addEventListener('pointercancel',cancelToggleDrag);
+toggle.addEventListener('lostpointercapture',cancelToggleDrag);
+toggle.addEventListener('click',function(e){if(e.detail===0&&phase!=='rolling')startRoll('core');});
 
 buildField();setKnobPips(5);setField(false);ribbons('park');
 
@@ -327,6 +339,6 @@ cheer.addEventListener("pointerdown",function(e){var r=cheer.getBoundingClientRe
 cheer.addEventListener("pointermove",function(e){if(!drag)return;if(Math.abs(e.movementX)+Math.abs(e.movementY)>1)drag.moved=true;var w=cheer.offsetWidth,h=cheer.offsetHeight;var nx=Math.max(4,Math.min(innerWidth-w-4,e.clientX-drag.dx)),ny=Math.max(4,Math.min(innerHeight-h-4,e.clientY-drag.dy));cheer.style.left=nx+"px";cheer.style.top=ny+"px";cheer.style.right="auto";cheer.style.bottom="auto";});
 cheer.addEventListener("pointerup",function(){if(drag&&!drag.moved)wave();drag=null;});
 </script>
-<script src="page-transition.js?v=20260831b"></script>
+<script src="page-transition.js?v=20260831q"></script>
 </body>
 </html>
