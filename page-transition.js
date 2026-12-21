@@ -60,7 +60,29 @@
     music.volume=.35;
     // Temporary public-domain recording: https://commons.wikimedia.org/wiki/File:Moonlight_Sonata.ogg
     music.src="assets/audio/site-bgm.mp3";
-    var state={music:music,started:false,render:null,navigate:navigate};
+    var state={
+      music:music,started:false,effects:false,released:false,position:null,
+      render:null,navigate:navigate,connectLights:connectLights
+    };
+    function connectLights(){
+      if(reduce||location.protocol==="file:"||!window.AudioContext)return;
+      try{
+        if(!state.context){
+          var context=new AudioContext();
+          var analyser=context.createAnalyser();
+          analyser.fftSize=1024;
+          var source=context.createMediaElementSource(music);
+          source.connect(context.destination);
+          source.connect(analyser);
+          state.context=context;
+          state.analyser=analyser;
+          state.samples=new Float32Array(analyser.fftSize);
+        }
+        if(state.context.state==="suspended")state.context.resume().catch(function(){});
+      }catch(error){
+        // Keep native audio and timed sweeps when analysis is unavailable.
+      }
+    }
     var frame=null;
 
     function showPage(url){
@@ -85,7 +107,7 @@
     }
     function navigate(href){
       var url=new URL(href,location.href);
-      if(!state.started||url.protocol==="file:"||url.origin!==location.origin||
+      if((!state.started&&!state.position)||url.protocol==="file:"||url.origin!==location.origin||
          !/\/(index|profile|news|ticket|shop|product|checkout)\.html$/.test(url.pathname)){
         location.assign(url.href);
         return;
@@ -119,7 +141,7 @@
     activeSound=null;
   }
   window.DiZPlayInteractionSound=function(name){
-    if(player.music.paused)return;
+    if(!player.effects)return;
     try{
       var layer=interactionSoundLayers[name];
       if(!layer.audio){
@@ -138,50 +160,128 @@
     if(document.hidden)stopInteractionSound();
   });
 
-  (function initMusicButton(){
+  (function initAudioControls(){
     var burger=document.querySelector(".topbar #burger");
     if(!burger)return;
-    var labels={
-      cn:["开启声音并播放音乐","静音并暂停音乐","开启声音并继续播放","音乐加载失败，点击重试"],
-      jp:["音声をオンにして再生","消音して一時停止","音声をオンにして再開","読み込み失敗、再試行"],
-      en:["Enable sound and play music","Mute and pause music","Enable sound and resume music","Music unavailable, retry"]
-    };
-    var icons=[
-      '<path d="M3 9h4l5-4v14l-5-4H3zM16 9l6 6m0-6-6 6"/>',
-      '<path d="M8 5v14M16 5v14" stroke-width="4"/>',
-      '<path d="M7 4v16l13-8z" fill="currentColor"/>',
-      '<path d="M12 5v9m0 4v1"/>'
-    ];
-    var button=document.createElement("button");
-    button.type="button";
-    button.className="sound-toggle";
     var music=player.music;
-    function render(){
-      var language=window.DiZLanguage.get();
-      var index=music.error?3:!music.paused?1:player.started?2:0;
-      var label=(labels[language]||labels.cn)[index];
-      button.title=label;
-      button.setAttribute("aria-label",label);
-      button.dataset.playing=String(index===1);
-      button.innerHTML='<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">'+icons[index]+'</svg>';
+    var labels={
+      cn:["开启点击音","关闭点击音","播放音乐","暂停音乐","音乐加载失败，点击重试"],
+      jp:["効果音をオン","効果音をオフ","音楽を再生","音楽を一時停止","再試行"],
+      en:["Enable click sounds","Mute click sounds","Play music","Pause music","Retry music"]
+    };
+    var sound=document.createElement("button");
+    sound.type="button";
+    sound.className="sound-toggle";
+    sound.innerHTML='<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h4l5-4v14l-5-4H3z"/><path class="muted" d="M16 9l6 6m0-6-6 6"/><path class="audible" d="M16 8q4 4 0 8m3-11q7 7 0 14"/></svg>';
+    burger.before(sound);
+
+    var deck=document.createElement("button");
+    deck.type="button";
+    deck.className="music-disc";
+    deck.innerHTML='<span class="record"></span><span class="disc-symbol"></span>';
+    var lights=document.createElement("div");
+    lights.className="concert-lights";
+    lights.setAttribute("aria-hidden","true");
+    lights.innerHTML='<i></i><i></i><i></i><i></i><i></i><i></i>';
+    document.body.append(lights,deck);
+
+    function label(control,text){
+      control.title=text;
+      control.setAttribute("aria-label",text);
     }
-    player.render=render;
-    render();
-    burger.before(button);
-    button.addEventListener("click",function(){
-      if(!music.paused&&!music.error){
-        music.pause();
-        stopInteractionSound();
-      }else{
-        if(music.error)music.load();
-        player.started=true;
-        music.play().catch(render);
+    function render(){
+      var copy=labels[window.DiZLanguage.get()]||labels.cn;
+      var playing=!music.paused&&!music.error;
+      label(sound,copy[player.effects?1:0]);
+      sound.dataset.enabled=String(player.effects);
+      label(deck,copy[music.error?4:playing?3:2]);
+      deck.classList.toggle("playing",playing);
+      deck.classList.toggle("failed",!!music.error);
+      lights.classList.toggle("on",playing);
+      if(playing&&!reduce&&!lightFrame)lightFrame=requestAnimationFrame(pulse);
+    }
+    var lightFrame=0;
+    var intensity=0;
+    var recentPeak=.08;
+    function pulse(){
+      lightFrame=0;
+      if(music.paused||music.error||!lights.isConnected)return;
+      if(player.analyser){
+        var samples=player.samples;
+        player.analyser.getFloatTimeDomainData(samples);
+        var power=0;
+        for(var i=0;i<samples.length;i++)power+=samples[i]*samples[i];
+        var level=Math.sqrt(power/samples.length);
+        recentPeak=Math.max(.01,level,recentPeak*.992);
+        var target=Math.pow(level/recentPeak,2);
+        intensity+=(target-intensity)*(target > intensity ? .42 : .09);
+        lights.style.opacity=String(.42+intensity*.58);
+      }
+      lightFrame=requestAnimationFrame(pulse);
+    }
+    function play(){
+      if(music.error)music.load();
+      player.started=true;
+      player.connectLights();
+      music.play().catch(render);
+      render();
+    }
+    sound.addEventListener("click",function(){
+      player.effects=!player.effects;
+      if(!player.effects)stopInteractionSound();
+      if(player.effects&&!player.released){
+        player.released=true;
+        deck.classList.add("release");
+        if(!player.started)play();
       }
       render();
     });
+
+    var drag=null;
+    var moved=false;
+    function place(x,y){
+      var width=Math.max(1,innerWidth-deck.offsetWidth-16);
+      var height=Math.max(1,innerHeight-deck.offsetHeight-16);
+      var left=Math.max(0,Math.min(width,x-8));
+      var top=Math.max(0,Math.min(height,y-8));
+      deck.style.left=(left+8)+"px";
+      deck.style.top=(top+8)+"px";
+      deck.style.bottom="auto";
+      player.position={x:left/width,y:top/height};
+    }
+    function restorePosition(){
+      if(!player.position)return;
+      place(8+player.position.x*(innerWidth-deck.offsetWidth-16),
+            8+player.position.y*(innerHeight-deck.offsetHeight-16));
+    }
+    restorePosition();
+    window.addEventListener("resize",restorePosition);
+    deck.addEventListener("pointerdown",function(e){
+      if(!e.isPrimary||e.button!==0)return;
+      var rect=deck.getBoundingClientRect();
+      drag={id:e.pointerId,x:e.clientX,y:e.clientY,left:rect.left,top:rect.top};
+      moved=false;
+      deck.setPointerCapture(e.pointerId);
+    });
+    deck.addEventListener("pointermove",function(e){
+      if(!drag||drag.id!==e.pointerId)return;
+      var dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+      if(!moved&&Math.hypot(dx,dy)<7)return;
+      moved=true;
+      place(drag.left+dx,drag.top+dy);
+    });
+    deck.addEventListener("lostpointercapture",function(){drag=null;});
+    deck.addEventListener("click",function(e){
+      if(moved&&e.detail!==0)return;
+      if(music.paused||music.error)play();
+      else music.pause();
+      render();
+    });
+    player.render=render;
+    render();
     document.addEventListener("dizlanguagechange",function(){
       render();
-      if(window!==window.parent&&window.frameElement?.classList.contains("site-page")){
+      if(window.frameElement?.classList.contains("site-page")){
         window.parent.history.replaceState(null,"",location.href);
         window.parent.document.documentElement.lang=document.documentElement.lang;
       }
@@ -206,7 +306,7 @@
     };
 
     function playCheerSound(){
-      if(player.music.paused)return;
+      if(!player.effects)return;
       var now=Date.now();
       if(now-lastTap>2400)soundStep=0;
       lastTap=now;
