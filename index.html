@@ -8,6 +8,15 @@
 <title>DiŹ WORLD TOUR 2026 — TSUKUMO99 [proto]</title>
 <link rel="preload" as="image" href="assets/hero-desktop-square.webp" type="image/webp" media="(min-width: 761px)" fetchpriority="high" />
 <link rel="preload" as="image" href="assets/hero-mobile.webp" type="image/webp" media="(max-width: 760px)" fetchpriority="high" />
+<link rel="preload" as="script" href="page-transition.js?v=20260831t" fetchpriority="high" />
+<script>
+// Start one silent range request while the page scripts are still downloading.
+if(window===window.top&&!navigator.connection?.saveData&&!/2g/.test(navigator.connection?.effectiveType)){
+  window.DiZMusic=new Audio();
+  window.DiZMusic.preload="metadata";
+  window.DiZMusic.src="assets/audio/site-bgm.mp3";
+}
+</script>
 <link rel="stylesheet" href="page-transition.css" />
 <style>
 @font-face{font-family:"Oswald";font-weight:300 700;font-display:swap;src:url("assets/fonts/oswald-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+2122;}
@@ -461,7 +470,7 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
 </nav>
 
 <!-- CHEER WIDGET -->
-<button id="cheer" aria-label="应援挥舞荧光棒"><img id="cheerImg" src="assets/cheer-still.webp" alt="荧光棒" /></button>
+<button id="cheer" aria-label="应援挥舞荧光棒"><img id="cheerImg" src="assets/cheer-still.webp" fetchpriority="low" alt="荧光棒" /></button>
 
 <script>
 // menu  (add ?menu=panel to preview the right-panel variant instead of the translucent fullscreen one)
@@ -633,6 +642,6 @@ cheer.addEventListener("pointerup",function(){if(drag&&!drag.moved)wave();drag=n
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}});},{threshold:.12,rootMargin:"0px 0px -8% 0px"});
 document.querySelectorAll(".reveal").forEach(function(el){io.observe(el);});
 </script>
-<script src="page-transition.js?v=20260831s"></script>
+<script src="page-transition.js?v=20260831t"></script>
 </body>
 </html>

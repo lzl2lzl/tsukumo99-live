@@ -28,12 +28,12 @@
     ? window.parent.DiZPlayer : createPlayer();
   window.DiZPlayer=player;
   function createPlayer(){
-    var music=new Audio();
+    var music=window.DiZMusic||new Audio();
     music.preload=conserveData?"none":"metadata";
     music.loop=true;
     music.volume=.35;
     // Temporary public-domain recording: https://commons.wikimedia.org/wiki/File:Moonlight_Sonata.ogg
-    music.src="assets/audio/site-bgm.mp3";
+    if(!music.src)music.src="assets/audio/site-bgm.mp3";
     var state={
       music:music,muted:true,musicEnabled:false,released:false,position:null,
       render:null,navigate:navigate,connectLights:connectLights
@@ -52,7 +52,7 @@
           state.analyser=analyser;
           state.samples=new Float32Array(analyser.fftSize);
         }
-        if(state.context.state==="suspended")state.context.resume().catch(function(){});
+        if(state.context.state==="suspended"||state.context.state==="interrupted")state.context.resume().catch(function(){});
       }catch(error){
         // Keep native audio and timed sweeps when analysis is unavailable.
       }
@@ -322,11 +322,39 @@
       }
       lightFrame=requestAnimationFrame(pulse);
     }
+    // Retry once only when playback is requested and no data has arrived for 8s.
+    var stallTimer=0,retried=false;
+    function clearStall(){
+      clearTimeout(stallTimer);
+      stallTimer=0;
+    }
+    function watchBuffer(){
+      clearStall();
+      if(retried||player.muted||!player.musicEnabled||music.paused||music.error||music.readyState>=3)return;
+      stallTimer=setTimeout(function(){
+        if(player.muted||!player.musicEnabled||music.paused||music.readyState>=3)return;
+        retried=true;
+        restartStream();
+        music.play().catch(render);
+      },8000);
+    }
+    function restartStream(){
+      var position=music.currentTime;
+      music.load();
+      if(position>0)music.currentTime=position;
+    }
+    music.addEventListener("waiting",watchBuffer);
+    music.addEventListener("progress",function(){if(stallTimer)watchBuffer();});
+    music.addEventListener("playing",clearStall);
+    music.addEventListener("pause",clearStall);
+    music.addEventListener("error",clearStall);
     function play(){
-      if(music.error)music.load();
+      retried=false;
+      if(music.error)restartStream();
       player.musicEnabled=true;
       player.connectLights();
       music.play().catch(render);
+      watchBuffer();
       render();
     }
     function unmute(){
