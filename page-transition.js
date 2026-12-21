@@ -43,22 +43,45 @@
     }
   })();
 
-  // Utsugi's floating cheer button is shared by every non-LIVE page. Each
-  // deliberate tap advances through the three supplied sound layers; a pause
-  // resets the sequence so the next interaction starts from the core again.
+  // Share the LIVE tap samples between the profile switch and Utsugi.
+  var interactionSoundLayers={
+    core:{src:"assets/audio/grape-nectar/main-core.wav",volume:.68},
+    bubble:{src:"assets/audio/grape-nectar/bubble-grain.wav",volume:.8},
+    violet:{src:"assets/audio/grape-nectar/violet-pad.wav",volume:.92}
+  };
+  var activeSound=null;
+  function rewindSound(audio){
+    try{audio.pause();}catch(error){}
+    try{if(audio.readyState>0)audio.currentTime=0;}catch(error){}
+  }
+  window.DiZPlayInteractionSound=function(name){
+    try{
+      var layer=interactionSoundLayers[name];
+      if(!layer.audio){
+        layer.audio=new Audio(layer.src);
+        layer.audio.preload="auto";
+        layer.audio.volume=layer.volume;
+      }
+      if(activeSound&&activeSound!==layer.audio)rewindSound(activeSound);
+      activeSound=layer.audio;
+      rewindSound(activeSound);
+      var promise=activeSound.play();
+      if(promise&&typeof promise.catch==="function")promise.catch(function(){});
+    }catch(error){}
+  };
+  document.addEventListener("visibilitychange",function(){
+    if(!document.hidden||!activeSound)return;
+    rewindSound(activeSound);
+    activeSound=null;
+  });
+
+  // Deliberate taps on Utsugi cycle through the layers and restart after a pause.
   (function initCheerSounds(){
     var cheer=document.getElementById("cheer");
     var originalWave=window.wave;
     if(!cheer||typeof originalWave!=="function")return;
 
-    var sources=[
-      "assets/audio/grape-nectar/main-core.wav",
-      "assets/audio/grape-nectar/bubble-grain.wav",
-      "assets/audio/grape-nectar/violet-pad.wav"
-    ];
-    var volumes=[.68,.8,.92];
-    var sounds=null;
-    var activeSound=null;
+    var cheerLayers=["core","bubble","violet"];
     var soundStep=0;
     var lastTap=0;
     var resetTimer=0;
@@ -69,37 +92,13 @@
       return originalWave.apply(this,arguments);
     };
 
-    function ensureSounds(){
-      if(sounds)return sounds;
-      sounds=sources.map(function(src,index){
-        var audio=new Audio(src);
-        audio.preload="auto";
-        audio.volume=volumes[index];
-        return audio;
-      });
-      return sounds;
-    }
-
     function playCheerSound(){
       var now=Date.now();
       if(now-lastTap>2400)soundStep=0;
       lastTap=now;
-
-      var audio=ensureSounds()[soundStep];
-      if(activeSound&&activeSound!==audio){
-        try{activeSound.pause();}catch(error){}
-        try{if(activeSound.readyState>0)activeSound.currentTime=0;}catch(error){}
-      }
-      try{audio.pause();}catch(error){}
-      try{if(audio.readyState>0)audio.currentTime=0;}catch(error){}
-      activeSound=audio;
-      try{
-        var promise=audio.play();
-        if(promise&&typeof promise.catch==="function")promise.catch(function(){});
-      }catch(error){}
-
+      window.DiZPlayInteractionSound(cheerLayers[soundStep]);
       cheer.dataset.soundLayer=String(soundStep+1);
-      soundStep=(soundStep+1)%sources.length;
+      soundStep=(soundStep+1)%cheerLayers.length;
       window.clearTimeout(resetTimer);
       resetTimer=window.setTimeout(function(){
         soundStep=0;
@@ -112,7 +111,7 @@
       // browsers throw while a WAV element is still loading, so animate first
       // and isolate every audio failure from the interaction.
       var result=originalWave.apply(this,arguments);
-      try{playCheerSound();}catch(error){}
+      playCheerSound();
       return result;
     };
 
@@ -120,12 +119,6 @@
     // activation; pointer taps are already handled by the drag-aware code.
     cheer.addEventListener("click",function(event){
       if(event.detail===0)window.wave();
-    });
-    document.addEventListener("visibilitychange",function(){
-      if(!document.hidden||!activeSound)return;
-      activeSound.pause();
-      activeSound.currentTime=0;
-      activeSound=null;
     });
   })();
 
