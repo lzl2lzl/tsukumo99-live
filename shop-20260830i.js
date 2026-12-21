@@ -21,9 +21,24 @@
     format:{cn:"限定盤 · CD + 纪念卡 + 挂牌",jp:"限定盤 · CD + カード + ラミネート",en:"Limited edition · CD + card + laminate"},
     tracks:["NEW SENSATION","BREAK THE LIMITATION","FIRE","WHAT YOU WANT","IMPERIAL CHAIN","NEVER LOSE MY RULE","ZONE OF OVERLAP","LOOK AT","POISONOUS GANGSTER"]
   };
-  var PRODUCTS={};
+  var SPEAKER={
+    id:"tsukumo-bird-speaker",
+    cover:"assets/tsukumo-bird-640.webp",
+    artwork:"assets/tsukumo-bird-1600.webp",
+    price:199,
+    cat:{cn:"音响装置 · SPEAKER",jp:"オーディオ · スピーカー",en:"AUDIO · SPEAKER"},
+    title:{cn:"月云鸟牌音响",jp:"月雲鳥印のスピーカー",en:"TSUKUMO BIRD SPEAKER"},
+    sub:{cn:"巡演的下一站，你的房间。",jp:"ツアーの次の会場は、あなたの部屋。",en:"Next stop on the tour: your room."},
+    desc:{cn:"吉他先响，鼓点跟上，铜管一齐吹响。散场以后，把月云鸟牌音响带回家，想听几次安可都行。",
+          jp:"ギターにドラムが続き、ブラスが一斉に鳴り出す。終演後は月雲鳥印のスピーカーで、何度でもアンコールを。",
+          en:"The guitar leads, the drums kick in, and the brass comes roaring through. Take the Tsukumo Bird speaker home for as many encores as you like."},
+    format:{cn:"月云鸟牌扬声器 × 1",jp:"月雲鳥印スピーカー × 1台",en:"1 × Tsukumo Bird speaker"}
+  };
+  var PRODUCTS=Object.create(null);
   PRODUCTS[PRODUCT.id]=PRODUCT;
+  PRODUCTS[SPEAKER.id]=SPEAKER;
   function prod(id){return PRODUCTS[id];}
+  function productTitle(p){return typeof p.title==="string"?p.title:p.title[LANG];}
 
   var T={
     cn:{kicker:"GOODS · 限定发售",shopTitle:"周边",limited:"限定 / LIMITED",moreComing:"更多周边尽请期待~",addCart:"加入购物车",buyNow:"立即购买",
@@ -103,9 +118,9 @@
     var t=T[LANG];
     var cards=Object.keys(PRODUCTS).filter(function(id){return PRODUCTS[id].listing!==false;}).map(function(id){var p=PRODUCTS[id];
       return '<a class="prod-card" href="product.html?id='+id+'">'
-        +'<div class="pc-cover"><img src="'+p.cover+'" alt="'+p.title+'" /><span class="pc-badge">'+t.limited+'</span></div>'
+        +'<div class="pc-cover"><img src="'+p.cover+'" alt="" /><span class="pc-badge">'+t.limited+'</span></div>'
         +'<div class="pc-cat">'+esc(p.cat[LANG])+'</div>'
-        +'<div class="pc-title">'+p.title+'</div>'
+        +'<div class="pc-title">'+esc(productTitle(p))+'</div>'
         +'<div class="pc-price">'+money(p.price)+'</div></a>';}).join("");
     app.innerHTML=
       '<div class="shop-head"><p class="shop-ey"><b>DiŹ</b>'+t.kicker+'</p><h1 class="shop-h1">'+t.shopTitle+'</h1></div>'
@@ -118,18 +133,19 @@
     var t=T[LANG];
     var qid=(new URLSearchParams(location.search)).get("id");
     var p=prod(qid)||PRODUCT; curProdId=p.id;
-    var tracks=p.tracks.map(function(tr,i){
-      return '<li><span class="tl-no">'+("0"+(i+1)).slice(-2)+'</span>'+tr+'</li>';}).join("");
+    var title=productTitle(p);
+    document.title=title+" — GOODS · TSUKUMO99 · DiŹ";
+    if(window.frameElement?.matches(".site-page:not([hidden])"))window.parent.document.title=document.title;
     app.innerHTML=
       '<a class="prod-back" href="shop.html">'+t.backShop+'</a>'
       +'<section class="shop-hero">'
       +'<div class="cover-wrap">'
-        +'<img class="cover" src="'+p.cover+'" alt="'+p.title+'" />'
+        +'<img class="cover" src="'+(p.artwork||p.cover)+'" alt="'+esc(title)+'" />'
         +'<span class="cover-badge">'+t.limited+'</span>'
       +'</div>'
       +'<div class="album-info">'
-        +'<p class="album-kicker"><b>DiŹ</b>'+t.kicker+'</p>'
-        +'<h1 class="album-title">'+p.title+'</h1>'
+        +'<p class="album-kicker"><b>DiŹ</b>'+esc(p.cat[LANG])+'</p>'
+        +'<h1 class="album-title">'+esc(title)+'</h1>'
         +'<p class="album-sub">'+esc(p.sub[LANG])+'</p>'
         +'<div class="album-price">'+money(p.price)+'</div>'
         +'<p class="album-desc">'+esc(p.desc[LANG])+'</p>'
@@ -158,7 +174,7 @@
       items='<div class="cart-items">'+c.map(function(i){var p=prod(i.id);
         return '<div class="cart-item">'
           +'<img class="ci-cover" src="'+p.cover+'" alt="" />'
-          +'<div class="ci-mid"><div class="ci-title">'+p.title+'</div>'
+          +'<div class="ci-mid"><div class="ci-title">'+esc(productTitle(p))+'</div>'
             +'<div class="ci-price">'+money(p.price)+'</div>'
             +'<div class="qtybox sm">'
               +'<button data-act="cdec" data-id="'+p.id+'" aria-label="-">−</button>'
@@ -197,7 +213,7 @@
     }
     var rows=c.map(function(i){var p=prod(i.id);
       return '<div class="co-line"><img src="'+p.cover+'" alt="" />'
-        +'<div class="col-mid"><div class="col-t">'+p.title+'</div><div class="col-q">'+esc(p.cat[LANG])+' · ×'+i.qty+'</div></div>'
+        +'<div class="col-mid"><div class="col-t">'+esc(productTitle(p))+'</div><div class="col-q">'+esc(p.cat[LANG])+' · ×'+i.qty+'</div></div>'
         +'<div class="col-p">'+(p.lockedQty?t.reward:money(p.price*i.qty))+'</div></div>';}).join("");
 
     app.innerHTML=
@@ -267,7 +283,7 @@
     g.fillStyle="#ff86bd";g.font="700 22px 'Space Mono',monospace";g.fillText(t.receiver,92,374);g.fillStyle="#fff4f7";g.font="700 42px 'Oswald','Noto Sans SC','Noto Sans JP',sans-serif";g.fillText(fitInvoiceText(g,order.name,650,42),92,425);
     g.fillStyle="#ff86bd";g.font="700 20px 'Space Mono',monospace";g.fillText(t.invoiceItems,92,515);g.textAlign="center";g.fillText(t.invoiceQty,1240,515);g.textAlign="right";g.fillText(t.invoiceTotal,1505,515);g.textAlign="left";
     var y=580;
-    items.slice(0,5).forEach(function(item){var p=prod(item.id);if(!p)return;g.fillStyle="#fff4f7";g.fillText(fitInvoiceText(g,p.title,850,36),92,y);g.fillStyle="#e4afbf";g.font="400 20px 'Space Mono',monospace";g.fillText(p.cat[LANG],92,y+35);g.textAlign="center";g.fillStyle="#fff4f7";g.font="700 30px 'Space Mono',monospace";g.fillText(String(item.qty),1240,y+12);g.textAlign="right";g.fillText(money(p.price*item.qty),1505,y+12);g.textAlign="left";g.strokeStyle="rgba(255,134,189,.16)";g.beginPath();g.moveTo(92,y+66);g.lineTo(1505,y+66);g.stroke();y+=116;});
+    items.slice(0,5).forEach(function(item){var p=prod(item.id);if(!p)return;g.fillStyle="#fff4f7";g.fillText(fitInvoiceText(g,productTitle(p),850,36),92,y);g.fillStyle="#e4afbf";g.font="400 20px 'Space Mono',monospace";g.fillText(p.cat[LANG],92,y+35);g.textAlign="center";g.fillStyle="#fff4f7";g.font="700 30px 'Space Mono',monospace";g.fillText(String(item.qty),1240,y+12);g.textAlign="right";g.fillText(money(p.price*item.qty),1505,y+12);g.textAlign="left";g.strokeStyle="rgba(255,134,189,.16)";g.beginPath();g.moveTo(92,y+66);g.lineTo(1505,y+66);g.stroke();y+=116;});
     g.textAlign="right";g.fillStyle="#ff86bd";g.font="700 22px 'Space Mono',monospace";g.fillText(t.invoiceTotal,1265,880);g.fillStyle="#fff4f7";g.font="700 64px 'Oswald',sans-serif";g.fillText(money(order.amount),1505,890);g.textAlign="left";
     g.fillStyle="#ec0050";g.font="700 18px 'Space Mono',monospace";g.fillText("UNOFFICIAL / FAN-MADE",92,958);
     downloadCanvas(c,order.no+"-invoice.png");

@@ -828,7 +828,7 @@
       }
       prefetch(link.href);
       if(link.pathname.endsWith("/ticket.html"))prefetch("booking-20260830m.js?v=20260830c");
-      if(link.pathname.endsWith("/shop.html"))prefetch("shop-20260830i.js?v=20260830-qty99-e");
+      if(link.pathname.endsWith("/shop.html"))prefetch("shop-20260830i.js?v=20261221a");
     }
     if(window.IntersectionObserver){
       var timers=new Map();

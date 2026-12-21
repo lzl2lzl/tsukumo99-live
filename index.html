@@ -8,7 +8,7 @@
 <title>DiŹ WORLD TOUR 2026 — TSUKUMO99 [proto]</title>
 <link rel="preload" as="image" href="assets/hero-desktop-square.webp" type="image/webp" media="(min-width: 761px)" fetchpriority="high" />
 <link rel="preload" as="image" href="assets/hero-mobile.webp" type="image/webp" media="(max-width: 760px)" fetchpriority="high" />
-<link rel="preload" as="script" href="page-transition.js?v=20260831t" fetchpriority="high" />
+<link rel="preload" as="script" href="page-transition.js?v=20261221a" fetchpriority="high" />
 <script>
 // Start one silent range request while the page scripts are still downloading.
 if(window===window.top&&!navigator.connection?.saveData&&!/2g/.test(navigator.connection?.effectiveType)){
@@ -227,13 +227,15 @@ main>.sec:first-child{border-top:0;padding-top:clamp(4.4rem,11vh,7.5rem);}
 .gd .meta{padding:.7rem .8rem;display:flex;justify-content:space-between;align-items:center;font-family:var(--mono);font-size:.62rem;}
 .gd .meta b{color:var(--paper);font-weight:400;letter-spacing:.03em;}
 .gd .meta .pr{color:var(--hot);}
-.shop-feature{display:grid;grid-template-columns:minmax(0,260px) 1fr;gap:clamp(1.2rem,3vw,2.2rem);align-items:center;border:1px solid rgba(255,134,189,.14);border-radius:.7rem;padding:clamp(1rem,2.2vw,1.5rem);text-decoration:none;color:inherit;transition:border-color .25s,transform .25s;}
+.featured-goods{display:grid;gap:1rem;}
+@media(min-width:1080px){.featured-goods{grid-template-columns:repeat(2,minmax(0,1fr));}}
+.shop-feature{display:grid;grid-template-columns:min(42%,260px) minmax(0,1fr);gap:clamp(1rem,2vw,2rem);align-items:center;border:1px solid rgba(255,134,189,.14);border-radius:.7rem;padding:clamp(1rem,1.6vw,1.5rem);text-decoration:none;color:inherit;transition:border-color .25s,transform .25s;}
 .shop-feature:hover{border-color:var(--pink);transform:translateY(-4px);}
 .sf-cover{position:relative;}
 .sf-cover img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:.5rem;display:block;}
 .sf-badge{position:absolute;top:.6rem;left:.6rem;font-family:var(--mono);font-weight:700;font-size:.75rem;letter-spacing:.06em;color:var(--paper);background:rgba(236,0,80,.92);padding:.28rem .5rem;border-radius:999px;}
 .sf-cat{font:600 .75rem/1.5 var(--body);letter-spacing:.1em;color:var(--muted);margin:0;}
-.sf-title{font-family:var(--display);font-weight:700;font-style:italic;text-transform:uppercase;font-size:clamp(1.6rem,4vw,2.4rem);line-height:.95;margin:.3rem 0 0;color:var(--paper);}
+.sf-title{font-family:var(--display);font-weight:700;font-style:italic;text-transform:uppercase;font-size:clamp(1.5rem,2.2vw,2.4rem);line-height:1.16;text-wrap:balance;margin:.3rem 0 0;color:var(--paper);}
 .sf-sub{font:400 1rem/1.65 var(--body);color:var(--pink);margin:.5rem 0 0;}
 .sf-price{font-family:var(--display);font-weight:700;font-size:1.6rem;color:var(--hot);margin:.6rem 0 0;}
 .sf-cta{margin-top:.5rem;}
@@ -303,7 +305,12 @@ main>.sec:first-child{border-top:0;padding-top:clamp(4.4rem,11vh,7.5rem);}
   .news-row,.live-row{flex-direction:column;align-items:flex-start;gap:.375rem;}
   .live-row .date{order:-1;}
   .live-row .city{flex:auto;}
-  .shop-feature{grid-template-columns:1fr;}
+  .shop-feature{padding:.85rem;gap:.9rem;}
+  .sf-title{font-size:clamp(1.05rem,4.7vw,1.5rem);}
+  .sf-badge{font-size:.54rem;left:.4rem;top:.4rem;}
+  .sf-cat{font-size:.62rem;}
+  .sf-sub{font-size:.8rem;line-height:1.45;}
+  .sf-price{font-size:1.2rem;margin-top:.25rem;}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.2s!important;}
@@ -415,16 +422,28 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
       <div><p class="sec-ey">GOODS</p><h2 class="sec-title" data-home="goodsTitle">周边</h2></div>
       <a class="more" href="shop.html" data-home="viewAll">查看全部 <i class="action-mark" aria-hidden="true"></i></a>
     </div>
-        <a class="shop-feature reveal" href="product.html?id=diz-album-01">
+    <div class="featured-goods">
+      <a class="shop-feature reveal" href="product.html?id=diz-album-01">
         <div class="sf-cover"><img src="assets/hero-desktop-square.webp" alt="ONCE AND FOR ALL" loading="lazy" /><span class="sf-badge" data-home="goodsBadge">限定 / LIMITED</span></div>
-      <div class="sf-info">
-        <p class="sf-cat" data-home="goodsCat">专辑 · CD</p>
-        <h3 class="sf-title">ONCE AND FOR ALL</h3>
-        <p class="sf-sub" data-home="goodsSub">DiŹ 首张世界巡演纪念专辑</p>
-        <div class="sf-price">◈128</div>
-        <span class="sf-cta" data-home="goodsEnter">查看详情 <i class="action-mark" aria-hidden="true"></i></span>
-      </div>
-    </a>
+        <div class="sf-info">
+          <p class="sf-cat" data-home="goodsCat">专辑 · CD</p>
+          <h3 class="sf-title">ONCE AND FOR ALL</h3>
+          <p class="sf-sub" data-home="goodsSub">DiŹ 首张世界巡演纪念专辑</p>
+          <div class="sf-price">◈128</div>
+          <span class="sf-cta" data-home="goodsEnter">查看详情 <i class="action-mark" aria-hidden="true"></i></span>
+        </div>
+      </a>
+      <a class="shop-feature reveal" href="product.html?id=tsukumo-bird-speaker">
+        <div class="sf-cover"><img src="assets/tsukumo-bird-640.webp" alt="" loading="lazy" decoding="async" /><span class="sf-badge" data-home="goodsBadge">限定 / LIMITED</span></div>
+        <div class="sf-info">
+          <p class="sf-cat" data-home="speakerCat">音响装置 · SPEAKER</p>
+          <h3 class="sf-title" data-home="speakerTitle">月云鸟牌音响</h3>
+          <p class="sf-sub" data-home="speakerSub">巡演的下一站，你的房间。</p>
+          <div class="sf-price">◈199</div>
+          <span class="sf-cta" data-home="goodsEnter">查看详情 <i class="action-mark" aria-hidden="true"></i></span>
+        </div>
+      </a>
+    </div>
   </section>
 
   <footer class="foot reveal">
@@ -488,6 +507,7 @@ var HOME_COPY={
     venues:["上海 · 梅赛德斯-奔弛文化中心","广州 · 宝宁广州国际体育演艺中心","北京 · 凯迪拉刻中心"],
     profileDesc:"乐队成员档案现已开放，拨动中央旋钮切换查看。",profileEnter:"查看成员档案",roles:["主唱","吉他","鼓","键盘","贝斯","经纪人"],
     goodsBadge:"限定 / LIMITED",goodsCat:"专辑 · CD",goodsSub:"DiŹ 首张世界巡演纪念专辑",goodsEnter:"查看详情",
+    speakerCat:"音响装置 · SPEAKER",speakerTitle:"月云鸟牌音响",speakerSub:"巡演的下一站，你的房间。",
     disclaimer:"非官方粉丝同人企划，与任何真实艺人、乐队、场馆或票务平台无关，仅供娱乐。所有场次、地址、座位、票券、商品与支付均为虚构模拟。不收集用户信息，不涉及真实支付。",
     creditWeb:"网页设计",creditVisual:"主视觉",creditSound:"互动音效",aria:{heroMore:"了解更多"}
   },
@@ -498,6 +518,7 @@ var HOME_COPY={
     venues:["上海 · メルセデス・ベンヅアリーナ","広州 · 宝寧広州国際体育演芸センター","北京 · キャデラッグ・アリーナ"],
     profileDesc:"バンドメンバーのプロフィールを公開しました。中央のダイヤルを回して切り替えられます。",profileEnter:"メンバーを見る",roles:["ボーカル","ギター","ドラム","キーボード","ベース","マネージャー"],
     goodsBadge:"限定",goodsCat:"アルバム · CD",goodsSub:"DiŹ 初のワールドツアー記念アルバム",goodsEnter:"詳細を見る",
+    speakerCat:"オーディオ · スピーカー",speakerTitle:"月雲鳥印のスピーカー",speakerSub:"ツアーの次の会場は、あなたの部屋。",
     disclaimer:"本サイトは非公式のファン企画であり、実在する出演者、バンド、会場、チケット販売事業者とは関係ありません。公演、住所、座席、チケット、商品、決済はすべて架空のシミュレーションです。個人情報の収集や実際の決済は行いません。",
     creditWeb:"ウェブデザイン",creditVisual:"メインビジュアル",creditSound:"インタラクティブ音響",aria:{heroMore:"詳しく見る"}
   },
@@ -508,6 +529,7 @@ var HOME_COPY={
     venues:["SHANGHAI · MERCEDES-BENS ARENA","GUANGZHOU · BAONANG GUANGZHOU INTERNATIONAL SPORTS AND PERFORMING ARTS CENTER","BEIJING · CADILLAX ARENA"],
     profileDesc:"The band member files are now open. Turn the center dial to browse.",profileEnter:"VIEW MEMBER FILES",roles:["VOCAL","GUITAR","DRUMS","KEYBOARD","BASS","MANAGER"],
     goodsBadge:"LIMITED",goodsCat:"ALBUM · CD",goodsSub:"DiŹ First World Tour Album",goodsEnter:"VIEW DETAILS",
+    speakerCat:"AUDIO · SPEAKER",speakerTitle:"TSUKUMO BIRD SPEAKER",speakerSub:"Next stop on the tour: your room.",
     disclaimer:"This is an unofficial fan-made project for entertainment only and is not affiliated with any real performers, bands, venues or ticketing platforms. All shows, addresses, seats, tickets, goods and payment flows are fictional simulations. No personal information is collected and no real payment is made.",
     creditWeb:"WEB DESIGN",creditVisual:"KEY VISUAL",creditSound:"INTERACTIVE SOUND",aria:{heroMore:"Discover more"}
   }
@@ -526,7 +548,7 @@ function applyHomeLanguage(L){
   document.documentElement.lang=L==="jp"?"ja":L==="en"?"en":"zh-CN";
   window.DiZLang=L;
   document.querySelectorAll("button[data-lang]").forEach(function(x){x.classList.toggle("on",x.dataset.lang===L);});
-  ["newsTitle","ticketTitle","ticketDesc","profileTitle","goodsTitle","profileDesc","goodsBadge","goodsCat","goodsSub","disclaimer","creditWeb","creditVisual","creditSound"].forEach(function(key){setHomeText(key,c[key]);});
+  ["newsTitle","ticketTitle","ticketDesc","profileTitle","goodsTitle","profileDesc","goodsBadge","goodsCat","goodsSub","speakerCat","speakerTitle","speakerSub","disclaimer","creditWeb","creditVisual","creditSound"].forEach(function(key){setHomeText(key,c[key]);});
   ["heroMore","viewAll","profileEnter","goodsEnter"].forEach(function(key){setHomeLead(key,c[key]);});
   c.news.forEach(function(value,i){setHomeText("news"+i,value);});
   c.venues.forEach(function(value,i){setHomeText("venue"+i,value);});
@@ -642,7 +664,7 @@ cheer.addEventListener("pointerup",function(){if(drag&&!drag.moved)wave();drag=n
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}});},{threshold:.12,rootMargin:"0px 0px -8% 0px"});
 document.querySelectorAll(".reveal").forEach(function(el){io.observe(el);});
 </script>
-<script src="page-transition.js?v=20260831t"></script>
+<script src="page-transition.js?v=20261221a"></script>
 <script defer src="./cp33-return.js"></script>
 </body>
 </html>
