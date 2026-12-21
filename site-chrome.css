@@ -70,6 +70,17 @@ body.music-host>:not(.site-page,.music-disc,.concert-lights,.disc-trail,.cheer-e
 .site-page[hidden]{visibility:hidden;pointer-events:none;}
 .site-page{position:fixed;inset:0;width:100%;height:100%;border:0;display:block;}
 body.music-host{margin:0;overflow:hidden;}
+html[aria-busy=true]::after{
+  content:"";position:fixed;inset:0 0 auto;height:2px;z-index:9999;
+  background:var(--pink);pointer-events:none;transform-origin:left;
+  animation:section-progress 2.4s ease-out both;
+}
+@keyframes section-progress{from{transform:scaleX(.08)}to{transform:scaleX(.94)}}
+.music-disc.buffering .record{
+  border:2px solid transparent;border-top-color:#ffeaf1;
+  animation-duration:.85s;
+}
+@media(prefers-reduced-motion:reduce){html[aria-busy=true]::after{animation:none;}}
 .sound-toggle{
   display:grid;place-items:center;width:44px;height:44px;padding:0;
   color:var(--paper);background:transparent;border:0;

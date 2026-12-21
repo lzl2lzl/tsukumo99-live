@@ -14,18 +14,8 @@
     window.setTimeout(function(){loader.classList.add("is-leaving");window.setTimeout(function(){loader.remove();},reduce?170:420);},reduce?80:800);
   }
 
-  // Warm the seven animation frames before the first manual tap. Returning
-  // visitors may keep the discovery flag after the image cache is evicted;
-  // without this, a slow mobile connection can spend the whole first wave
-  // downloading frames and make the button appear unresponsive.
-  (function preloadCheerFrames(){
-    if(!document.getElementById("cheer"))return;
-    for(var frameIndex=0;frameIndex<7;frameIndex+=1){
-      var frameImage=new Image();
-      frameImage.decoding="async";
-      frameImage.src="assets/cheer-frame-"+frameIndex+".webp";
-    }
-  })();
+  var embedded=window.frameElement?.classList.contains("site-page");
+  var conserveData=navigator.connection?.saveData||/2g/.test(navigator.connection?.effectiveType);
 
   // Share the LIVE tap samples between the profile switch and Utsugi.
   var interactionSoundLayers={
@@ -34,12 +24,12 @@
     violet:{src:"assets/audio/grape-nectar/violet-pad.wav",volume:.92}
   };
   // Keep one audio element alive while the standalone HTML pages change.
-  var player=window.frameElement?.classList.contains("site-page")
+  var player=embedded
     ? window.parent.DiZPlayer : createPlayer();
   window.DiZPlayer=player;
   function createPlayer(){
     var music=new Audio();
-    music.preload="none";
+    music.preload=conserveData?"none":"metadata";
     music.loop=true;
     music.volume=.35;
     // Temporary public-domain recording: https://commons.wikimedia.org/wiki/File:Moonlight_Sonata.ogg
@@ -69,16 +59,55 @@
     }
     var frame=null;
     var sections=new Map();
-    var initialPath=location.pathname;
+    function pagePath(path){return path.replace(/\/$/,"/index.html");}
+    var initialPath=pagePath(location.pathname);
+    var pending=null;
+    var preparing=null;
+    function sectionFrame(url){
+      var el=document.createElement("iframe");
+      el.className="site-page";
+      el.dataset.path=url.pathname;
+      el.hidden=true;
+      el.title=document.title;
+      el.src=url.href;
+      return el;
+    }
+    // Prepare only the read-only news section, never a cart or checkout.
+    state.isLoading=function(){
+      return !!(pending||preparing||(!music.paused&&!music.error&&music.readyState<3));
+    };
+    state.prepareNews=function(url){
+      if(state.isLoading()||sections.has(url.pathname)||initialPath===url.pathname||document.hidden)return;
+      var el=sectionFrame(url);
+      preparing=el;
+      function prepared(){
+        el.removeEventListener("dizready",prepared);
+        el.removeEventListener("load",prepared);
+        if(preparing!==el)return;
+        preparing=null;
+        if(el.contentDocument?.querySelector(".sound-toggle")&&el.contentWindow.DiZLanguage){
+          sections.set(url.pathname,el);
+        }else el.remove();
+      }
+      el.addEventListener("dizready",prepared);
+      el.addEventListener("load",prepared);
+      document.body.append(el);
+    };
     var initialTitle=document.title;
     var initialLanguage=window.DiZLanguage.get();
     var initialScroll=0;
     var navigationId=0;
 
     function showPage(url,push){
+      if(push&&pending&&pending.src===url.href)return;
       var request=++navigationId;
       var language=url.searchParams.get("lang")||window.DiZLanguage.get();
-      var path=url.pathname;
+      var path=pagePath(url.pathname);
+      if(pending){
+        document.documentElement.removeAttribute("aria-busy");
+        pending.remove();
+        pending=null;
+      }
       var reusable=/\/(index|news|ticket|profile|shop)\.html$/.test(path);
       var useInitial=reusable&&path===initialPath&&language===initialLanguage;
       var next=useInitial?null:sections.get(path);
@@ -121,17 +150,23 @@
         activate();
         return;
       }
-      next=document.createElement("iframe");
-      next.className="site-page";
-      next.dataset.path=path;
-      next.hidden=true;
-      next.title=document.title;
-      next.src=url.href;
-      next.onload=function(){
+      if(preparing){
+        if(preparing.src===url.href)next=preparing;
+        else preparing.remove();
+        preparing=null;
+      }
+      if(!next)next=sectionFrame(url);
+      pending=next;
+      document.documentElement.setAttribute("aria-busy","true");
+      function ready(){
+        next.onload=null;
+        next.removeEventListener("dizready",ready);
+        if(pending===next)pending=null;
         if(request!==navigationId){
           next.remove();
           return;
         }
+        document.documentElement.removeAttribute("aria-busy");
         if(!next.contentWindow.DiZLanguage||!next.contentDocument.querySelector(".sound-toggle")){
           next.remove();
           location.replace(url.href);
@@ -140,7 +175,10 @@
         if(reusable)sections.set(path,next);
         activate();
       };
-      document.body.append(next);
+      // A section can be used once its scripts have run. Images need not block it.
+      next.addEventListener("dizready",ready);
+      next.onload=ready;
+      if(!next.isConnected)document.body.append(next);
     }
     function navigate(href){
       var url=new URL(href,location.href);
@@ -153,11 +191,12 @@
       showPage(url,true);
     }
     window.addEventListener("popstate",function(){
-      if(frame||location.pathname!==initialPath)showPage(new URL(location.href));
+      if(frame||pending||pagePath(location.pathname)!==initialPath)showPage(new URL(location.href));
     });
     function update(){
       if(state.render)state.render();
     }
+    music.addEventListener("waiting",update);
     music.addEventListener("playing",update);
     music.addEventListener("pause",update);
     music.addEventListener("error",update);
@@ -257,17 +296,20 @@
       player.sound.dataset.enabled=String(!player.muted);
       label(deck,copy[music.error?4:playing?3:2]);
       deck.classList.toggle("playing",playing);
+      deck.classList.toggle("buffering",playing&&music.readyState<3);
       deck.classList.toggle("failed",!!music.error);
       lights.classList.toggle("on",player.musicEnabled&&!music.error);
-      if(playing&&!reduce&&!lightFrame)lightFrame=requestAnimationFrame(pulse);
+      if(playing&&music.readyState>=3&&!reduce&&!lightFrame)lightFrame=requestAnimationFrame(pulse);
     }
-    var lightFrame=0;
+    var lightFrame=0,lastPulse=0;
     var intensity=0;
     var recentPeak=.08;
-    function pulse(){
+    function pulse(now){
       lightFrame=0;
-      if(music.paused||music.error||!lights.isConnected)return;
-      if(player.analyser){
+      if(music.paused||music.error||music.readyState<3||!lights.isConnected)return;
+      if(!player.analyser)return;
+      if(now-lastPulse>=32){
+        lastPulse=now;
         var samples=player.samples;
         player.analyser.getFloatTimeDomainData(samples);
         var power=0;
@@ -692,21 +734,34 @@
   (function initCheerDiscovery(){
     var cheer=document.getElementById("cheer");
     if(!cheer||reduce||typeof window.__tsukumoWaveCheerVisual!=="function")return;
+    if(embedded||conserveData)return;
     var key="tsukumo99-cheer-discovery-v1";
-    try{if(localStorage.getItem(key)==="1")return;localStorage.setItem(key,"1");}catch(error){}
+    try{if(localStorage.getItem(key)==="1")return;}catch(error){}
     function reveal(){
       if(document.querySelector(".page-loader")){window.setTimeout(reveal,180);return;}
+      if(document.hidden||document.body.classList.contains("music-host"))return;
+      try{localStorage.setItem(key,"1");}catch(error){}
       var step=0;
       function waveAgain(){
-        if(step>=3||document.hidden)return;
+        if(step>=3||document.hidden||document.body.classList.contains("music-host"))return;
         window.__tsukumoWaveCheerVisual();
         step+=1;
         if(step<3)window.setTimeout(waveAgain,1180);
       }
       waveAgain();
     }
-    if("requestIdleCallback" in window)requestIdleCallback(reveal,{timeout:900});
-    else window.setTimeout(reveal,650);
+    // Only warm the five distinct moving frames, one at a time after first paint.
+    var queue=[1,2,3,5,6];
+    function warm(){
+      if(document.hidden||document.body.classList.contains("music-host"))return;
+      if(player.isLoading()){setTimeout(warm,500);return;}
+      if(!queue.length){reveal();return;}
+      var img=new Image();
+      img.fetchPriority="low";
+      img.onload=warm;
+      img.src="assets/cheer-frame-"+queue.shift()+".webp";
+    }
+    setTimeout(warm,1500);
   })();
 
   document.addEventListener("click",function(event){
@@ -719,4 +774,52 @@
     document.body.classList.remove("menu-open");
     window.DiZNavigate(url.href);
   },true);
+
+  document.addEventListener("DOMContentLoaded",function(){
+    if(embedded){
+      window.frameElement.dispatchEvent(new Event("dizready"));
+      if(!window.frameElement)return;
+    }
+    if(conserveData||location.protocol==="file:")return;
+    // Start low-priority requests only for destinations the visitor can see.
+    var warmed=new Set();
+    function prefetch(href){
+      if(warmed.has(href))return;
+      warmed.add(href);
+      var hint=document.createElement("link");
+      hint.rel="prefetch";
+      hint.href=href;
+      document.head.append(hint);
+    }
+    function warmLink(link){
+      if(!link||player.isLoading()||link.origin!==location.origin||warmed.has(link.href)||
+         !/\/(news|ticket|shop|profile)\.html$/.test(link.pathname))return;
+      if(link.pathname.endsWith("/news.html")){
+        player.prepareNews(new URL(link.href));
+        return;
+      }
+      prefetch(link.href);
+      if(link.pathname.endsWith("/ticket.html"))prefetch("booking-20260830m.js?v=20260830c");
+      if(link.pathname.endsWith("/shop.html"))prefetch("shop-20260830i.js?v=20260830-qty99-e");
+    }
+    if(window.IntersectionObserver){
+      var timers=new Map();
+      var observer=new IntersectionObserver(function(entries){
+        entries.forEach(function(entry){
+          var link=entry.target;
+          clearTimeout(timers.get(link));
+          timers.delete(link);
+          if(!entry.isIntersecting)return;
+          timers.set(link,setTimeout(function(){
+            timers.delete(link);
+            if(link.getClientRects().length)warmLink(link);
+          },250));
+        });
+      });
+      document.querySelectorAll("a.more,a.portal-preview").forEach(function(link){observer.observe(link);});
+    }
+    document.addEventListener("pointerover",function(event){
+      if(event.pointerType==="mouse")warmLink(event.target.closest("a[href]"));
+    },{passive:true});
+  },{once:true});
 })();
