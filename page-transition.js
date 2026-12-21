@@ -61,7 +61,7 @@
     // Temporary public-domain recording: https://commons.wikimedia.org/wiki/File:Moonlight_Sonata.ogg
     music.src="assets/audio/site-bgm.mp3";
     var state={
-      music:music,started:false,effects:false,released:false,position:null,
+      music:music,muted:true,musicEnabled:false,released:false,position:null,
       render:null,navigate:navigate,connectLights:connectLights
     };
     function connectLights(){
@@ -102,17 +102,21 @@
         next.focus();
       };
       document.body.className="music-host";
-      document.body.replaceChildren(next);
+      // Leave the record and light beams mounted so their animations keep time.
+      for(var child of Array.from(document.body.children)){
+        if(child!==state.deck&&child!==state.lights)child.remove();
+      }
+      document.body.prepend(next);
       frame=next;
     }
     function navigate(href){
       var url=new URL(href,location.href);
-      if((!state.started&&!state.position)||url.protocol==="file:"||url.origin!==location.origin||
+      if(url.protocol==="file:"||url.origin!==location.origin||
          !/\/(index|profile|news|ticket|shop|product|checkout)\.html$/.test(url.pathname)){
         location.assign(url.href);
         return;
       }
-      history.pushState(null,"",url.href);
+      if(url.href!==location.href)history.pushState(null,"",url.href);
       showPage(url);
     }
     window.addEventListener("popstate",function(){
@@ -141,7 +145,7 @@
     activeSound=null;
   }
   window.DiZPlayInteractionSound=function(name){
-    if(!player.effects)return;
+    if(player.muted)return;
     try{
       var layer=interactionSoundLayers[name];
       if(!layer.audio){
@@ -165,15 +169,33 @@
     if(!burger)return;
     var music=player.music;
     var labels={
-      cn:["开启点击音","关闭点击音","播放音乐","暂停音乐","音乐加载失败，点击重试"],
-      jp:["効果音をオン","効果音をオフ","音楽を再生","音楽を一時停止","再試行"],
-      en:["Enable click sounds","Mute click sounds","Play music","Pause music","Retry music"]
+      cn:["取消全局静音","全局静音","播放音乐","暂停音乐","音乐加载失败，点击重试"],
+      jp:["ミュート解除","すべて消音","音楽を再生","音楽を一時停止","再試行"],
+      en:["Unmute all sounds","Mute all sounds","Play music","Pause music","Retry music"]
     };
     var sound=document.createElement("button");
     sound.type="button";
     sound.className="sound-toggle";
     sound.innerHTML='<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h4l5-4v14l-5-4H3z"/><path class="muted" d="M16 9l6 6m0-6-6 6"/><path class="audible" d="M16 8q4 4 0 8m3-11q7 7 0 14"/></svg>';
     burger.before(sound);
+    player.sound=sound;
+    player.language=window.DiZLanguage.get();
+    sound.addEventListener("click",function(){
+      stopInteractionSound();
+      player.toggleMute();
+    });
+    document.addEventListener("dizlanguagechange",function(){
+      player.language=window.DiZLanguage.get();
+      player.render();
+      if(window.frameElement?.classList.contains("site-page")){
+        window.parent.history.replaceState(null,"",location.href);
+        window.parent.document.documentElement.lang=document.documentElement.lang;
+      }
+    });
+    if(player.deck){
+      player.render();
+      return;
+    }
 
     var deck=document.createElement("button");
     deck.type="button";
@@ -183,6 +205,8 @@
     lights.className="concert-lights";
     lights.setAttribute("aria-hidden","true");
     lights.innerHTML='<i></i><i></i><i></i><i></i><i></i><i></i>';
+    player.deck=deck;
+    player.lights=lights;
     document.body.append(lights,deck);
 
     function label(control,text){
@@ -190,14 +214,14 @@
       control.setAttribute("aria-label",text);
     }
     function render(){
-      var copy=labels[window.DiZLanguage.get()]||labels.cn;
+      var copy=labels[player.language]||labels.cn;
       var playing=!music.paused&&!music.error;
-      label(sound,copy[player.effects?1:0]);
-      sound.dataset.enabled=String(player.effects);
+      label(player.sound,copy[player.muted?0:1]);
+      player.sound.dataset.enabled=String(!player.muted);
       label(deck,copy[music.error?4:playing?3:2]);
       deck.classList.toggle("playing",playing);
       deck.classList.toggle("failed",!!music.error);
-      lights.classList.toggle("on",playing);
+      lights.classList.toggle("on",player.musicEnabled&&!music.error);
       if(playing&&!reduce&&!lightFrame)lightFrame=requestAnimationFrame(pulse);
     }
     var lightFrame=0;
@@ -221,21 +245,28 @@
     }
     function play(){
       if(music.error)music.load();
-      player.started=true;
+      player.musicEnabled=true;
       player.connectLights();
       music.play().catch(render);
       render();
     }
-    sound.addEventListener("click",function(){
-      player.effects=!player.effects;
-      if(!player.effects)stopInteractionSound();
-      if(player.effects&&!player.released){
+    function unmute(){
+      player.muted=false;
+      if(!player.released){
         player.released=true;
+        player.musicEnabled=true;
         deck.classList.add("release");
-        if(!player.started)play();
+      }
+      if(player.musicEnabled)play();
+    }
+    player.toggleMute=function(){
+      if(player.muted)unmute();
+      else{
+        player.muted=true;
+        music.pause();
       }
       render();
-    });
+    };
 
     var drag=null;
     var moved=false;
@@ -273,19 +304,18 @@
     deck.addEventListener("lostpointercapture",function(){drag=null;});
     deck.addEventListener("click",function(e){
       if(moved&&e.detail!==0)return;
-      if(music.paused||music.error)play();
-      else music.pause();
+      if(player.muted){
+        player.musicEnabled=true;
+        unmute();
+      }else if(music.paused||music.error)play();
+      else{
+        player.musicEnabled=false;
+        music.pause();
+      }
       render();
     });
     player.render=render;
     render();
-    document.addEventListener("dizlanguagechange",function(){
-      render();
-      if(window.frameElement?.classList.contains("site-page")){
-        window.parent.history.replaceState(null,"",location.href);
-        window.parent.document.documentElement.lang=document.documentElement.lang;
-      }
-    });
   })();
 
   // Utsugi plays three quiet taps, then one louder tap.
@@ -306,7 +336,7 @@
     };
 
     function playCheerSound(){
-      if(!player.effects)return;
+      if(player.muted)return;
       var now=Date.now();
       if(now-lastTap>2400)soundStep=0;
       lastTap=now;
@@ -445,7 +475,7 @@
     if(!link||event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
     var url;
     try{url=new URL(link.href,window.location.href);}catch(error){return;}
-    if(url.origin!==window.location.origin||url.pathname===window.location.pathname||link.target==="_blank"||link.hasAttribute("download")||url.protocol==="mailto:"||url.protocol==="tel:")return;
+    if(url.origin!==window.location.origin||link.getAttribute("href").startsWith("#")||link.target==="_blank"||link.hasAttribute("download")||url.protocol==="mailto:"||url.protocol==="tel:")return;
     event.preventDefault();
     document.body.classList.remove("menu-open");
     curtain.className="page-curtain";curtain.style.transform="";curtain.getBoundingClientRect();curtain.classList.add("is-covering");
