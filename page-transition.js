@@ -30,7 +30,7 @@
   // Share the LIVE tap samples between the profile switch and Utsugi.
   var interactionSoundLayers={
     core:{src:"assets/audio/grape-nectar/main-core.wav",volume:.68},
-    bubble:{src:"assets/audio/grape-nectar/bubble-grain.wav",volume:.8},
+    bubble:{src:"assets/audio/grape-nectar/bubble-grain.wav",volume:1},
     violet:{src:"assets/audio/grape-nectar/violet-pad.wav",volume:.92}
   };
   // Keep one audio element alive while the standalone HTML pages change.
@@ -110,6 +110,7 @@
           window.scrollTo(0,initialScroll);
         }
         state.sound=page.querySelector(".sound-toggle");
+        state.lights.classList.toggle("hero-stage",!!page.querySelector("#hero"));
         state.language=view.DiZLanguage.get();
         document.documentElement.lang=page.documentElement.lang;
         state.render();
@@ -209,7 +210,8 @@
     sound.type="button";
     sound.className="sound-toggle";
     sound.innerHTML='<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h4l5-4v14l-5-4H3z"/><path class="muted" d="M16 9l6 6m0-6-6 6"/><path class="audible" d="M16 8q4 4 0 8m3-11q7 7 0 14"/></svg>';
-    burger.before(sound);
+    var cart=document.querySelector(".topbar #cartBtn");
+    (cart||burger).before(sound);
     if(!player.deck){
       player.sound=sound;
       player.language=window.DiZLanguage.get();
@@ -234,6 +236,10 @@
     deck.innerHTML='<span class="record"></span><span class="disc-symbol"></span>';
     var lights=document.createElement("div");
     lights.className="concert-lights";
+    lights.classList.toggle("hero-stage",!!document.querySelector("#hero"));
+    lights.addEventListener("animationend",function(event){
+      if(event.animationName==="stage-respond")lights.classList.remove("cheering");
+    });
     lights.setAttribute("aria-hidden","true");
     lights.innerHTML='<i></i><i></i><i></i><i></i><i></i><i></i>';
     player.deck=deck;
@@ -301,15 +307,110 @@
 
     var drag=null;
     var moved=false;
+    var trail=null;
+    var points=[];
+    var lifetime=380;
+    // Smooth adjacent samples with midpoint quadratics. Fill each ribbon once
+    // so overlapping line caps never form bright dots along the gesture.
+    function trailEdges(now){
+      var edges=[];
+      var first=points[0];
+      var x=first.x,y=first.y,time=first.time;
+      for(var i=1;i<points.length;i++){
+        var control=points[i-1],next=points[i];
+        var end=i===points.length-1?next:{
+          x:(control.x+next.x)/2,y:(control.y+next.y)/2,time:(control.time+next.time)/2
+        };
+        var steps=Math.max(2,Math.ceil(Math.hypot(end.x-x,end.y-y)/5));
+        for(var j=0;j<=steps;j++){
+          var t=j/steps,u=1-t;
+          var dx=u*(control.x-x)+t*(end.x-control.x);
+          var dy=u*(control.y-y)+t*(end.y-control.y);
+          var length=Math.hypot(dx,dy);
+          if(length<.001)continue;
+          var stamp=u*u*time+2*u*t*control.time+t*t*end.time;
+          var life=Math.max(0,Math.min(1,1-(now-stamp)/lifetime));
+          var radius=life*life*(5+Math.min(7,next.speed*3));
+          edges.push({
+            x:u*u*x+2*u*t*control.x+t*t*end.x,
+            y:u*u*y+2*u*t*control.y+t*t*end.y,
+            nx:-dy*radius/length,ny:dx*radius/length
+          });
+        }
+        x=end.x;y=end.y;time=end.time;
+      }
+      return edges;
+    }
+    function paintRibbon(ctx,edges,scale,color){
+      ctx.beginPath();
+      for(var point of edges)ctx.lineTo(point.x+point.nx*scale,point.y+point.ny*scale);
+      for(var i=edges.length-1;i>=0;i--){
+        var edge=edges[i];
+        ctx.lineTo(edge.x-edge.nx*scale,edge.y-edge.ny*scale);
+      }
+      ctx.closePath();
+      ctx.fillStyle=color;
+      ctx.fill();
+    }
+    function drawTrail(now){
+      var last=points[points.length-1];
+      if(now-last.time>=lifetime){
+        trail.remove();
+        trail=null;
+        points=[];
+        return;
+      }
+      while(points.length>3&&now-points[2].time>lifetime)points.shift();
+      var ctx=trail.getContext("2d");
+      ctx.clearRect(0,0,innerWidth,innerHeight);
+      var edges=trailEdges(now);
+      ctx.globalAlpha=Math.min(1,1-(now-last.time)/lifetime);
+      ctx.shadowColor="#ff003e";
+      ctx.shadowBlur=18;
+      paintRibbon(ctx,edges,1,"#ff003d88");
+      ctx.shadowBlur=0;
+      paintRibbon(ctx,edges,.44,"#ff155caa");
+      paintRibbon(ctx,edges,.12,"#ffcadc");
+      requestAnimationFrame(drawTrail);
+    }
+    function traceDisc(x,y){
+      if(reduce)return;
+      var now=performance.now();
+      if(!trail){
+        trail=document.createElement("canvas");
+        trail.className="disc-trail";
+        trail.setAttribute("aria-hidden","true");
+        var scale=Math.min(devicePixelRatio,2);
+        trail.width=innerWidth*scale;
+        trail.height=innerHeight*scale;
+        trail.getContext("2d").scale(scale,scale);
+        document.body.insertBefore(trail,deck);
+        requestAnimationFrame(drawTrail);
+      }
+      var prev=points[points.length-1];
+      if(!prev||prev.drag!==drag){
+        prev={x:drag.centerX,y:drag.centerY,time:drag.time};
+        points=[prev];
+      }
+      var distance=Math.hypot(x-prev.x,y-prev.y);
+      var speed=distance/Math.max(1,now-prev.time);
+      if(prev.speed!==undefined)speed=prev.speed*.7+speed*.3;
+      points.push({x:x,y:y,time:now,drag:drag,speed:speed});
+      drag.centerX=x;
+      drag.centerY=y;
+      drag.time=now;
+    }
     function place(x,y){
-      var width=Math.max(1,innerWidth-deck.offsetWidth-16);
-      var height=Math.max(1,innerHeight-deck.offsetHeight-16);
+      var radius=deck.offsetWidth/2;
+      var width=Math.max(1,innerWidth-radius*2-16);
+      var height=Math.max(1,innerHeight-radius*2-16);
       var left=Math.max(0,Math.min(width,x-8));
       var top=Math.max(0,Math.min(height,y-8));
       deck.style.left=(left+8)+"px";
       deck.style.top=(top+8)+"px";
       deck.style.bottom="auto";
       player.position={x:left/width,y:top/height};
+      return {x:left+8+radius,y:top+8+radius};
     }
     function restorePosition(){
       if(!player.position)return;
@@ -321,7 +422,10 @@
     deck.addEventListener("pointerdown",function(e){
       if(!e.isPrimary||e.button!==0)return;
       var rect=deck.getBoundingClientRect();
-      drag={id:e.pointerId,x:e.clientX,y:e.clientY,left:rect.left,top:rect.top};
+      drag={
+        id:e.pointerId,x:e.clientX,y:e.clientY,left:rect.left,top:rect.top,
+        centerX:rect.left+rect.width/2,centerY:rect.top+rect.height/2,time:performance.now()
+      };
       moved=false;
       deck.setPointerCapture(e.pointerId);
     });
@@ -330,7 +434,8 @@
       var dx=e.clientX-drag.x,dy=e.clientY-drag.y;
       if(!moved&&Math.hypot(dx,dy)<7)return;
       moved=true;
-      place(drag.left+dx,drag.top+dy);
+      var center=place(drag.left+dx,drag.top+dy);
+      traceDisc(center.x,center.y);
     });
     deck.addEventListener("lostpointercapture",function(){drag=null;});
     deck.addEventListener("click",function(e){
@@ -385,7 +490,11 @@
       // The visual response must never depend on mobile audio support. Some
       // browsers throw while a WAV element is still loading, so animate first
       // and isolate every audio failure from the interaction.
+      var wasWaving=cheer.classList.contains("waving");
       var result=originalWave.apply(this,arguments);
+      if(!wasWaving&&!reduce&&player.lights.classList.contains("on")){
+        player.lights.classList.add("cheering");
+      }
       playCheerSound();
       return result;
     };
@@ -409,6 +518,102 @@
     var lastPointerWaveAt=0;
     var suppressClickUntil=0;
 
+    // Centres of the five lights in each of the seven wave frames.
+    var poses=[
+      [[.19,.52],[.26,.48],[.32,.5],[.37,.52],[.82,.47]],
+      [[.22,.61],[.26,.60],[.32,.61],[.37,.62],[.80,.58]],
+      [[.22,.22],[.27,.15],[.32,.20],[.38,.18],[.84,.14]],
+      [[.21,.21],[.29,.16],[.34,.18],[.39,.19],[.80,.15]],
+      [[.21,.21],[.29,.16],[.34,.18],[.39,.19],[.80,.15]],
+      [[.19,.36],[.26,.35],[.32,.34],[.36,.38],[.81,.35]],
+      [[.21,.55],[.27,.53],[.32,.54],[.37,.56],[.82,.51]]
+    ];
+    var colors=["#85f2ff","#ff335e","#fff2ff","#ff9d90","#cf7aff"];
+    var image=cheer.querySelector("img");
+    var exposure=null;
+    var historyPoints=[];
+    var exposureUntil=0;
+    var exposureTime=260;
+
+    function tipGlow(ctx,x,y,r,color,alpha){
+      var g=ctx.createRadialGradient(x,y,0,x,y,r);
+      g.addColorStop(0,color);
+      g.addColorStop(.32,color+"85");
+      g.addColorStop(1,color+"00");
+      ctx.globalAlpha=alpha;
+      ctx.fillStyle=g;
+      ctx.fillRect(x-r,y-r,2*r,2*r);
+    }
+
+    function drawExposure(now){
+      var rect=cheer.getBoundingClientRect();
+      var frame=/cheer-frame-([0-6])/.exec(image.src);
+      var pose=poses[frame?Number(frame[1]):0];
+      if(now<exposureUntil)historyPoints.unshift({x:rect.left,y:rect.top,time:now,pose:pose});
+      while(historyPoints.length&&now-historyPoints[historyPoints.length-1].time>=exposureTime)historyPoints.pop();
+      if(!historyPoints.length){
+        exposure.remove();
+        exposure=null;
+        return;
+      }
+      var ctx=exposure.getContext("2d");
+      ctx.clearRect(0,0,innerWidth,innerHeight);
+      ctx.lineCap="round";
+      var scale=rect.width/120;
+      var fade=1-(now-historyPoints[0].time)/exposureTime;
+      colors.forEach(function(color,index){
+        var x=rect.left+pose[index][0]*rect.width;
+        var y=rect.top+pose[index][1]*rect.height;
+        tipGlow(ctx,x,y,16*scale,color,.82*fade);
+        var previous=Infinity;
+        for(var sample of historyPoints){
+          if(previous-sample.time<48)continue;
+          previous=sample.time;
+          var k=1-(now-sample.time)/exposureTime;
+          var tip=sample.pose[index];
+          var a=sample.x+tip[0]*rect.width,b=sample.y+tip[1]*rect.height;
+          ctx.strokeStyle=color;
+          ctx.lineWidth=3*scale;
+          ctx.globalAlpha=.85*k;
+          ctx.beginPath();
+          ctx.moveTo(a,b);
+          ctx.lineTo(sample.x+rect.width*(index===4 ? .75 : .29),sample.y+rect.height*.67);
+          ctx.stroke();
+          tipGlow(ctx,a,b,9*scale,color,k);
+        }
+      });
+      requestAnimationFrame(drawExposure);
+    }
+    function lightSticks(now){
+      exposureUntil=now+400;
+      if(exposure)return;
+      exposure=document.createElement("canvas");
+      exposure.className="cheer-exposure";
+      exposure.setAttribute("aria-hidden","true");
+      var scale=Math.min(devicePixelRatio,2);
+      exposure.width=innerWidth*scale;
+      exposure.height=innerHeight*scale;
+      exposure.getContext("2d").scale(scale,scale);
+      document.body.append(exposure);
+      requestAnimationFrame(drawExposure);
+    }
+    function detectShake(x,y){
+      var now=performance.now();
+      var last=gesture.sample;
+      var dx=x-last.x,dy=y-last.y;
+      var distance=Math.hypot(dx,dy);
+      if(distance<18)return;
+      var fast=distance/Math.max(1,now-last.time)>.28;
+      var previous=gesture.direction;
+      if(fast&&previous&&now-last.time<155&&now-gesture.lastReversal>105&&
+         (dx*previous.x+dy*previous.y)/distance<-.45){
+        lightSticks(now);
+        gesture.lastReversal=now;
+      }
+      gesture.direction=fast?{x:dx/distance,y:dy/distance}:null;
+      gesture.sample={x:x,y:y,time:now};
+    }
+
     function finishPointer(pointerId){
       try{if(cheer.hasPointerCapture(pointerId))cheer.releasePointerCapture(pointerId);}catch(error){}
       gesture=null;
@@ -423,6 +628,8 @@
         startY:event.clientY,
         offsetX:event.clientX-rect.left,
         offsetY:event.clientY-rect.top,
+        sample:{x:rect.left,y:rect.top,time:performance.now()},
+        lastReversal:-Infinity,
         moved:false
       };
       try{cheer.setPointerCapture(event.pointerId);}catch(error){}
@@ -437,6 +644,7 @@
         var width=cheer.offsetWidth,height=cheer.offsetHeight;
         var x=Math.max(4,Math.min(innerWidth-width-4,event.clientX-gesture.offsetX));
         var y=Math.max(4,Math.min(innerHeight-height-4,event.clientY-gesture.offsetY));
+        if(!reduce)detectShake(x,y);
         cheer.style.left=x+"px";
         cheer.style.top=y+"px";
         cheer.style.right="auto";

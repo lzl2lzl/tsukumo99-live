@@ -175,7 +175,7 @@
       +items
       +'<div class="cart-foot">'
         +'<div class="cart-sub"><span>'+t.subtotal+'</span><b>'+money(subtotal())+'</b></div>'
-        +'<a class="btn-checkout'+(can?'':' disabled')+'" '+(can?'href="checkout.html"':'aria-disabled="true"')+'>'+t.checkout+' →</a>'
+        +'<a class="btn-checkout'+(can?'':' disabled')+'" '+(can?'href="checkout.html"':'aria-disabled="true"')+'>'+t.checkout+'</a>'
         +'<button class="btn-ghost2" data-act="cartclose">'+t.continueShop+'</button>'
       +'</div>';
   }
