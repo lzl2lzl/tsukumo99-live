@@ -2,19 +2,20 @@
 
 .tsu-mark{width:150px;height:auto;color:var(--paper);opacity:.85;}
 
+body.music-host{margin:0;overflow:hidden;}
+.music-host .site-page{position:fixed;inset:0;width:100%;height:100%;border:0;display:block;}
 .sound-toggle{
-  flex:0 0 3.5rem;
-  width:3.5rem;
-  min-height:44px;
-  padding:0 .25rem;
-  border:1px solid rgba(255,244,247,.28);
-  background:var(--ink);
+  display:grid;
+  place-items:center;
+  width:44px;
+  height:44px;
+  padding:0;
+  border:1px solid rgba(255,244,247,.35);
+  border-radius:50%;
+  background:rgba(18,0,5,.45);
   color:var(--paper);
-  font:700 .6rem/1 var(--mono);
-  letter-spacing:.04em;
-  white-space:nowrap;
 }
-.sound-toggle:hover,.sound-toggle[aria-pressed="true"]{border-color:var(--pink);color:var(--pink);}
+.sound-toggle:hover,.sound-toggle[data-playing="true"]{border-color:var(--pink);color:var(--pink);}
 .sound-toggle:focus-visible{outline:2px solid var(--paper);outline-offset:3px;}
 
 .qtybox,.qtybox button{touch-action:manipulation;}

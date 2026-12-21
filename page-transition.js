@@ -49,9 +49,65 @@
     bubble:{src:"assets/audio/grape-nectar/bubble-grain.wav",volume:.8},
     violet:{src:"assets/audio/grape-nectar/violet-pad.wav",volume:.92}
   };
-  var muteStorageKey="tsukumo99.site.muted";
-  var interactionMuted=false;
-  try{interactionMuted=localStorage.getItem(muteStorageKey)==="1";}catch(error){}
+  // Keep one audio element alive while the standalone HTML pages change.
+  var player=window.frameElement?.classList.contains("site-page")
+    ? window.parent.DiZPlayer : createPlayer();
+  window.DiZPlayer=player;
+  function createPlayer(){
+    var music=new Audio();
+    music.preload="none";
+    music.loop=true;
+    music.volume=.35;
+    // Temporary public-domain recording: https://commons.wikimedia.org/wiki/File:Moonlight_Sonata.ogg
+    music.src="assets/audio/site-bgm.mp3";
+    var state={music:music,started:false,render:null,navigate:navigate};
+    var frame=null;
+
+    function showPage(url){
+      var next=document.createElement("iframe");
+      next.className="site-page";
+      next.title=document.title;
+      next.src=url.href;
+      next.onload=function(){
+        if(frame!==next)return;
+        var page=next.contentDocument;
+        if(!page||!next.contentWindow.DiZLanguage){
+          location.replace(url.href);
+          return;
+        }
+        document.title=next.title=page.title;
+        document.documentElement.lang=page.documentElement.lang;
+        next.focus();
+      };
+      document.body.className="music-host";
+      document.body.replaceChildren(next);
+      frame=next;
+    }
+    function navigate(href){
+      var url=new URL(href,location.href);
+      if(!state.started||url.protocol==="file:"||url.origin!==location.origin||
+         !/\/(index|profile|news|ticket|shop|product|checkout)\.html$/.test(url.pathname)){
+        location.assign(url.href);
+        return;
+      }
+      history.pushState(null,"",url.href);
+      showPage(url);
+    }
+    window.addEventListener("popstate",function(){
+      if(frame&&frame.contentWindow.location.href!==location.href)showPage(new URL(location.href));
+    });
+    function update(){
+      if(state.render)state.render();
+    }
+    music.addEventListener("playing",update);
+    music.addEventListener("pause",update);
+    music.addEventListener("error",update);
+    return state;
+  }
+  window.DiZNavigate=function(href){
+    stopInteractionSound();
+    player.navigate(new URL(href,location.href).href);
+  };
   var activeSound=null;
   function rewindSound(audio){
     try{audio.pause();}catch(error){}
@@ -63,7 +119,7 @@
     activeSound=null;
   }
   window.DiZPlayInteractionSound=function(name){
-    if(interactionMuted)return;
+    if(player.music.paused)return;
     try{
       var layer=interactionSoundLayers[name];
       if(!layer.audio){
@@ -82,44 +138,53 @@
     if(document.hidden)stopInteractionSound();
   });
 
-  (function initMuteButton(){
+  (function initMusicButton(){
     var burger=document.querySelector(".topbar #burger");
     if(!burger)return;
     var labels={
-      cn:{label:"静音音效",on:"有声",off:"静音"},
-      jp:{label:"効果音をミュート",on:"音あり",off:"消音"},
-      en:{label:"Mute sound effects",on:"SOUND",off:"MUTED"}
+      cn:["开启声音并播放音乐","静音并暂停音乐","开启声音并继续播放","音乐加载失败，点击重试"],
+      jp:["音声をオンにして再生","消音して一時停止","音声をオンにして再開","読み込み失敗、再試行"],
+      en:["Enable sound and play music","Mute and pause music","Enable sound and resume music","Music unavailable, retry"]
     };
+    var icons=[
+      '<path d="M3 9h4l5-4v14l-5-4H3zM16 9l6 6m0-6-6 6"/>',
+      '<path d="M8 5v14M16 5v14" stroke-width="4"/>',
+      '<path d="M7 4v16l13-8z" fill="currentColor"/>',
+      '<path d="M12 5v9m0 4v1"/>'
+    ];
     var button=document.createElement("button");
     button.type="button";
     button.className="sound-toggle";
-
-    function renderMuteButton(){
-      var language=window.DiZLanguage?window.DiZLanguage.get():window.DiZLang;
-      var copy=labels[language]||labels.cn;
-      button.textContent=interactionMuted?copy.off:copy.on;
-      button.setAttribute("aria-label",copy.label);
-      button.setAttribute("aria-pressed",String(interactionMuted));
+    var music=player.music;
+    function render(){
+      var language=window.DiZLanguage.get();
+      var index=music.error?3:!music.paused?1:player.started?2:0;
+      var label=(labels[language]||labels.cn)[index];
+      button.title=label;
+      button.setAttribute("aria-label",label);
+      button.dataset.playing=String(index===1);
+      button.innerHTML='<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">'+icons[index]+'</svg>';
     }
-    function setMuted(muted){
-      interactionMuted=muted;
-      if(muted)stopInteractionSound();
-      renderMuteButton();
-    }
-
-    renderMuteButton();
+    player.render=render;
+    render();
     burger.before(button);
     button.addEventListener("click",function(){
-      setMuted(!interactionMuted);
-      try{localStorage.setItem(muteStorageKey,interactionMuted?"1":"0");}catch(error){}
+      if(!music.paused&&!music.error){
+        music.pause();
+        stopInteractionSound();
+      }else{
+        if(music.error)music.load();
+        player.started=true;
+        music.play().catch(render);
+      }
+      render();
     });
-    document.addEventListener("dizlanguagechange",renderMuteButton);
-    window.addEventListener("storage",function(event){
-      if(event.key===muteStorageKey||event.key===null)setMuted(event.newValue==="1");
-    });
-    window.addEventListener("pageshow",function(event){
-      if(!event.persisted)return;
-      try{setMuted(localStorage.getItem(muteStorageKey)==="1");}catch(error){}
+    document.addEventListener("dizlanguagechange",function(){
+      render();
+      if(window!==window.parent&&window.frameElement?.classList.contains("site-page")){
+        window.parent.history.replaceState(null,"",location.href);
+        window.parent.document.documentElement.lang=document.documentElement.lang;
+      }
     });
   })();
 
@@ -141,7 +206,7 @@
     };
 
     function playCheerSound(){
-      if(interactionMuted)return;
+      if(player.music.paused)return;
       var now=Date.now();
       if(now-lastTap>2400)soundStep=0;
       lastTap=now;
@@ -284,7 +349,7 @@
     event.preventDefault();
     document.body.classList.remove("menu-open");
     curtain.className="page-curtain";curtain.style.transform="";curtain.getBoundingClientRect();curtain.classList.add("is-covering");
-    window.setTimeout(function(){try{sessionStorage.setItem("diz-curtain-arrival","1");}catch(error){}window.location.href=url.href;},reduce?190:450);
+    window.setTimeout(function(){try{sessionStorage.setItem("diz-curtain-arrival","1");}catch(error){}window.DiZNavigate(url.href);},reduce?190:450);
   });
   window.addEventListener("pageshow",function(event){if(event.persisted){curtain.className="page-curtain";curtain.style.transform="";}});
 })();
