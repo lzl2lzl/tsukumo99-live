@@ -77,7 +77,7 @@
       assignBody:'本站为非官方同人企划，与现实场馆无关。购票仅在当前页面模拟，不会产生真实扣款。',
       paymentPrivacy:'只需填写持票人姓名即可出票。付款信息可留空，本站不会保存或上传这些信息。',
       ready:'你的电子票',time:'开场 / 开演',lblTier:'票档',lblSeat:'随机座位',lblName:'持票人',
-      download:'下载电子票',downloadHint:'请使用手机系统浏览器（如 Safari、Chrome）打开本站。微信、QQ 等应用内浏览器可能无法下载电子票。'
+      acknowledge:'知道了',download:'下载电子票',downloadHint:'请使用手机系统浏览器\n（如 Safari、Chrome）打开本站。\n微信、QQ 等应用内浏览器\n可能无法下载电子票。'
     },
     en:{
       region:'Tour region',back:'Back',backStop:'Back to shows',backZone:'Back to tiers',home:'Home',
@@ -89,7 +89,7 @@
       assignBody:'This unofficial fan project is unaffiliated with any real venue. Ticket purchases are simulated on this page. No money is charged.',
       paymentPrivacy:'Only an attendee name is required. You can leave payment details blank. They are never saved or uploaded.',
       ready:'Your ticket',time:'Doors / Show',lblTier:'Tier',lblSeat:'Seat',lblName:'Attendee',
-      download:'Download e-ticket',downloadHint:"Open this site in your phone's system browser, such as Safari or Chrome. In-app browsers in WeChat or QQ may not support e-ticket downloads."
+      acknowledge:'Got it',download:'Download e-ticket',downloadHint:"Open this site in your phone's system browser, such as Safari or Chrome. In-app browsers in WeChat or QQ may not support e-ticket downloads."
     },
     jp:{
       region:'地域',back:'戻る',backStop:'公演選択に戻る',backZone:'券種選択に戻る',home:'トップへ',
@@ -101,14 +101,14 @@
       assignBody:'本サイトは実在の会場とは関係のない非公式ファン企画です。購入はこのページ上のシミュレーションで、実際の請求は発生しません。',
       paymentPrivacy:'発券に必要なのは来場者氏名のみです。お支払い情報は空欄のままで構いません。入力内容の保存や送信は行いません。',
       ready:'電子チケット',time:'開場 / 開演',lblTier:'券種',lblSeat:'座席',lblName:'氏名',
-      download:'電子チケットを保存',downloadHint:'電子チケットをダウンロードするには、SafariやChromeなどスマートフォンの標準ブラウザで本サイトを開いてください。WeChatやQQなどのアプリ内ブラウザではダウンロードできない場合があります。'
+      acknowledge:'確認しました',download:'電子チケットを保存',downloadHint:'電子チケットをダウンロードするには、SafariやChromeなどスマートフォンの標準ブラウザで本サイトを開いてください。WeChatやQQなどのアプリ内ブラウザではダウンロードできない場合があります。'
     }
   };
 
   var STEPKEYS=['stop','zone','name','ticket'];
   var STEPLABELS={cn:['场次','票档','付款','出票'],en:['SHOW','TIER','PAYMENT','TICKET'],jp:['公演','券種','決済','発券']};
 
-  var state={ lang:(window.DiZLang||'cn'), step:'stop', region:'asia', stopIndex:null, zoneId:null, name:'', ticket:null, paymentLoading:false };
+  var state={ lang:(window.DiZLang||'cn'), step:'stop', region:'asia', stopIndex:null, zoneId:null, name:'', ticket:null, paymentLoading:false, hintRead:false };
   var listY=0;
 
   var hero=new Image(); hero.crossOrigin='anonymous'; hero.src='assets/hero-desktop-square.webp';
@@ -209,15 +209,28 @@
   function pickZone(id){ state.step='name'; state.zoneId=id; render(); top(); }
   function backToStop(){ state.step='stop'; state.zoneId=null; render(); window.scrollTo({top:listY,behavior:'instant'}); }
   function backToZone(){ state.step='zone'; render(); top(); }
+  function showDownloadHint(dialog,visible){
+    dialog.querySelector('.review-content').inert=visible;
+    dialog.querySelector('.review-hint').hidden=!visible;
+    dialog.setAttribute('aria-labelledby',visible?'reviewDownloadHint':'paymentConfirmTitle');
+    window.frameElement?.classList.toggle('reading-download-hint',visible);
+  }
+  function dismissDownloadHint(){
+    var dialog=flow.querySelector('.payment-confirm-dialog');
+    state.hintRead=true;
+    showDownloadHint(dialog,false);
+    dialog.querySelector('[data-act="cancel-payment"]').focus({preventScroll:true});
+  }
   function openPaymentConfirm(){
     if(!state.zoneId || !state.name.trim() || state.paymentLoading)return;
     var dialog=flow.querySelector('.payment-confirm-dialog');
     dialog.querySelector('.payment-confirm-name').textContent=state.name.trim();
+    showDownloadHint(dialog,!state.hintRead);
     dialog.showModal();
     dialog.scrollTop=0;
   }
   function beginPayment(){
-    if(state.paymentLoading || !state.zoneId || !state.name.trim())return;
+    if(!state.hintRead || state.paymentLoading || !state.zoneId || !state.name.trim())return;
     state.paymentLoading=true;
     flow.querySelector('.payment-confirm-actions').hidden=true;
     flow.querySelector('.payment-processing').hidden=false;
@@ -235,7 +248,7 @@
   // Reopening TICKET from the site starts a new purchase. Browser Back keeps the issued ticket.
   window.addEventListener('dizsectionshow',function(e){
     if(state.step!=='ticket'||!e.detail?.viaLink)return;
-    state.step='stop';state.stopIndex=null;state.zoneId=null;state.name='';state.ticket=null;
+    state.step='stop';state.stopIndex=null;state.zoneId=null;state.name='';state.ticket=null;state.hintRead=false;
     render();top();
   });
   function updateIssue(){
@@ -306,6 +319,7 @@
   }
   function renderReview(t,s,z,lang){
     return '<dialog class="payment-confirm-dialog" aria-labelledby="paymentConfirmTitle">'
+      +'<div class="review-content">'
       +'<header class="review-header"><h2 id="paymentConfirmTitle">'+t.review+'</h2><span>TSUKUMO99</span></header>'
       +'<div class="review-cover"><img src="'+hero.getAttribute('src')+'" crossorigin="anonymous" alt="">'
       +'<strong>DiŹ</strong><span>WORLD TOUR 2026</span></div>'
@@ -318,7 +332,12 @@
       +'<div class="review-controls">'
       +'<div class="payment-confirm-actions"><button data-act="cancel-payment">'+t.paymentCancel+'</button><button data-act="confirm-payment">'+t.pay+'</button></div>'
       +'<div class="payment-processing" role="status" hidden><i></i><strong>'+t.loading+'</strong></div>'
-      +'</div></dialog>';
+      +'</div></div>'
+      +'<div class="review-hint" hidden><div>'
+      +'<svg aria-hidden="true" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>'
+      +'<p id="reviewDownloadHint">'+esc(t.downloadHint)+'</p>'
+      +'<button type="button" data-act="acknowledge">'+t.acknowledge+'</button>'
+      +'</div></div></dialog>';
   }
   function renderTicket(t){
     var lang=state.lang,tk=state.ticket,s=STOPS[tk.stopIndex],z=ZONES.find(function(z){return z.id===tk.zoneId;}),times=showTimes(s);
@@ -326,7 +345,7 @@
     return '<h1 class="tk-heading">'+t.ready+'</h1><article class="tk-stub"><strong>DiŹ　·　'+esc(s.city[lang])+'</strong>'
      +'<p>'+s.date+' · '+esc(venueNameOnly(s.venue[lang]))+'</p><dl>'+fields.map(function(f){return '<div><dt>'+esc(f[0])+'</dt><dd>'+esc(f[1])+'</dd></div>';}).join('')+'</dl><small>'+tk.no+'</small></article>'
      +'<button class="primary-action" data-act="download" aria-describedby="ticketDownloadHint">'+t.download+'</button>'
-     +'<p class="tk-note" id="ticketDownloadHint">'+esc(t.downloadHint)+'</p>';
+     +'<p class="tk-note" id="ticketDownloadHint">'+esc(t.downloadHint.replaceAll('\n',''))+'</p>';
   }
 
   function render(){
@@ -356,6 +375,7 @@
       else if(act==='back-stop') el.onclick=backToStop;
       else if(act==='back-zone') el.onclick=backToZone;
       else if(act==='issue') el.onclick=openPaymentConfirm;
+      else if(act==='acknowledge') el.onclick=dismissDownloadHint;
       else if(act==='confirm-payment') el.onclick=beginPayment;
       else if(act==='cancel-payment') el.onclick=function(){el.closest('dialog').close();};
       else if(act==='download') el.onclick=download;
@@ -363,8 +383,14 @@
     })(els[i]); }
     var dialog=flow.querySelector('.payment-confirm-dialog');
     if(dialog){
-      dialog.oncancel=function(e){if(state.paymentLoading)e.preventDefault();};
-      dialog.onclose=function(){if(state.step==='name')flow.querySelector('[data-act="issue"]').focus({preventScroll:true});};
+      dialog.oncancel=function(e){
+        if(state.paymentLoading||!state.hintRead)e.preventDefault();
+        if(!state.hintRead)dismissDownloadHint();
+      };
+      dialog.onclose=function(){
+        window.frameElement?.classList.remove('reading-download-hint');
+        if(state.step==='name')flow.querySelector('[data-act="issue"]').focus({preventScroll:true});
+      };
     }
   }
 

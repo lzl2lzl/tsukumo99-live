@@ -890,7 +890,7 @@
         return;
       }
       prefetch(link.href);
-      if(link.pathname.endsWith("/ticket.html"))prefetch("booking-20260830m.js?v=20261222d");
+      if(link.pathname.endsWith("/ticket.html"))prefetch("booking-20260830m.js?v=20261222e");
     }
     if(window.IntersectionObserver){
       var timers=new Map();

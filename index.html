@@ -575,21 +575,21 @@ document.querySelector(".hero-more").addEventListener("click",function(event){
       ],{duration:510,easing:"cubic-bezier(.2,.65,.22,1)"});
     });
   }
-  function dismiss(){
-    window.removeEventListener("click",dismiss,true);
-    host.removeEventListener("click",dismiss,true);
-    host.removeEventListener("keydown",onKey);
-    window.removeEventListener("keydown",onKey);
+  // Listen for user input, not the automatic scroll to #news. A swipe may never fire click.
+  var views=host===window?[window]:[window,host];
+  var inputs=["pointerdown","touchstart","touchmove","wheel","click","keydown"];
+  function dismiss(e){
+    if(e.type==="keydown"&&!["Escape"," ","PageUp","PageDown","Home","End","ArrowUp","ArrowDown","ArrowLeft","ArrowRight"].includes(e.key))return;
+    views.forEach(function(view){
+      inputs.forEach(function(type){view.removeEventListener(type,dismiss,true);});
+    });
     if(reduced){zoom.remove();return;}
     var fade=zoom.animate([{opacity:1},{opacity:0}],{duration:360,easing:"ease-out",fill:"forwards"});
     fade.onfinish=fade.oncancel=function(){zoom.remove();};
   }
-  function onKey(e){if(e.key==="Escape")dismiss();}
-  // Capture the next activation without consuming it, including clicks on the shared record.
-  window.addEventListener("click",dismiss,true);
-  host.addEventListener("click",dismiss,true);
-  window.addEventListener("keydown",onKey);
-  host.addEventListener("keydown",onKey);
+  views.forEach(function(view){
+    inputs.forEach(function(type){view.addEventListener(type,dismiss,{capture:true,passive:true});});
+  });
 });
 
 // Claude Design hero motion, adapted to the existing site chrome and assets.

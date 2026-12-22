@@ -71,6 +71,8 @@ body.menu-open .topbar .burger span:last-child{transform:translateY(-4px) rotate
 body.music-host>:not(.site-page,.music-disc,.concert-lights,.disc-trail,.cheer-exposure,.focus-zoom){display:none!important;}
 .site-page[hidden]{visibility:hidden;pointer-events:none;}
 .site-page{position:fixed;inset:0;width:100%;height:100%;border:0;display:block;}
+/* Keep the ticket reminder above the stage beams without interrupting the player. */
+.site-page.reading-download-hint{z-index:66;}
 body.music-host{margin:0;overflow:hidden;}
 .focus-zoom{
   --gap:clamp(10px,1.55vmin,20px);
