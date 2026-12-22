@@ -67,19 +67,49 @@
     { id:'a',tier:'A',rank:'A',code:'A',price:9000,die:'⚁',accent:'var(--violet, #c758ff)',goods:false,name:{cn:'A 席',en:'A Seat',jp:'A席'},
       notice:{cn:'A 席可能较难看清部分演出内容，请确认后购买。',en:'Views of some parts of the performance may be restricted from A seats. Please review before purchasing.',jp:'A席は一部演出が見づらいお席となります。ご了承の上お買い求めください。'} }];
   var T = {
-    cn:{getTickets:'选择场次',chooseZone:'选择坐席',lblOpen:'开场 / 开演',lblPrice:'票价',lblStatus:'余票',lblCountry:'国家 / 地区',lblPlace:'国家 / 地区',continentNav:'按大洲跳转',from:'起',back:'返回',nameLabel:'持票人姓名',namePlaceholder:'输入将印在票面上的名字',issueBtn:'立即支付',ticketReady:'购票完成',download:'下载电子票',bookAnother:'再选一场',lblCity:'城市',lblVenue:'场馆',lblDate:'日期',lblTier:'票档',lblSeat:'随机座位',lblName:'持票人',statusFew:'仅剩少量',statusPlenty:'余票充足',downloadHint:'请使用手机系统浏览器（如 Safari、Chrome）打开本站；微信、QQ 等应用内浏览器可能无法下载电子票。',tax:'含税',goods:'含限定周边',rulesTitle:'购票规则',rulesLead:'',rules:['全席为指定席，无法自行选择座位号','3 岁以上须购票（3 岁以下不可入场）','演出当日通过电子凭证兑换实体票，并发放限定周边','演出当日将随机对购票人进行身份确认'],assignTitle:'付款后随机配席',assignBody:'本页面为非官方同人模拟，与现实场馆无关，不会产生真实付款。',paymentTitle:'付款信息',cardLabel:'卡号',expiryLabel:'有效期',cvvLabel:'CVV',cardPlaceholder:'仅供娱乐，请勿填写真实信息',paymentPrivacy:'仅在当前页面模拟，不会保存或上传任何付款信息。',paymentConfirmTitle:'确认以当前购票人付款？',paymentConfirmBody:'请使用手机系统浏览器（如 Safari、Chrome）打开本站，即可下载电子票文件；微信、QQ 等应用内浏览器可能无法下载。',paymentCancel:'返回',paymentConfirm:'确认',paymentSubmitted:'付款信息已提交',loading:'加载中……'},
-    en:{getTickets:'CHOOSE A SHOW',chooseZone:'SELECT SEATS',lblOpen:'DOORS / START',lblPrice:'FROM',lblStatus:'STATUS',lblCountry:'COUNTRY / REGION',lblPlace:'COUNTRY / REGION',continentNav:'JUMP BY CONTINENT',from:'FROM',back:'BACK',nameLabel:'ATTENDEE NAME',namePlaceholder:'Name to print on the ticket',issueBtn:'PAY NOW',ticketReady:'PURCHASE COMPLETE',download:'DOWNLOAD E-TICKET',bookAnother:'BOOK ANOTHER',lblCity:'CITY',lblVenue:'VENUE',lblDate:'DATE',lblTier:'TIER',lblSeat:'RANDOM SEAT',lblName:'ATTENDEE',statusFew:'FEW LEFT',statusPlenty:'AVAILABLE',downloadHint:"Open this site in your phone's system browser, such as Safari or Chrome. In-app browsers in WeChat or QQ may not support e-ticket downloads.",tax:'TAX INCLUDED',goods:'EXCLUSIVE MERCH',rulesTitle:'TICKET RULES',rulesLead:'',rules:['All seats are reserved; seat numbers cannot be selected','A paid ticket is required from age 3; children under 3 may not enter','On the day of the show, present your digital voucher to receive a physical ticket and the limited-edition merchandise','Ticket holders may be selected at random for identity verification on the day of the show'],assignTitle:'RANDOM SEAT AFTER PAYMENT',assignBody:'This is an unofficial fan-made simulation, unaffiliated with any real venue. No real payment is made.',paymentTitle:'PAYMENT DETAILS',cardLabel:'CARD NUMBER',expiryLabel:'EXPIRY',cvvLabel:'CVV',cardPlaceholder:'For entertainment only. Do not enter real information.',paymentPrivacy:'Simulated on this page only. Payment details are never saved or uploaded.',paymentConfirmTitle:'PAY AS THE CURRENT ATTENDEE?',paymentConfirmBody:"Open this site in your phone's system browser, such as Safari or Chrome, to download the e-ticket. In-app browsers in WeChat or QQ may not support downloads.",paymentCancel:'BACK',paymentConfirm:'CONFIRM',paymentSubmitted:'PAYMENT DETAILS SUBMITTED',loading:'LOADING…'},
-    jp:{getTickets:'公演を選ぶ',chooseZone:'座席を選択',lblOpen:'開場 / 開演',lblPrice:'料金',lblStatus:'残席',lblCountry:'国・地域',lblPlace:'国・地域',continentNav:'地域から選ぶ',from:'より',back:'戻る',nameLabel:'氏名',namePlaceholder:'チケットに印字する名前',issueBtn:'今すぐ支払う',ticketReady:'購入完了',download:'電子チケットを保存',bookAnother:'別の公演',lblCity:'都市',lblVenue:'会場',lblDate:'日付',lblTier:'券種',lblSeat:'ランダム座席',lblName:'氏名',statusFew:'残りわずか',statusPlenty:'販売中',downloadHint:'電子チケットをダウンロードするには、SafariやChromeなどスマートフォンの標準ブラウザで本サイトを開いてください。WeChatやQQなどのアプリ内ブラウザではダウンロードできない場合があります。',tax:'税込',goods:'限定グッズ',rulesTitle:'チケットルール',rulesLead:'',rules:['全席指定となり、座席番号はお選びいただけません','3歳以上有料（3歳未満入場不可）','公演当日、電子引換券を提示して紙チケットに交換し、限定グッズをお渡しします','公演当日、購入者の本人確認をランダムに実施します'],assignTitle:'決済後ランダム配席',assignBody:'本ページは非公式ファンメイドのシミュレーションであり、実在の会場とは関係なく、実際の決済は発生しません。',paymentTitle:'お支払い情報',cardLabel:'カード番号',expiryLabel:'有効期限',cvvLabel:'CVV',cardPlaceholder:'娯楽用です。実際の情報は入力しないでください',paymentPrivacy:'このページ上のシミュレーションのみで、支払い情報の保存・送信は行いません。',paymentConfirmTitle:'現在の購入者名義で決済しますか？',paymentConfirmBody:'電子チケットをダウンロードするには、SafariやChromeなどスマートフォンの標準ブラウザで本サイトを開いてください。WeChatやQQなどのアプリ内ブラウザではダウンロードできない場合があります。',paymentCancel:'戻る',paymentConfirm:'確認',paymentSubmitted:'お支払い情報を送信しました',loading:'読み込み中…'}};
+    cn:{
+      region:'巡演地区',back:'返回',backStop:'返回场次',backZone:'返回票档',home:'返回首页',
+      seat:'出票时，座位将在所选票档内随机分配。',rulesTitle:'注意事项',
+      rules:['全席为指定席，无法自行选择座位号','3 岁以上须购票（3 岁以下不可入场）','演出当日通过电子凭证兑换实体票，含周边票档可同时领取限定周边','演出当日将随机对购票人进行身份确认'],
+      nameLabel:'持票人姓名',namePlaceholder:'输入将印在票面上的名字',
+      paymentTitle:'付款信息',optional:'选填',cardLabel:'卡号',expiryLabel:'有效期',cvvLabel:'CVV',
+      cardPlaceholder:'请勿填写真实卡号',review:'确认购票',paymentCancel:'返回',pay:'付款',total:'合计',loading:'正在出票…',
+      assignBody:'本站为非官方同人企划，与现实场馆无关。购票仅在当前页面模拟，不会产生真实扣款。',
+      paymentPrivacy:'只需填写持票人姓名即可出票。付款信息可留空，本站不会保存或上传这些信息。',
+      ready:'你的电子票',time:'开场 / 开演',lblTier:'票档',lblSeat:'随机座位',lblName:'持票人',
+      download:'下载电子票',downloadHint:'请使用手机系统浏览器（如 Safari、Chrome）打开本站。微信、QQ 等应用内浏览器可能无法下载电子票。'
+    },
+    en:{
+      region:'Tour region',back:'Back',backStop:'Back to shows',backZone:'Back to tiers',home:'Home',
+      seat:'Your seat is assigned at random within your chosen tier when your ticket is issued.',rulesTitle:'Things to know',
+      rules:['All seats are reserved and you cannot choose a seat number.','Admission is limited to ages 3 and up. All attendees need a ticket.','Exchange your digital voucher for a paper ticket and any merchandise included in your tier at the venue.','Ticket holders may be selected at random for identity checks on the day of the show.'],
+      nameLabel:'Attendee name',namePlaceholder:'Name to print on the ticket',
+      paymentTitle:'Payment details',optional:'Optional',cardLabel:'Card number',expiryLabel:'Expiry',cvvLabel:'CVV',
+      cardPlaceholder:'Do not enter a real card number',review:'Review ticket',paymentCancel:'Back',pay:'Pay',total:'Total',loading:'Issuing ticket…',
+      assignBody:'This unofficial fan project is unaffiliated with any real venue. Ticket purchases are simulated on this page. No money is charged.',
+      paymentPrivacy:'Only an attendee name is required. You can leave payment details blank. They are never saved or uploaded.',
+      ready:'Your ticket',time:'Doors / Show',lblTier:'Tier',lblSeat:'Seat',lblName:'Attendee',
+      download:'Download e-ticket',downloadHint:"Open this site in your phone's system browser, such as Safari or Chrome. In-app browsers in WeChat or QQ may not support e-ticket downloads."
+    },
+    jp:{
+      region:'地域',back:'戻る',backStop:'公演選択に戻る',backZone:'券種選択に戻る',home:'トップへ',
+      seat:'発券時にお選びの券種の中から抽選で座席が決まります。',rulesTitle:'注意事項',
+      rules:['全席指定となり、座席番号はお選びいただけません','3歳以上有料（3歳未満入場不可）','公演当日、電子引換券を提示して紙チケットとお引き換えください。グッズ付きの券種では限定グッズもお渡しします','公演当日、購入者の本人確認をランダムに実施します'],
+      nameLabel:'来場者氏名',namePlaceholder:'チケットに印字する名前',
+      paymentTitle:'お支払い情報',optional:'任意',cardLabel:'カード番号',expiryLabel:'有効期限',cvvLabel:'CVV',
+      cardPlaceholder:'実際のカード番号は入力しないでください',review:'購入内容の確認',paymentCancel:'戻る',pay:'支払う',total:'合計',loading:'発券中…',
+      assignBody:'本サイトは実在の会場とは関係のない非公式ファン企画です。購入はこのページ上のシミュレーションで、実際の請求は発生しません。',
+      paymentPrivacy:'発券に必要なのは来場者氏名のみです。お支払い情報は空欄のままで構いません。入力内容の保存や送信は行いません。',
+      ready:'電子チケット',time:'開場 / 開演',lblTier:'券種',lblSeat:'座席',lblName:'氏名',
+      download:'電子チケットを保存',downloadHint:'電子チケットをダウンロードするには、SafariやChromeなどスマートフォンの標準ブラウザで本サイトを開いてください。WeChatやQQなどのアプリ内ブラウザではダウンロードできない場合があります。'
+    }
+  };
 
-  var DICE=['\u2680','\u2681','\u2682','\u2683'];
   var STEPKEYS=['stop','zone','name','ticket'];
   var STEPLABELS={cn:['场次','票档','付款','出票'],en:['SHOW','TIER','PAYMENT','TICKET'],jp:['公演','券種','決済','発券']};
-  var DOW=['SUN','MON','TUE','WED','THU','FRI','SAT'];
-  var minPrice=Math.min.apply(null,ZONES.map(function(z){return z.price;}));
 
-  var state={ lang:(window.DiZLang||'cn'), step:'stop', stopIndex:null, zoneId:null, name:'', payment:{card:'',expiry:'',cvv:''}, ticket:null, confirmOpen:false, paymentLoading:false };
-  var paymentTimeout=0;
-  var continentScrollHandler=null;
+  var state={ lang:(window.DiZLang||'cn'), step:'stop', region:'asia', stopIndex:null, zoneId:null, name:'', ticket:null, paymentLoading:false };
+  var listY=0;
 
   var hero=new Image(); hero.crossOrigin='anonymous'; hero.src='assets/hero-desktop-square.webp';
 
@@ -110,7 +140,7 @@
     if(lang==='en')return 'ROW '+pad2(seat.row)+' · SEAT '+pad2(seat.number);
     return seat.row+'排 · '+seat.number+'号';
   }
-  function top(){try{window.scrollTo({top:0,behavior:'smooth'});}catch(e){}}
+  function top(){try{window.scrollTo({top:0,behavior:'instant'});}catch(e){}}
 
   /* ---------- canvas PNG export (ported verbatim) ---------- */
   function seedNo(n){ let s=0; for(let i=0;i<n.length;i++) s+=n.charCodeAt(i); return s; }
@@ -155,7 +185,7 @@
     g.strokeStyle='rgba(255,134,189,.16)'; g.lineWidth=1; g.beginPath(); g.moveTo(L,iy+256); g.lineTo(STUB-52,iy+256); g.stroke();
     const c1=L,c2=L+470,gy0=iy+308,step=80;
     const Lcol=[['CITY',s.city.en,false],['VENUE',venueNameOnly(s.venue.en),false],['ZONE',z.rank,false],['ATTENDEE',tkt.name,false]];
-    const Rcol=[['DATE',s.date,false],['TIME',times.doors+' · '+times.start,false],['TIER',z.tier,true],['SEAT',formatSeat(tkt.seat,'en'),false]];
+    const Rcol=[['DATE',s.date,false],['DOORS / SHOW',times.doors+' · '+times.start,false],['TIER',z.tier,true],['SEAT',formatSeat(tkt.seat,'en'),false]];
     const drawCol=(col,cx,maxWidth,baseSize)=>{ let yy=gy0; col.forEach(r=>{ g.fillStyle='#c98aa0'; g.font="700 15px 'Space Mono',monospace"; g.fillText(r[0],cx,yy); g.fillStyle=r[2]?'#ec0050':'#fff4f7'; if(r[0]==='VENUE'){wrapCanvasText(g,r[1],maxWidth,18,2).forEach((line,i)=>g.fillText(fitCanvasText(g,line,maxWidth,18),cx,yy+30+i*21));}else g.fillText(fitCanvasText(g,r[1],maxWidth,baseSize),cx,yy+38); yy+=step; }); };
     drawCol(Lcol,c1,c2-c1-42,34); drawCol(Rcol,c2,STUB-c2-50,32);
     g.fillStyle='#ec0050'; g.font="700 15px 'Space Mono',monospace"; g.fillText('UNOFFICIAL / FAN-MADE',c1,iy+ih-26);
@@ -175,193 +205,137 @@
   function download(){ const tkt=state.ticket; if(!tkt)return; const c=drawTicketCanvas(tkt); c.toBlob(bl=>{ const url=URL.createObjectURL(bl); const a=document.createElement('a'); a.href=url; a.download=tkt.no+'.png'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(url),1000); },'image/png'); }
 
   /* ---------- actions ---------- */
-  function pickStop(i){ state.step='zone'; state.stopIndex=i; state.zoneId=null; state.confirmOpen=false; render(); top(); }
-  function pickZone(id){ state.step='name'; state.zoneId=id; state.confirmOpen=false; render(); top(); }
-  function backToStop(){ state.step='stop'; state.zoneId=null; state.confirmOpen=false; render(); }
-  function backToZone(){ state.step='zone'; state.confirmOpen=false; render(); }
+  function pickStop(i){ listY=window.scrollY; state.step='zone'; state.stopIndex=i; state.zoneId=null; render(); top(); }
+  function pickZone(id){ state.step='name'; state.zoneId=id; render(); top(); }
+  function backToStop(){ state.step='stop'; state.zoneId=null; render(); window.scrollTo({top:listY,behavior:'instant'}); }
+  function backToZone(){ state.step='zone'; render(); top(); }
   function openPaymentConfirm(){
-    if(!state.zoneId || !state.name.trim()) return;
-    state.confirmOpen=true; state.paymentLoading=false; render();
-  }
-  function closePaymentConfirm(){
-    if(state.paymentLoading) return;
-    state.confirmOpen=false; render();
-    var btn=flow.querySelector('[data-act="issue"]'); if(btn) btn.focus();
-  }
-  function clearPaymentProgress(){
-    window.clearTimeout(paymentTimeout);paymentTimeout=0;
+    if(!state.zoneId || !state.name.trim() || state.paymentLoading)return;
+    var dialog=flow.querySelector('.payment-confirm-dialog');
+    dialog.querySelector('.payment-confirm-name').textContent=state.name.trim();
+    dialog.showModal();
+    dialog.scrollTop=0;
   }
   function beginPayment(){
-    if(state.paymentLoading || !state.zoneId || !state.name.trim()) return;
-    state.paymentLoading=true;render();
-    paymentTimeout=window.setTimeout(issue,3000);
+    if(state.paymentLoading || !state.zoneId || !state.name.trim())return;
+    state.paymentLoading=true;
+    flow.querySelector('.payment-confirm-actions').hidden=true;
+    flow.querySelector('.payment-processing').hidden=false;
+    window.setTimeout(issue,700);
   }
   function issue(){
     if(!state.zoneId || !state.name.trim()) return;
-    clearPaymentProgress();
     var s=STOPS[state.stopIndex], z=ZONES.filter(function(x){return x.id===state.zoneId;})[0];
     var r=function(n){return Math.floor(Math.random()*Math.pow(10,n)).toString().padStart(n,'0');};
     var seat=assignSeat(z);
+    flow.querySelector('.payment-confirm-dialog').close();
     state.ticket={ stopIndex:state.stopIndex, zoneId:z.id, name:state.name.trim(), no:'ZL-DIZ-'+s.code+z.code+'-'+r(4), seat:seat };
-    state.confirmOpen=false; state.paymentLoading=false; state.step='ticket'; render(); top();
+    state.paymentLoading=false; state.step='ticket'; render(); top();
   }
-  function bookAnother(){ clearPaymentProgress();state.step='stop'; state.stopIndex=null; state.zoneId=null; state.name=''; state.payment={card:'',expiry:'',cvv:''};state.ticket=null; state.confirmOpen=false;state.paymentLoading=false; render(); top(); }
+  // Reopening TICKET from the site starts a new purchase. Browser Back keeps the issued ticket.
+  window.addEventListener('dizsectionshow',function(e){
+    if(state.step!=='ticket'||!e.detail?.viaLink)return;
+    state.step='stop';state.stopIndex=null;state.zoneId=null;state.name='';state.ticket=null;
+    render();top();
+  });
   function updateIssue(){
     var btn=flow.querySelector('[data-act="issue"]'); if(!btn) return;
     var can=!!state.zoneId && state.name.trim().length>0;
-    btn.style.background=can?'var(--hot)':'rgba(236,0,80,.2)';
-    btn.style.color=can?'var(--paper)':'rgba(255,244,247,.5)';
-    btn.style.cursor=can?'pointer':'not-allowed';
-    btn.style.boxShadow=can?'0 8px 22px rgba(236,0,80,.4)':'none';
+    btn.disabled=!can;
   }
 
-  /* ---------- render ---------- */
   function stepperHTML(){
-    var si=STEPKEYS.indexOf(state.step), labels=STEPLABELS[state.lang], out='';
-    for(var i=0;i<STEPKEYS.length;i++){
-      var fg=i<=si?'var(--hot)':'rgba(255,134,189,.3)';
-      var glow=i===si?'drop-shadow(0 0 8px rgba(236,0,80,.7))':'none';
-      var tc=i<=si?'var(--paper)':'var(--muted)';
-      var bar=i<3?'<span style="flex:1;height:2px;margin:0 8px;margin-bottom:18px;border-radius:2px;background:'+(i<si?'var(--hot)':'rgba(255,134,189,.18)')+';"></span>':'';
-      out+='<div style="display:flex;align-items:center;flex:1;">'
-        +'<div style="display:flex;flex-direction:column;align-items:center;gap:6px;">'
-        +'<span style="font-size:30px;line-height:1;color:'+fg+';filter:'+glow+';transition:color .25s;">'+DICE[i]+'</span>'
-        +'<span style="font-family:var(--mono);font-size:9px;letter-spacing:.08em;text-transform:uppercase;color:'+tc+';white-space:nowrap;">'+labels[i]+'</span>'
-        +'</div>'+bar+'</div>';
+    var lang=state.lang,p=T[lang],current=STEPKEYS.indexOf(state.step);
+    var lead=state.step==='stop'?'<h1>TICKET</h1>':'<a class="return-link tk-home" href="index.html#hero">'+p.home+'</a>';
+    if(state.step==='zone'||state.step==='name'){
+      var toStop=state.step==='zone',label=toStop?p.backStop:p.backZone;
+      lead='<button class="return-link" data-act="'+(toStop?'back-stop':'back-zone')+'" aria-label="'+label+'">'
+        +'<span>'+label+'</span><span class="tk-short">'+p.back+'</span></button>';
     }
-    return '<div style="display:flex;align-items:center;gap:0;margin-bottom:clamp(22px,4vw,32px);">'+out+'</div>';
+    return '<div class="tk-progress"><div class="tk-band">'+lead+'<ol class="tk-steps">'+STEPLABELS[lang].map(function(label,i){
+      return '<li'+(i===current?' aria-current="step"':i<current?' class="passed"':'')+'><span>'+label+'</span></li>';
+    }).join('')+'</ol></div></div>';
   }
-
-  function renderStop(t){
-    var lang=state.lang;
-    var nav=CONTINENTS.map(function(continent,index){return '<a href="#continent-'+continent.id+'"'+(index===0?' class="is-active" aria-current="location"':'')+'>'+esc(continent.name[lang])+'</a>';}).join('');
-    var sections=CONTINENTS.map(function(continent){
-      var rows='',groupIndex=0;
-      for(var i=0;i<STOPS.length;i++){
-        var s=STOPS[i]; if(s.continent!==continent.id)continue;
-        var p=s.date.split('.'),d=new Date(+p[0],+p[1]-1,+p[2]),dow=DOW[d.getDay()],times=showTimes(s);
-        var vfull=s.venue[lang],vName=vfull.indexOf(' \u00b7 ')>=0?vfull.split(' \u00b7 ')[1]:vfull;
-        var revDelay=(Math.min(groupIndex,7)*0.04).toFixed(3)+'s'; groupIndex++;
-        rows+='<button data-act="stop" data-i="'+i+'" class="row rvrow tour-row" style="animation-delay:'+revDelay+';">'
-          +'<span class="tour-date"><span>'+p[0]+'.'+p[1]+'</span><strong>'+p[2]+'</strong><em>'+dow+'</em></span>'
-          +'<span class="tour-place"><small>'+esc(s.country[lang])+'</small><strong class="rcity">'+esc(s.city[lang])+'</strong><span>'+esc(vName)+'</span></span>'
-          +'<span class="tour-facts"><span class="tour-time"><small>'+esc(t.lblOpen)+'</small><strong>'+times.doors+' / '+times.start+'</strong></span><span class="tour-price"><small>'+esc(t.lblPrice)+'</small><strong>'+formatPrice(minPrice)+' \u301c</strong></span></span>'
-          +'<span class="rchev" aria-hidden="true">\u203a</span>'
-          +'</button>';
-      }
-      return '<section class="tour-continent" id="continent-'+continent.id+'"><h2>'+esc(continent.name[lang])+'</h2>'
-        +'<div class="tour-table-head" aria-hidden="true"><span>'+esc(t.lblDate)+'</span><span>'+esc(t.lblPlace)+'</span><span><b>'+esc(t.lblOpen)+'</b><b>'+esc(t.lblPrice)+'</b></span><i></i></div>'
-        +'<div class="tour-rows">'+rows+'</div></section>';
+  function dateHTML(date){
+    return '<time class="tour-date" aria-label="'+date+'" datetime="'+date.replaceAll('.','-')+'"><span>'+date.slice(0,4)+'</span>'+date.slice(5)+'</time>';
+  }
+  function renderStop(){
+    var lang=state.lang,p=T[lang];
+    var regions=CONTINENTS.map(function(c){
+      return '<button data-act="region" data-id="'+c.id+'" aria-pressed="'+(state.region===c.id)+'">'+c.name[lang]+'</button>';
     }).join('');
-    return '<div class="tk-step">'
-      +'<h1 class="tour-page-title">'+esc(t.getTickets)+'</h1>'
-      +'<nav class="continent-nav" aria-label="'+esc(t.continentNav)+'">'+nav+'</nav>'
-      +sections+'</div>';
+    var rows=STOPS.map(function(s,i){
+      if(s.continent!==state.region)return '';
+      var city=s.city[lang];
+      return '<button class="tour-row" data-act="stop" data-i="'+i+'">'
+        +'<span class="tour-place"><strong>'+esc(city)+'</strong>'
+        +'<span class="tour-venue">'+esc(venueNameOnly(s.venue[lang]))+'</span></span>'
+        +dateHTML(s.date)+'</button>';
+    }).join('');
+    return '<div class="tour-layout"><nav class="continent-nav" aria-label="'+p.region+'">'+regions+'</nav><section class="tour-list">'+rows+'</section></div>';
   }
-
+  function showHeader(s){
+    var lang=state.lang;
+    return '<div class="tk-show"><div><h1 class="tk-heading">'+esc(s.city[lang])+'</h1><p class="tk-meta">'+esc(venueNameOnly(s.venue[lang]))+'</p></div>'+dateHTML(s.date)+'</div>';
+  }
   function renderZone(t){
-    var lang=state.lang, s=STOPS[state.stopIndex];
-    var venue=s.venue[lang], dot=venue.indexOf(' · ');
-    var cur={city:s.city[lang],venue:dot>=0?venue.split(' · ')[1]:venue,date:s.date}, cards='';
-    for(var i=0;i<ZONES.length;i++){
-      var z=ZONES[i];
-      cards+='<button data-act="zone" data-id="'+z.id+'" class="tier-option" data-die="'+z.die+'" style="--tier-accent:'+z.accent+';">'
-        +'<span class="tier-top"><span class="tier-code">TIER '+z.rank+'</span>'+(z.goods?'<span class="tier-merch">'+esc(t.goods)+'</span>':'')+'</span>'
-        +'<h3>'+esc(z.name[lang])+'</h3>'
-        +'<span class="tier-price">'+formatPrice(z.price)+' <small>'+esc(t.tax)+'</small></span>'
-        +(z.notice?'<p class="tier-warning">※ '+esc(z.notice[lang])+'</p>':'')
-        +'</button>';
-    }
-    var rules=t.rules.map(function(rule){return '<li>'+esc(rule)+'</li>';}).join('');
-    return '<div class="tk-step">'
-      +'<button data-act="back-stop" style="font-family:var(--mono);font-weight:700;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);background:none;border:0;cursor:pointer;padding:0 0 10px;">\u2190 '+esc(t.back)+'</button>'
-      +'<h1 class="tier-page-title">'+esc(t.chooseZone)+'</h1>'
-      +'<p class="tier-page-subtitle">'+esc(cur.city)+' \u00b7 '+esc(cur.venue)+' \u00b7 '+cur.date+'</p>'
-      +'<section class="ticket-rules" aria-labelledby="ticketRulesTitle">'
-      +'<div class="ticket-rules-head"><span class="ticket-rules-die" aria-hidden="true">⚄</span><div><h2 id="ticketRulesTitle">'+esc(t.rulesTitle)+'</h2>'+(t.rulesLead?'<p>'+esc(t.rulesLead)+'</p>':'')+'</div></div>'
-      +'<ol>'+rules+'</ol></section>'
-      +'<div class="tier-grid">'+cards+'</div></div>';
+    var lang=state.lang;
+    var tiers=ZONES.map(function(z){
+      return '<button class="tier-option" data-act="zone" data-id="'+z.id+'"><strong>'+esc(z.name[lang])+'</strong><span>'+formatPrice(z.price)+'</span></button>';
+    }).join('');
+    return showHeader(STOPS[state.stopIndex])+'<p class="tk-prompt">'+t.seat+'</p>'
+      +'<div class="tk-options">'+tiers+'</div><p class="tk-note">'+esc(ZONES.find(function(z){return z.notice;}).notice[lang])+'</p>'
+      +notes(t,t.rules);
   }
-
+  function notes(t,lines){
+    return '<details class="tk-rules"><summary>'+t.rulesTitle+'</summary><ul>'
+      +lines.map(function(line){return '<li>'+esc(line)+'</li>';}).join('')+'</ul></details>';
+  }
   function renderName(t){
-    var lang=state.lang, s=STOPS[state.stopIndex], z=ZONES.filter(function(x){return x.id===state.zoneId;})[0];
-    var venue=s.venue[lang], dot=venue.indexOf(' · ');
-    var cur={city:s.city[lang],venue:dot>=0?venue.split(' · ')[1]:venue,date:s.date};
-    var can=!!state.zoneId && state.name.trim().length>0;
-    var iBg=can?'var(--hot)':'rgba(236,0,80,.2)', iFg=can?'var(--paper)':'rgba(255,244,247,.5)', iCur=can?'pointer':'not-allowed', iSh=can?'0 8px 22px rgba(236,0,80,.4)':'none';
-    var paymentDialog='';
-    if(state.confirmOpen){
-      paymentDialog='<div class="payment-confirm-backdrop"><section class="payment-confirm-dialog" role="dialog" aria-modal="true" aria-labelledby="paymentConfirmTitle">'
-        +'<span class="payment-confirm-die" aria-hidden="true">⚄</span>'
-        +(state.paymentLoading?'<h2 id="paymentConfirmTitle">'+esc(t.paymentSubmitted)+'</h2><div class="payment-processing" role="status" aria-live="polite"><i aria-hidden="true"></i><strong>'+esc(t.loading)+'</strong></div>'
-          :'<h2 id="paymentConfirmTitle">'+esc(t.paymentConfirmTitle)+'</h2><strong class="payment-confirm-name">'+esc(state.name.trim())+'</strong><p>'+esc(t.paymentConfirmBody)+'</p><div class="payment-confirm-actions"><button data-act="cancel-payment">'+esc(t.paymentCancel)+'</button><button data-act="confirm-payment">'+esc(t.paymentConfirm)+'</button></div>')
-        +'</section></div>';
-    }
-    return '<div class="tk-step" style="max-width:520px;">'
-      +'<button data-act="back-zone" style="font-family:var(--mono);font-weight:700;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);background:none;border:0;cursor:pointer;padding:0 0 10px;">\u2190 '+esc(t.back)+'</button>'
-      +'<div class="confirm-ticket"><div class="confirm-ticket-main"><div><div class="confirm-ticket-name">'+esc(z.name[lang])+'</div><div class="confirm-ticket-meta">'+esc(cur.city)+' · '+esc(cur.venue)+'<br>'+cur.date+' · '+z.tier+'</div></div><div class="confirm-ticket-price">'+formatPrice(z.price)+'</div></div>'
-      +'<div class="random-assign"><b>'+esc(t.assignTitle)+'</b><p>'+esc(t.assignBody)+'</p></div></div>'
-      +'<label style="display:block;margin-top:18px;font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.14em;color:var(--pink);text-transform:uppercase;">'+esc(t.nameLabel)+'</label>'
-      +'<input data-act="name" value="'+esc(state.name)+'" placeholder="'+esc(t.namePlaceholder)+'" style="margin-top:10px;width:100%;font-family:var(--display);font-weight:500;font-size:22px;letter-spacing:.02em;padding:13px 15px;border:1.5px solid rgba(255,134,189,.35);border-radius:10px;background:rgba(23,0,6,.55);color:var(--paper);outline:none;">'
-      +'<section class="ticket-payment-form" aria-labelledby="ticketPaymentTitle"><h2 id="ticketPaymentTitle">'+esc(t.paymentTitle)+'</h2>'
-      +'<label><span>'+esc(t.cardLabel)+'</span><input data-pay-field="card" inputmode="numeric" autocomplete="off" value="'+esc(state.payment.card)+'" placeholder="'+esc(t.cardPlaceholder)+'"></label>'
-      +'<div class="ticket-payment-pair"><label><span>'+esc(t.expiryLabel)+'</span><input data-pay-field="expiry" inputmode="numeric" autocomplete="off" value="'+esc(state.payment.expiry)+'" placeholder="MM/YY"></label><label><span>'+esc(t.cvvLabel)+'</span><input data-pay-field="cvv" inputmode="numeric" autocomplete="off" value="'+esc(state.payment.cvv)+'" placeholder="000"></label></div>'
-      +'<p>'+esc(t.paymentPrivacy)+'</p></section>'
-      +'<div style="display:flex;gap:10px;margin-top:20px;flex-wrap:wrap;">'
-      +'<button data-act="issue" style="flex:1;min-width:160px;font-family:var(--mono);font-weight:700;font-size:13px;letter-spacing:.12em;text-transform:uppercase;padding:14px 18px;border:0;border-radius:9px;background:'+iBg+';color:'+iFg+';cursor:'+iCur+';box-shadow:'+iSh+';">'+esc(t.issueBtn)+'</button></div></div>'+paymentDialog;
+    var lang=state.lang,s=STOPS[state.stopIndex],z=ZONES.find(function(z){return z.id===state.zoneId;});
+    // Payment fields are decorative. They have no form, submission target or state binding.
+    return showHeader(s)+'<div class="tier-option"><strong>'+esc(z.name[lang])+'</strong><span>'+formatPrice(z.price)+'</span></div>'
+      +'<label class="tk-name">'+esc(t.nameLabel)+'<input data-act="name" required maxlength="32" autocomplete="off" value="'+esc(state.name)+'" placeholder="'+esc(t.namePlaceholder)+'"></label>'
+      +'<fieldset class="ticket-payment-form"><legend>'+t.paymentTitle+' <small>'+t.optional+'</small></legend>'
+      +'<label>'+esc(t.cardLabel)+'<input data-pay-field="card" inputmode="numeric" autocomplete="off" placeholder="'+esc(t.cardPlaceholder)+'"></label>'
+      +'<div class="ticket-payment-pair"><label>'+t.expiryLabel+'<input data-pay-field="expiry" autocomplete="off" placeholder="MM/YY"></label>'
+      +'<label>'+t.cvvLabel+'<input data-pay-field="cvv" inputmode="numeric" autocomplete="off" placeholder="000"></label></div></fieldset>'
+      +'<button class="primary-action" data-act="issue"'+(state.name.trim()?'':' disabled')+'>'+t.review+'</button>'
+      +notes(t,[t.assignBody,t.paymentPrivacy])
+      +renderReview(t,s,z,lang);
   }
-
-  function fieldCell(label,val,color,big){
-    return '<div><div style="font-family:var(--mono);font-size:9px;letter-spacing:.12em;color:var(--muted);">'+label+'</div>'
-      +'<div style="font-family:var(--display);font-weight:700;font-size:'+(big||16)+'px;color:'+(color||'var(--paper)')+';'+(big?'':'text-transform:uppercase;')+'">'+val+'</div></div>';
+  function renderReview(t,s,z,lang){
+    return '<dialog class="payment-confirm-dialog" aria-labelledby="paymentConfirmTitle">'
+      +'<header class="review-header"><h2 id="paymentConfirmTitle">'+t.review+'</h2><span>TSUKUMO99</span></header>'
+      +'<div class="review-cover"><img src="'+hero.getAttribute('src')+'" crossorigin="anonymous" alt="">'
+      +'<strong>DiŹ</strong><span>WORLD TOUR 2026</span></div>'
+      +'<section class="review-paper">'
+      +'<div class="review-show"><strong>'+esc(s.city[lang])+'</strong><time datetime="'+s.date.replaceAll('.','-')+'">'+s.date+'</time></div>'
+      +'<p>'+esc(venueNameOnly(s.venue[lang]))+'</p>'
+      +'<dl><div><dt>'+t.lblName+'</dt><dd class="payment-confirm-name" dir="auto"></dd></div>'
+      +'<div><dt>'+t.lblTier+'</dt><dd>'+esc(z.name[lang])+'</dd></div>'
+      +'<div class="review-total"><dt>'+t.total+'</dt><dd>'+formatPrice(z.price)+'</dd></div></dl></section>'
+      +'<div class="review-controls">'
+      +'<div class="payment-confirm-actions"><button data-act="cancel-payment">'+t.paymentCancel+'</button><button data-act="confirm-payment">'+t.pay+'</button></div>'
+      +'<div class="payment-processing" role="status" hidden><i></i><strong>'+t.loading+'</strong></div>'
+      +'</div></dialog>';
   }
   function renderTicket(t){
-    var lang=state.lang, tkt=state.ticket, s=STOPS[tkt.stopIndex], z=ZONES.filter(function(x){return x.id===tkt.zoneId;})[0];
-    var tk={city:s.city[lang],venue:s.venue[lang],date:s.date,tier:z.tier,name:tkt.name,no:tkt.no,seat:formatSeat(tkt.seat,lang),price:formatPrice(z.price)};
-    var on=[true,false,true,false,true,false,true,false,true];
-    var pips=on.map(function(v){return '<span style="border-radius:50%;background:'+(v?'var(--paper)':'transparent')+';"></span>';}).join('');
-    var seedV=seedNo(tkt.no), bars='';
-    for(var k=0;k<34;k++){ var w=1+((seedV*(k+7))%4); bars+='<span style="display:inline-block;width:'+w+'px;height:100%;background:var(--paper);"></span>'; }
-    var grid='<div style="margin-top:14px;display:grid;grid-template-columns:1fr 1fr;gap:12px 10px;">'
-      +fieldCell(esc(t.lblCity),esc(tk.city))
-      +fieldCell(esc(t.lblDate),tk.date)
-      +fieldCell(esc(t.lblVenue),esc(tk.venue))
-      +fieldCell(esc(t.lblTier),tk.tier,'var(--hot)')
-      +fieldCell(esc(t.lblSeat),esc(tk.seat))
-      +fieldCell(esc(t.lblPrice),tk.price)
-      +'<div style="grid-column:1/-1;"><div style="font-family:var(--mono);font-size:9px;letter-spacing:.12em;color:var(--muted);">'+esc(t.lblName)+'</div><div style="font-family:var(--display);font-weight:700;font-size:22px;color:var(--paper);">'+esc(tk.name)+'</div></div>'
-      +'</div>';
-    return '<div class="tk-step">'
-      +'<div style="display:flex;align-items:center;gap:10px;margin-bottom:16px;">'
-      +'<span style="display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--hot);color:var(--paper);font-size:16px;">\u2713</span>'
-      +'<h1 style="margin:0;font-family:var(--display);font-weight:700;text-transform:uppercase;font-size:clamp(20px,4vw,28px);line-height:1;">'+esc(t.ticketReady)+'</h1></div>'
-      +'<div style="display:flex;flex-wrap:wrap;border:2px solid var(--pink);border-radius:12px;overflow:hidden;background:linear-gradient(135deg,#3a0014,#170006 55%,#4c001a);box-shadow:0 20px 60px rgba(0,0,0,.5);">'
-      +'<div style="flex:1;min-width:15rem;padding:20px;position:relative;">'
-      +'<div style="display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap;">'
-      +'<span style="font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.2em;color:var(--muted);">TSUKUMO99 \u00b7 Di\u0179 WORLD TOUR</span>'
-      +'<span style="font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--pink);">'+tk.no+'</span></div>'
-      +'<div style="margin-top:8px;font-family:var(--display);font-weight:700;font-style:italic;text-transform:uppercase;font-size:clamp(34px,7vw,44px);line-height:.95;color:var(--hot);filter:drop-shadow(0 0 14px rgba(236,0,80,.4));">Di\u0179</div>'
-      +grid
-      +'<div style="margin-top:16px;font-family:var(--mono);font-size:9px;font-weight:700;letter-spacing:.08em;color:var(--hot);">UNOFFICIAL / FAN-MADE</div></div>'
-      +'<div style="width:clamp(6.5rem,22%,9rem);border-left:2px dashed rgba(255,244,247,.45);padding:16px 12px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:12px;background:rgba(23,0,6,.35);">'
-      +'<div style="font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.28em;color:var(--pink);">ADMIT ONE</div>'
-      +'<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:5px;width:44px;height:44px;">'+pips+'</div>'
-      +'<div style="display:flex;align-items:flex-end;gap:1px;height:40px;">'+bars+'</div>'
-      +'<div style="font-family:var(--mono);font-size:8px;letter-spacing:.04em;color:var(--muted);word-break:break-all;text-align:center;">'+tk.no+'</div></div></div>'
-      +'<div style="display:flex;gap:10px;margin-top:18px;flex-wrap:wrap;">'
-      +'<button data-act="download" style="flex:1;min-width:150px;font-family:var(--mono);font-weight:700;font-size:14px;letter-spacing:.12em;text-transform:uppercase;padding:15px 20px;border:0;border-radius:10px;background:var(--hot);color:var(--paper);cursor:pointer;box-shadow:0 12px 32px rgba(236,0,80,.5);">\u2193 '+esc(t.download)+'</button>'
-      +'<button data-act="book" style="font-family:var(--mono);font-weight:700;font-size:12px;letter-spacing:.1em;text-transform:uppercase;padding:15px 20px;border:1px solid rgba(255,244,247,.25);border-radius:10px;background:transparent;color:var(--paper);cursor:pointer;">'+esc(t.bookAnother)+'</button></div>'
-      +'<p style="margin:12px 0 0;text-align:center;font-family:var(--mono);font-size:11px;line-height:1.5;color:var(--muted);">'+esc(t.downloadHint)+'</p></div>';
+    var lang=state.lang,tk=state.ticket,s=STOPS[tk.stopIndex],z=ZONES.find(function(z){return z.id===tk.zoneId;}),times=showTimes(s);
+    var fields=[[t.time,times.doors+' / '+times.start],[t.lblTier,z.name[lang]],[t.lblSeat,formatSeat(tk.seat,lang)],[t.lblName,tk.name]];
+    return '<h1 class="tk-heading">'+t.ready+'</h1><article class="tk-stub"><strong>DiŹ　·　'+esc(s.city[lang])+'</strong>'
+     +'<p>'+s.date+' · '+esc(venueNameOnly(s.venue[lang]))+'</p><dl>'+fields.map(function(f){return '<div><dt>'+esc(f[0])+'</dt><dd>'+esc(f[1])+'</dd></div>';}).join('')+'</dl><small>'+tk.no+'</small></article>'
+     +'<button class="primary-action" data-act="download" aria-describedby="ticketDownloadHint">'+t.download+'</button>'
+     +'<p class="tk-note" id="ticketDownloadHint">'+esc(t.downloadHint)+'</p>';
   }
 
   function render(){
     var t=T[state.lang], body;
-    if(state.step==='stop') body=renderStop(t);
+    if(state.step==='stop') body=renderStop();
     else if(state.step==='zone') body=renderZone(t);
     else if(state.step==='name') body=renderName(t);
     else body=renderTicket(t);
-    flow.innerHTML='<div style="max-width:'+(state.step==='stop'?'960px':'760px')+';margin:0 auto;">'+stepperHTML()+body+'</div>';
-    document.body.classList.toggle('payment-confirm-open',state.confirmOpen);
+    flow.innerHTML='<div class="'+(state.step==='stop'?'tk-tour':'tk-detail')+'">'+stepperHTML()+body+'</div>';
     wire();
   }
 
@@ -369,56 +343,29 @@
     var els=flow.querySelectorAll('[data-act]');
     for(var i=0;i<els.length;i++){ (function(el){
       var act=el.getAttribute('data-act');
-      if(act==='stop') el.onclick=function(){ pickStop(+el.getAttribute('data-i')); };
+      if(act==='region') el.onclick=function(){
+        if(el.dataset.id===state.region)return;
+        state.region=el.dataset.id;
+        var y=flow.querySelector('.tour-layout').getBoundingClientRect().top+window.scrollY-flow.querySelector('.tk-progress').getBoundingClientRect().bottom;
+        render();
+        window.scrollTo({top:Math.min(y,window.scrollY),behavior:'instant'});
+        flow.querySelector('[aria-pressed="true"]').focus({preventScroll:true});
+      };
+      else if(act==='stop') el.onclick=function(){ pickStop(+el.getAttribute('data-i')); };
       else if(act==='zone') el.onclick=function(){ pickZone(el.getAttribute('data-id')); };
       else if(act==='back-stop') el.onclick=backToStop;
       else if(act==='back-zone') el.onclick=backToZone;
       else if(act==='issue') el.onclick=openPaymentConfirm;
       else if(act==='confirm-payment') el.onclick=beginPayment;
-      else if(act==='cancel-payment') el.onclick=closePaymentConfirm;
+      else if(act==='cancel-payment') el.onclick=function(){el.closest('dialog').close();};
       else if(act==='download') el.onclick=download;
-      else if(act==='book') el.onclick=bookAnother;
-      else if(act==='name'){ el.oninput=function(){ state.name=el.value; updateIssue(); }; el.onkeydown=function(e){ if(e.key==='Enter') openPaymentConfirm(); }; }
+      else if(act==='name'){ el.oninput=function(){ state.name=el.value; updateIssue(); }; el.onkeydown=function(e){ if(e.key==='Enter'&&!e.isComposing){e.preventDefault();openPaymentConfirm();} }; }
     })(els[i]); }
-    var paymentInputs=flow.querySelectorAll('[data-pay-field]');
-    for(var pi=0;pi<paymentInputs.length;pi++){(function(input){input.oninput=function(){state.payment[input.getAttribute('data-pay-field')]=input.value;};})(paymentInputs[pi]);}
-    flow.onkeydown=state.confirmOpen?function(e){ if(e.key==='Escape'&&!state.paymentLoading){ e.preventDefault(); closePaymentConfirm(); } }:null;
-    if(state.confirmOpen&&!state.paymentLoading){ var confirmBtn=flow.querySelector('[data-act="confirm-payment"]'); if(confirmBtn) confirmBtn.focus(); }
-    if(continentScrollHandler){ window.removeEventListener('scroll',continentScrollHandler); continentScrollHandler=null; }
-    var continentNav=flow.querySelector('.continent-nav');
-    var continentLinks=flow.querySelectorAll('.continent-nav a');
-    var continentSections=flow.querySelectorAll('.tour-continent');
-    if(!continentLinks.length) return;
-    function setActiveContinent(id){
-      var activeLink=null,changed=false;
-      for(var j=0;j<continentLinks.length;j++){
-        var active=continentLinks[j].getAttribute('href')==='#'+id;
-        if(active!==continentLinks[j].classList.contains('is-active')) changed=true;
-        continentLinks[j].classList.toggle('is-active',active);
-        if(active){ continentLinks[j].setAttribute('aria-current','location'); activeLink=continentLinks[j]; }
-        else continentLinks[j].removeAttribute('aria-current');
-      }
-      if(changed && activeLink && continentNav.scrollWidth>continentNav.clientWidth){
-        continentNav.scrollTo({left:activeLink.offsetLeft-(continentNav.clientWidth-activeLink.offsetWidth)/2,behavior:'smooth'});
-      }
+    var dialog=flow.querySelector('.payment-confirm-dialog');
+    if(dialog){
+      dialog.oncancel=function(e){if(state.paymentLoading)e.preventDefault();};
+      dialog.onclose=function(){if(state.step==='name')flow.querySelector('[data-act="issue"]').focus({preventScroll:true});};
     }
-    for(var k=0;k<continentLinks.length;k++) continentLinks[k].onclick=function(){ setActiveContinent(this.getAttribute('href').slice(1)); };
-    function updateActiveFromPosition(){
-      var current=continentSections[0],cutoff=window.innerHeight*.3;
-      for(var n=0;n<continentSections.length;n++){
-        if(continentSections[n].getBoundingClientRect().top<=cutoff) current=continentSections[n];
-        else break;
-      }
-      setActiveContinent(current.id);
-    }
-    var scrollTick=false;
-    continentScrollHandler=function(){
-      if(scrollTick) return;
-      scrollTick=true;
-      window.requestAnimationFrame(function(){ scrollTick=false; updateActiveFromPosition(); });
-    };
-    window.addEventListener('scroll',continentScrollHandler,{passive:true});
-    updateActiveFromPosition();
   }
 
   window.DiZTicketLang=function(l){ state.lang=l; render(); };

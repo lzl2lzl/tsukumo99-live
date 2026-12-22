@@ -34,11 +34,11 @@
   };
 
   var NEWS = [
-    {id:"news-guide",date:"2026.08.31",cat:"guide",title:{cn:"NEWS 页面导览",en:"How to use NEWS",jp:"NEWSページのご案内"},body:{
+    {id:"news-guide",date:"2026.08.31",cat:"guide",title:{cn:"站内导览",en:"How to use NEWS",jp:"NEWSページのご案内"},body:{
       cn:[
-        "“声明”包含本站的非官方性质、隐私与数据安全、共创与署名等说明。",
-        "“巡演”记录 TSUKUMO99 的故事，后续将持续更新。",
-        "“站点”提供网站使用指南和常见问题说明。如果你在使用网页时遇到未被解答的问题，请联系作者"
+        "在「声明」里了解同人企划、隐私保护和共创署名。",
+        "「巡演」记录 TSUKUMO99 从东京出发的故事。",
+        "在「站点」里可以查阅购票、保存订单卡和播放音乐的常见问题。还有疑问，可以通过页尾的联系方式找到作者。"
       ],
       en:[
         "NOTICE covers the site's unofficial status, privacy and data safety, collaboration, and credits.",
@@ -52,36 +52,36 @@
       ]
     }},
     {date:"2026.08.31",cat:"tour",title:{cn:"东京 · 出道演唱会公告",en:"Tokyo · Debut concert announcement",jp:"東京 · デビューライブのお知らせ"},body:{
-      cn:["如你所见我没有ddl完！！哈哈！以后再补充"],
-      en:["As you can see, I did not finish this before the deadline!! Haha! More details later."],
-      jp:["ご覧のとおり、締切までに完成しませんでした！！はは！続きは後日追加します。"]
+      cn:["2026 年 9 月 9 日，TSUKUMO99 将在东京的东景巨蛋举行出道演唱会。DiŹ 世界巡演从这里启程，下一站是大阪。"],
+      en:["TSUKUMO99 opens the DiŹ World Tour with their debut concert at TOKYQ DOME in Tokyo on September 9, 2026. Next stop, Osaka."],
+      jp:["2026年9月9日、TSUKUMO99 は東京・東亰ドームでデビューライブを開催します。DiŹ ワールドツアーはここから始まり、次は大阪へ。"]
     }},
     {id:"guide-ticket-download",date:"2026.07.15",cat:"site",title:{cn:"电子票券下载与浏览器兼容",en:"E-ticket downloads and browser compatibility",jp:"電子チケットの保存とブラウザ互換性"},body:{
       cn:[
-        "电子票券会在当前浏览器完成模拟付款与随机配席后生成。请点击“下载电子票”，并使用 Safari、Chrome 等手机系统浏览器打开本站；微信、QQ 等应用内浏览器可能会拦截下载。",
+        "点击「付款」后，浏览器会随机分配座位并生成电子票。请点击“下载电子票”，并使用 Safari、Chrome 等手机系统浏览器打开本站；微信、QQ 等应用内浏览器可能会拦截下载。",
         "如果仍无反应，请确认浏览器允许下载文件，刷新页面后重新完成一次模拟购票。本站不会保存订单，重新操作也不会产生真实扣款。"
       ],
       en:[
-        "Your e-ticket is generated in the current browser after the simulated payment and random seat assignment. Tap “Download e-ticket” and open the site in Safari, Chrome or another system browser; in-app browsers such as WeChat or QQ may block downloads.",
+        "Tap “Pay” to have a seat assigned at random and generate your e-ticket in this browser. Tap “Download e-ticket” and open the site in Safari, Chrome or another system browser; in-app browsers such as WeChat or QQ may block downloads.",
         "If nothing happens, allow file downloads in your browser, refresh the page and complete the simulated purchase again. Orders are not stored and no real charge is made."
       ],
       jp:[
-        "電子チケットは、現在のブラウザで模擬決済とランダム配席が完了した後に生成されます。「電子チケットを保存」をタップし、SafariやChromeなど端末の標準ブラウザで本サイトを開いてください。WeChatやQQなどのアプリ内ブラウザでは、ダウンロードがブロックされる場合があります。",
+        "「支払う」をタップすると座席が抽選で決まり、ブラウザで電子チケットが発行されます。「電子チケットを保存」をタップし、SafariやChromeなど端末の標準ブラウザで本サイトを開いてください。WeChatやQQなどのアプリ内ブラウザでは、ダウンロードがブロックされる場合があります。",
         "反応がない場合は、ブラウザのファイルダウンロードを許可し、ページを更新して模擬購入をやり直してください。注文情報は保存されず、実際の請求も発生しません。"
       ]
     }},
-    {id:"guide-live",date:"2026.07.14",cat:"site",title:{cn:"LIVE 互动使用指南",en:"LIVE interaction guide",jp:"LIVEインタラクションガイド"},body:{
+    {id:"guide-sound",date:"2026.07.14",cat:"site",title:{cn:"背景音乐与应援",en:"Music and cheering",jp:"BGMと応援"},body:{
       cn:[
-        "手机端请先将设备横屏，建议使用页面内的全屏按钮，并开启声音或佩戴耳机。点击“开始游戏”后，在目标进入底部判定区域时按下对应的 Z／O／O／L 按钮；遇到长条目标时需要持续按住。",
-        "每回合 15 秒，共 6 回合，难度会逐步提高。如果第 6 回合结束后仍未通关，将触发隐藏剧情。需要时可开启“宇都木代打”协助判定，也可以随时通过退出按钮离开游戏。"
+        "进入网站时默认静音。点页顶的扬声器，背景音乐就会响起。想只暂停音乐，可以点唱片，再点一次就从暂停的位置继续播放。",
+        "唱片和宇都木士郎都可以拖动。点一下士郎，他会挥动荧光棒。"
       ],
       en:[
-        "On mobile, rotate your device to landscape, use the in-page full-screen button, and turn on sound or wear headphones. After tapping “Start game”, press the matching Z / O / O / L button as a target reaches the judgment line; hold the button for long notes.",
-        "Each round lasts 15 seconds, with six rounds in total, and the difficulty increases as you progress. If you have not cleared the game by the end of round 6, a hidden story will be triggered. Turn on Utsugi Assist if you want help with the judgments, or use Exit at any time to leave the game."
+        "The site starts muted. Tap the speaker at the top to start the music. Tap the record to pause just the music and tap again to pick up where you left off.",
+        "Drag the record or Shiro to move them. Tap Shiro to see him wave his glow sticks."
       ],
       jp:[
-        "スマートフォンでは端末を横向きにし、ページ内の全画面ボタンを使用してください。音声をオンにするか、イヤホンの使用をおすすめします。「ゲーム開始」をタップしたら、ターゲットが下部の判定エリアに到達するタイミングで対応する Z／O／O／L ボタンを押し、ロングノーツは押し続けてください。",
-        "1ラウンド15秒、全6ラウンドで、進むほど難しくなります。第6ラウンド終了後もクリアしていない場合は、隠しストーリーが発生します。必要に応じて「宇都木オート」をオンにすると判定を手伝ってくれます。終了ボタンからいつでもゲームを離れられます。"
+        "初めはミュートになっています。上部のスピーカーをタップすると音楽が流れます。BGMだけを止めるにはレコードをタップ。もう一度タップすると続きから再生されます。",
+        "レコードと宇都木士郎はドラッグで移動できます。士郎をタップするとペンライトを振ってくれます。"
       ]
     }},
     {id:"guide-about",date:"2026.07.13",cat:"site",title:{cn:"关于本站",en:"About this site",jp:"本サイトについて"},body:{
@@ -95,21 +95,21 @@
       ],
       jp:[
         "本サイトは非営利の共同ファン企画であり、原作公式および実在する出演者、バンド、会場、チケット販売事業者とは関係ありません。",
-        "権利、利用範囲、制作者クレジットの詳細は「告知」カテゴリーをご確認ください。"
+        "権利、利用範囲、制作者クレジットの詳細は「声明」カテゴリーをご確認ください。"
       ]
     }},
     {id:"guide-simulated-flow",date:"2026.07.12",cat:"site",title:{cn:"模拟购票与商品流程",en:"Simulated ticketing and goods flows",jp:"チケット・グッズの模擬フロー"},body:{
       cn:[
-        "购票、随机配席、购物车、付款信息与支付动画均为前端模拟，不会发生真实交易、出票、发货或线下兑换。",
-        "请把它当作演唱会主题的互动体验，并且不要填写真实银行卡号、地址等个人信息。"
+        "在 TICKET 选择场次和票档，用昵称填写持票人姓名。付款信息可以留空，点「确认购票」核对票面信息，再点「付款」即可出票。",
+        "在 GOODS 选择一件商品，选好数量并填写昵称，确认后即可保存带有商品图的订单卡。两种体验都不会扣款或发货，请勿填写真实支付信息。"
       ],
       en:[
-        "Ticketing, random seat assignment, the cart, payment details and payment animations are front-end simulations. There is no real transaction, ticket issuance, shipment or on-site redemption.",
-        "Treat them as part of the concert-themed experience, and do not enter real card numbers, addresses or other personal information."
+        "In TICKET, choose a show and tier, then enter your nickname as the attendee name. Leave payment details blank. Select “Review ticket”, then “Pay” to generate your ticket.",
+        "In GOODS, pick one item and a quantity. Enter a nickname and confirm to save an illustrated order card. No payments or shipping. Never enter real payment details."
       ],
       jp:[
-        "チケット購入、ランダム配席、カート、決済情報、支払い演出はすべてフロントエンド上のシミュレーションです。実際の取引、発券、発送、会場での引き換えは行われません。",
-        "コンサートをテーマにした体験としてお楽しみいただき、実際のカード番号や住所などの個人情報は入力しないでください。"
+        "TICKET で公演と券種を選び、来場者氏名にニックネームを入力してください。お支払い情報は空欄のまま「購入内容の確認」、続いて「支払う」をタップすると発券されます。",
+        "GOODS では商品を一つ選び、数量とニックネームを指定して確定すると、商品画像入りの注文カードを保存できます。実際の決済や発送はありません。本物の決済情報は入力しないでください。"
       ]
     }},
     {id:"guide-data",date:"2026.07.11",cat:"site",title:{cn:"数据与隐私",en:"Data and privacy",jp:"データとプライバシー"},body:{
@@ -128,33 +128,33 @@
     }},
     {id:"guide-local-progress",date:"2026.07.10",cat:"site",title:{cn:"本地数据与跨设备使用",en:"Local data and switching devices",jp:"ローカルデータと端末の変更"},body:{
       cn:[
-        "部分购物车与解锁状态只保存在当前浏览器本地，不提供账号登录或跨设备同步。更换设备、浏览器、使用无痕模式或清除缓存后，记录可能消失。",
-        "需要保留的电子票券或发票，请在生成后及时下载。"
+        "语言偏好和部分解锁状态只保存在当前浏览器本地，不提供账号登录或跨设备同步。更换设备、浏览器、使用无痕模式或清除缓存后，记录可能消失。",
+        "需要保留的电子票券或订单卡，请在生成后及时下载。"
       ],
       en:[
-        "Some cart and unlock states are stored only in the current browser. There are no accounts or cross-device sync, so records may disappear after changing device or browser, using private mode, or clearing site data.",
-        "Download any e-ticket or invoice you want to keep as soon as it is generated."
+        "Language preferences and some unlocks are stored only in the current browser. There are no accounts or cross-device sync, so records may disappear after changing device or browser, using private mode, or clearing site data.",
+        "Download any e-ticket or order card you want to keep as soon as it is generated."
       ],
       jp:[
-        "一部のカート情報や解除状況は現在のブラウザ内にのみ保存されます。アカウント機能や端末間同期はないため、端末・ブラウザの変更、プライベートモードの使用、サイトデータの削除によって記録が消える場合があります。",
-        "残しておきたい電子チケットやINVOICEは、生成後すぐに保存してください。"
+        "言語設定や一部の解除状況は現在のブラウザ内にのみ保存されます。アカウント機能や端末間同期はないため、端末・ブラウザの変更、プライベートモードの使用、サイトデータの削除によって記録が消える場合があります。",
+        "残しておきたい電子チケットや注文カードは、生成後すぐに保存してください。"
       ]
     }},
     {id:"guide-troubleshooting",date:"2026.07.09",cat:"site",title:{cn:"显示、音频与全屏故障排查",en:"Display, audio and full-screen troubleshooting",jp:"表示・音声・全画面のトラブルシューティング"},body:{
       cn:[
         "请先刷新页面，并使用最新版 Safari、Chrome 或 Edge 打开本站；微信、QQ 等应用内浏览器可能会限制全屏、下载或音频播放。",
-        "LIVE 的声音需要由用户点击后才能播放。请检查页面内的声音开关、设备媒体音量与静音模式；横屏显示异常时，可以再次点击页面内的全屏按钮。"
+        "打开页顶的扬声器，再确认唱片是否正在播放。如果仍然听不到音乐，请检查设备的媒体音量和静音设置。"
       ],
       en:[
         "Refresh the page and use the latest Safari, Chrome or Edge. In-app browsers such as WeChat or QQ may restrict full-screen mode, downloads or audio playback.",
-        "LIVE audio must be started by a user action. Check the in-page sound control, media volume and silent mode; if landscape layout looks wrong, tap the in-page full-screen button again."
+        "Turn on the speaker at the top of the page and check that the record is playing. If you still hear nothing, check your device volume and silent mode."
       ],
       jp:[
         "まずページを再読み込みし、最新版のSafari、Chrome、Edgeで本サイトを開いてください。WeChatやQQなどのアプリ内ブラウザでは、全画面表示、ダウンロード、音声再生が制限される場合があります。",
-        "LIVEの音声は、ユーザーの操作後に再生できます。ページ内の音声スイッチ、端末のメディア音量、消音モードをご確認ください。横画面の表示がおかしい場合は、ページ内の全画面ボタンをもう一度押してください。"
+        "上部のスピーカーをオンにし、レコードが再生中かご確認ください。音が出ない場合は、端末の音量と消音モードをお確かめください。"
       ]
     }},
-    {id:"notice-rights",date:"2026.07.08",cat:"notice",title:{cn:"本站为非官方性质的同人企划",en:"This is an unofficial fan project",jp:"本サイトは非公式のファン企画です"},body:{
+    {id:"notice-rights",date:"2026.07.08",cat:"notice",title:{cn:"关于本同人企划",en:"This is an unofficial fan project",jp:"本サイトは非公式のファン企画です"},body:{
       cn:[
         "本站与原作官方、相关公司、艺人、乐队、场馆及票务平台均无关联。原作角色、名称及相关权利归各自权利人所有；本站原创插画、文字、网页设计与音效的权利归对应创作者所有。",
         "未经许可，请勿转载、二次编辑或用于商业用途；如有任何问题，请联系小红书@并不知道什么叫做可爱。"
@@ -168,7 +168,7 @@
         "許可のない転載、二次編集、商用利用はご遠慮ください。ご質問がある場合は、小紅書 @并不知道什么叫做可爱 までご連絡ください。"
       ]
     }},
-    {id:"notice-privacy",date:"2026.07.08",cat:"notice",title:{cn:"隐私/数据安全声明",en:"Privacy and data security",jp:"プライバシー／データセキュリティについて"},body:{
+    {id:"notice-privacy",date:"2026.07.08",cat:"notice",title:{cn:"隐私与数据安全",en:"Privacy and data security",jp:"プライバシー／データセキュリティについて"},body:{
       cn:[
         "页面中填写的姓名等内容仅在当前浏览器内用于生成虚构票券或周边预览，不会主动上传至服务器；所有购票、商品与支付流程均为前端模拟，不会发生真实交易。",
         "为保证您的信息安全，请勿填写真实姓名、地址、银行卡号等个人或支付信息。"
@@ -182,7 +182,7 @@
         "情報保護のため、実名、住所、カード番号などの個人情報・決済情報は入力しないでください。"
       ]
     }},
-    {id:"notice-collaboration",date:"2026.07.08",cat:"notice",title:{cn:"共创声明",en:"Collaboration notice",jp:"共同制作について"},body:{
+    {id:"notice-collaboration",date:"2026.07.08",cat:"notice",title:{cn:"共创与署名",en:"Collaboration notice",jp:"共同制作について"},body:{
       cn:[
         "本站主视觉图由@兰澜提供，LIVE游戏的互动音效由@夏一页提供。",
         "如希望参与共创、引用本站内容、申请授权，或补充、更正署名，请联系小红书@并不知道什么叫做可爱；提交素材前请确认自己拥有相应权利，并说明可使用范围与署名方式。"
@@ -255,13 +255,30 @@
 
   function renderNews(lang) {
     var c=NEWS_COPY[lang],keys=["all","notice","tour","site"];
-    var filters=keys.map(function(k){return '<button type="button" data-dc-act="newsCat" data-cat="'+k+'" class="'+(state.newsCat===k?"is-active":"")+'">'+esc(c.cats[k])+'</button>';}).join("");
-    var items=NEWS.filter(function(n){return n.cat!=="ticket"&&n.cat!=="shop";}).filter(function(n){return state.newsCat==="all"?n.cat==="guide":n.cat===state.newsCat;}).map(function(n,i){
-      var key=n.id||n.date,open=state.newsOpen===key;
-      var paragraphs=(n.body&&n.body[lang]?n.body[lang]:[c.body]).map(function(p){return '<p>'+esc(p)+'</p>';}).join("");
-      return '<article class="dc-news-row" style="--delay:'+(Math.min(i,8)*.05)+'s"><button type="button" data-dc-act="newsToggle" data-key="'+key+'" aria-expanded="'+open+'"><time>'+n.date+'</time><strong>'+esc(n.title[lang])+'</strong><i class="'+(open?"is-open":"")+'" aria-hidden="true">⌄</i></button><div class="dc-news-body '+(open?"is-open":"")+'"><div class="dc-news-copy">'+paragraphs+'</div></div></article>';
+    var filters=keys.map(function(k){
+      return '<button type="button" data-dc-act="newsCat" data-cat="'+k+'" aria-pressed="'+(state.newsCat===k)+'">'+esc(c.cats[k])+'</button>';
     }).join("");
-    return '<main class="dc-news"><header><h1>NEWS</h1></header><nav class="dc-news-filters" aria-label="News categories">'+filters+'</nav><section class="dc-news-list">'+items+'</section></main>';
+    var items=NEWS.filter(function(n){return n.cat==="guide"||keys.includes(n.cat);}).map(function(n,i){
+      var key=n.id||n.date,open=state.newsOpen===key;
+      var cat=n.cat==="guide"?"all":n.cat;
+      var paragraphs=(n.body&&n.body[lang]?n.body[lang]:[c.body]).map(function(p){return '<p>'+esc(p)+'</p>';}).join("");
+      return '<article class="dc-news-row" data-group="'+cat+'"'+(state.newsCat===cat?'':' hidden')+'>'
+        +'<button type="button" data-dc-act="newsToggle" data-key="'+esc(key)+'" aria-expanded="'+open+'" aria-controls="note-'+i+'">'
+        +'<time>'+n.date+'</time><strong>'+esc(n.title[lang])+'</strong><i aria-hidden="true"></i></button>'
+        +'<div class="dc-news-body" id="note-'+i+'" aria-hidden="'+!open+'"><div><div class="dc-news-copy">'+paragraphs+'</div></div></div></article>';
+    }).join("");
+    return '<main class="section-shell dc-news"><h1 class="section-title">NEWS</h1><nav class="dc-news-filters" aria-label="News">'+filters+'</nav><section class="dc-news-list">'+items+'</section></main>';
+  }
+  function updateNews(){
+    document.querySelectorAll('.dc-news-filters button').forEach(function(btn){
+      btn.setAttribute('aria-pressed',btn.dataset.cat===state.newsCat);
+    });
+    document.querySelectorAll('.dc-news-row').forEach(function(row){
+      row.hidden=row.dataset.group!==state.newsCat;
+      var btn=row.querySelector('button'),open=state.newsOpen===btn.dataset.key;
+      btn.setAttribute('aria-expanded',open);
+      row.querySelector('.dc-news-body').setAttribute('aria-hidden',!open);
+    });
   }
   function rollProfile(lang) {
     if(state.rolling) return;
@@ -296,8 +313,8 @@
       if(act==="closeShop"){state.shopOpen=false;state.made=null;document.body.style.overflow="";rerender();}
       if(act==="makeProduct"&&state.name.trim()){state.made=drawProduct(PRODUCTS[state.product],state.name.trim(),lang);rerender();}
       if(act==="downloadProduct"&&state.made){state.made.toBlob(function(b){var u=URL.createObjectURL(b),a=document.createElement("a");a.href=u;a.download="TSUKUMO99-"+PRODUCTS[state.product].name.replace(/[^A-Za-z0-9]+/g,"-")+".png";a.click();setTimeout(function(){URL.revokeObjectURL(u);},1000);},"image/png");}
-      if(act==="newsCat"){state.newsCat=el.dataset.cat;state.newsOpen=state.newsCat==="all"?"news-guide":null;rerender();}
-      if(act==="newsToggle"){state.newsOpen=state.newsOpen===el.dataset.key?null:el.dataset.key;rerender();}
+      if(act==="newsCat"&&state.newsCat!==el.dataset.cat){state.newsCat=el.dataset.cat;state.newsOpen=state.newsCat==="all"?"news-guide":null;updateNews();}
+      if(act==="newsToggle"){state.newsOpen=state.newsOpen===el.dataset.key?null:el.dataset.key;updateNews();}
     });});
     var input=document.getElementById("cloudName");if(input){input.focus();input.addEventListener("input",function(){state.name=input.value;var btn=document.querySelector(".cloud-make");if(btn)btn.disabled=!state.name.trim();});}
     var preview=document.getElementById("cloudPreview");if(preview&&state.made)preview.src=state.made.toDataURL("image/png");

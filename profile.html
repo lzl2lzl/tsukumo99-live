@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#120005" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='13' fill='%233a0014'/%3E%3Ccircle cx='20' cy='20' r='5' fill='%23fff4f7'/%3E%3Ccircle cx='44' cy='20' r='5' fill='%23fff4f7'/%3E%3Ccircle cx='32' cy='32' r='5' fill='%23ff86bd'/%3E%3Ccircle cx='20' cy='44' r='5' fill='%23fff4f7'/%3E%3Ccircle cx='44' cy='44' r='5' fill='%23fff4f7'/%3E%3C/svg%3E">
 <title>Profile 乐队 — TSUKUMO99 · DiŹ [proto]</title>
-<link rel="preload" as="script" href="page-transition.js?v=20261221a" fetchpriority="high" />
+<link rel="preload" as="script" href="page-transition.js?v=20261222d" fetchpriority="high" />
 <script>
 // Start one silent range request while the page scripts are still downloading.
 if(window===window.top&&!navigator.connection?.saveData&&!/2g/.test(navigator.connection?.effectiveType)){
@@ -76,34 +76,37 @@ body.menu-open .menu-list li:nth-child(5) a{transition-delay:.40s}
 @keyframes cheerZ{0%{opacity:0;transform:translate(-50%,-50%) scale(.42) scaleY(.88)}18%{opacity:.72;transform:translate(-50%,-50%) scale(1) scaleY(.88)}55%{opacity:.5;transform:translate(-50%,-50%) scale(1.2) scaleY(.88)}100%{opacity:0;transform:translate(-50%,-50%) scale(1.55) scaleY(.88)}}
 
 /* stage */
-.stage{position:relative;min-height:100svh;min-height:100vh;overflow:hidden;display:grid;place-items:center;background:radial-gradient(130% 100% at 50% 40%,var(--wine),#0d0004 72%);transition:background .8s ease;}
+.stage{position:relative;min-height:100vh;min-height:100svh;overflow:hidden;display:grid;grid-template-areas:"name console" "bio console";grid-template-columns:1fr 1fr;align-content:center;gap:24px 6%;padding:var(--ui-top) max(var(--site-edge),calc((100vw - 1120px)/2)) 112px;background:radial-gradient(130% 100% at 50% 40%,var(--wine),#0d0004 72%);}
 .field{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) rotate(-15deg);width:184vw;opacity:0;filter:blur(6px);transition:opacity .5s;pointer-events:none;}
 .frow{white-space:nowrap;overflow:hidden;}
 .rowInner{display:inline-flex;font-family:var(--display);font-weight:700;text-transform:uppercase;font-size:clamp(60px,13vw,150px);line-height:.9;letter-spacing:-.01em;will-change:transform;}
 @keyframes drift{to{transform:translateX(-33.333%)}}
-.profile{position:absolute;inset:0;display:none;}
-.overview{position:absolute;inset:0;pointer-events:none;}
-.overview .pbg{background:linear-gradient(160deg,rgba(236,0,80,.14),#170006 62%);}
-.overview .pinit{color:var(--hot);opacity:.1;}
-.overview .ptop .prole{color:var(--pink);}
-.pbg{position:absolute;inset:0;overflow:hidden;animation:fadeBg .8s ease both;}
-.pinit{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--display);font-weight:700;text-transform:uppercase;font-size:clamp(180px,44vw,620px);line-height:.8;opacity:.15;white-space:nowrap;}
-.ptop{position:absolute;top:clamp(64px,12vh,120px);left:clamp(24px,6vw,72px);}
-.ptop .prole{font-family:var(--mono);font-weight:700;font-size:12px;letter-spacing:.24em;}
-.ptop .pname{font-family:var(--display);font-weight:700;text-transform:uppercase;font-size:clamp(28px,4vw,48px);color:var(--paper);margin-top:4px;}
-.pbot{position:absolute;left:clamp(24px,6vw,72px);bottom:clamp(40px,9vh,84px);max-width:min(88vw,680px);}
-.pbot .pchip{display:inline-block;font-family:var(--mono);font-weight:700;font-size:11px;letter-spacing:.16em;border:1px solid;border-radius:999px;padding:6px 13px;}
-.pbot p{max-width:65ch;margin:12px 0 0;font-size:clamp(.86rem,1.1vw,1rem);line-height:1.75;color:rgba(255,244,247,.8);}
-@keyframes fadeBg{from{opacity:0}to{opacity:1}}
-.center{position:relative;z-index:5;display:flex;flex-direction:column;align-items:center;gap:clamp(1rem,3vh,1.6rem);padding:1rem;text-align:center;}
-.center .eyebrow{font-family:var(--mono);font-weight:700;font-size:.72rem;letter-spacing:.3em;color:var(--pink);text-transform:uppercase;}
-.center .lyric{font-family:var(--display);font-weight:700;text-transform:uppercase;font-size:clamp(1.15rem,4.6vw,3.2rem);line-height:1;letter-spacing:-.02em;color:var(--paper);min-height:1em;white-space:nowrap;max-width:100vw;overflow:hidden;}
+.identity,.profile{position:relative;z-index:2;transition:opacity .2s;min-width:0;}
+.identity{grid-area:name;align-self:end;}
+.prole{font:700 .875rem/1.5 var(--mono);letter-spacing:.12em;color:var(--ui-accent);}
+.pname{font:700 clamp(3rem,5.8vw,5.5rem)/1.12 var(--display);text-transform:uppercase;letter-spacing:-.03em;margin:12px 0 0;}
+.profile{grid-area:bio;align-self:start;margin:0;max-width:34em;color:#f4d7e2;font:400 clamp(1rem,1.3vw,1.125rem)/1.95 var(--site-sans);}
+.rolling :is(.identity,.profile,.pinit){opacity:0;}
+.center{position:relative;isolation:isolate;grid-area:console;align-self:center;z-index:5;display:flex;flex-direction:column;align-items:center;gap:24px;text-align:center;min-width:0;}
+.pinit{position:absolute;z-index:-1;top:48%;transform:translateY(-54%) skew(-10deg);font:700 min(23vw,320px)/1 var(--display);letter-spacing:-.05em;text-transform:uppercase;color:var(--member);opacity:.13;pointer-events:none;user-select:none;transition:opacity .2s;}
+.lyric{font:italic 700 clamp(1.125rem,2.2vw,2rem)/1.3 var(--display);letter-spacing:-.015em;white-space:nowrap;}
+.toggle-holder{position:relative;display:flex;justify-content:center;}
+.toggle:focus-visible{outline:2px solid var(--paper);outline-offset:6px;}
+.hint{font:500 .9375rem/1.55 var(--site-sans);color:#f4d7e2;min-height:3.1em;}
+@media(max-width:800px){
+ .stage{grid-template-areas:"name" "console" "bio";grid-template-columns:minmax(0,1fr);align-content:start;gap:clamp(28px,5svh,48px);padding-inline:max(var(--site-edge),calc((100vw - 540px)/2));}
+ .pname{font-size:clamp(2rem,11.6vw,4rem);}
+ .center{gap:20px;padding:18px 0 0;}
+ .pinit{font-size:min(54vw,260px);}
+ .lyric{font-size:clamp(1rem,5vw,1.6rem);}
+ .profile{border-top:1px solid var(--ui-rule);padding-top:20px;font-size:1rem;}
+ .hint{font-size:.875rem;min-height:1.55em;}
+}
 .toggle{position:relative;width:200px;height:88px;border-radius:999px;background:linear-gradient(90deg,rgba(23,0,6,.9),var(--paper));box-shadow:inset 0 2px 10px rgba(0,0,0,.4),0 10px 30px rgba(236,0,80,.25);}
 .knob{position:absolute;top:7px;left:9px;width:74px;height:74px;border-radius:20px;background:var(--hot);display:grid;place-items:center;box-shadow:0 6px 18px rgba(0,0,0,.4);transition:left .5s cubic-bezier(.7,0,.2,1),background .4s;}
 .pips{display:grid;grid-template-columns:repeat(3,9px);gap:6px;}
 .pips span{width:9px;height:9px;border-radius:50%;}
 .kname{display:none;font-family:var(--display);font-weight:700;text-transform:uppercase;font-size:1.1rem;}
-.hint{font-family:var(--mono);font-size:.66rem;letter-spacing:.14em;color:var(--muted);text-transform:uppercase;}
 .flash{position:absolute;inset:0;background:var(--paper);opacity:0;pointer-events:none;z-index:6;}
 @keyframes flashK{0%{opacity:.5}100%{opacity:0}}
 .ring{position:absolute;top:50%;left:50%;width:120px;height:120px;margin:-60px 0 0 -60px;border:2px solid var(--pink);border-radius:50%;opacity:0;pointer-events:none;z-index:6;}
@@ -116,12 +119,11 @@ body.menu-open .menu-list li:nth-child(5) a{transition-delay:.40s}
 .menu-lang button{color:var(--muted);opacity:.7;padding:.3rem .1rem;position:relative;text-transform:uppercase;background:none;border:0;cursor:pointer;}
 .menu-lang button.on{color:var(--paper);opacity:1;}
 .menu-lang button.on::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:2px;background:var(--hot);}
-.hint{display:none;}
 .toggle{touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab;}
 .toggle:active{cursor:grabbing;}
 </style>
-<link rel="stylesheet" href="site-chrome.css?v=20260830p" />
-<script src="site-language.js?v=20260830a"></script>
+<link rel="stylesheet" href="site-chrome.css?v=20261222a" />
+<script src="site-language.js?v=20261221b"></script>
 </head>
 <body>
 
@@ -162,24 +164,23 @@ body.menu-open .menu-list li:nth-child(5) a{transition-delay:.40s}
 
 <section class="stage" id="stage">
   <div class="field" id="field"></div>
-  <div class="overview" id="overview" aria-hidden="true">
-    <div class="pbg">
-      <div class="pinit">DiŹ</div>
-      <div class="ptop"><div class="prole">BAND · OVERVIEW</div><div class="pname">TSUKUMO99</div></div>
-      <div class="pbot"><p>TSUKUMO99于2026/08/31正式出道，由主唱RYO，吉他手TOMA，鼓手HARUKA，键盘MINAMI，贝斯手TORAO，经纪人SHIRO组成。自宣布出道以来，获得了广泛的社会关注度。</p></div>
-    </div>
+  <div class="identity" aria-live="polite">
+    <div class="prole" id="profileRole"></div>
+    <h1 class="pname" id="profileTitle"></h1>
   </div>
-  <div class="profile" id="profile"></div>
+  <p id="profile" class="profile"></p>
   <div class="center" id="center">
-    <div class="eyebrow">TSUKUMO99 LIVE · INFO</div>
-    <div class="lyric" id="lyric">ONCE AND FOR ALL, DICE AWAY.</div>
+    <div id="monogram" class="pinit" aria-hidden="true">DiŹ</div>
+    <div class="lyric" id="lyric" aria-hidden="true">ONCE AND FOR ALL, DICE AWAY.</div>
+    <div class="toggle-holder">
     <button class="toggle" id="toggle" role="switch" aria-checked="false" aria-label="掷骰揭示成员">
       <div class="knob" id="knob"><div class="pips" id="knobPips"></div><div class="kname" id="knobName"></div></div>
     </button>
+      <div class="ring" id="ring"></div>
+    </div>
     <div class="hint" id="hint">拨动开关 · 掷骰登场</div>
   </div>
   <div class="flash" id="flash"></div>
-  <div class="ring" id="ring"></div>
 </section>
 
 <footer class="foot">
@@ -205,15 +206,15 @@ document.getElementById("close").onclick=function(){b.classList.remove("menu-ope
 var WORDS=['NEW SENSATION','BREAK THE LIMITATION','FIRE','WHAT YOU WANT','IMPERIAL CHAIN','NEVER LOSE MY RULE','ZONE OF OVERLAP','LOOK AT','POISONOUS GANGSTER','TSUKUMO99','DiŹ','WORLD TOUR 2026'];
 var FACES={1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]};
 var MEMBERS=[
- {key:'Ryo',full:'Tsukumo Ryo',hair:'#7b63b8',ink:'#241a44',role:{cn:'主唱',jp:'ボーカル',en:'VOCAL'},bio:{cn:'今年17岁，TSUKUMO99的主唱，也是将乐队聚集起来的人。外界对他的信息所知甚少，因为采访的时候他总是对一切闭口不谈。不管是他的家人还是周围的同学看来，RYO以前都没有任何对乐队感兴趣的迹象，好想知道他究竟为什么要组建乐队？'}},
- {key:'Toma',full:'Inumaru Toma',hair:'#c34a5c',ink:'#3d0f18',role:{cn:'吉他',jp:'ギター',en:'GUITAR'},bio:{cn:'摇滚乐骨灰级爱好者，从初中就开始组乐队，但没有一次乐队寿命超过1年。原本TOMA说过，他再也不玩音乐了。究竟是什么让他又再度在TSUKUMO99开启乐队生涯？TOMA在TSUKUMO99担任吉他手，但实际上他对于乐队的各种细节都经验丰富，偶尔也会参与和声，并且指导其他团员。'}},
- {key:'Haruka',full:'Isumi Haruka',hair:'#a6c9ae',ink:'#274332',role:{cn:'鼓',jp:'ドラム',en:'DRUMS'},bio:{cn:'儿时曾在海外学习美声，他似乎很厌恶那段经历，采访时总是闭口不谈。回国后，他回到高中，在学习之余自学架子鼓。HARUKA很有天赋，因此很快就在音乐社团因为架子鼓脱颖而出。在TSUKUMO99，他担任鼓手，偶尔也会负责和声。'}},
- {key:'Minami',full:'Natsume Minami',hair:'#e0cfab',ink:'#5c4622',role:{cn:'键盘',jp:'キーボード',en:'KEYBOARD'},bio:{cn:'MINAMI曾是引人注目的童星，和TORAO从小就认识，但据他所说不太熟悉。他初中时期曾在海外学习作曲，回国后所有人都盼望着他回归演艺界，但MINAMI却选择了和从前的一切断开联系，普通地度过高中生活。在TSUKUMO99负责键盘的同时，所有歌曲都是他写的。'}},
- {key:'Torao',full:'Mido Torao',hair:'#a9776a',ink:'#43261d',role:{cn:'贝斯',jp:'ベース',en:'BASS'},bio:{cn:'鱼塘家最小的儿子，小时候因为家族在演艺界的关系认识MINAMI。他是标准的尖子生，成绩优异，还担任学生会长。因为TSUKUMO99需要优秀闪亮的高中生，所以加入了乐队。三个月前他还是贝斯0基础，现在已经可以演奏MINAMI作的乐曲了。老师们都说，TORAO果然很优秀吧？'}},
- {key:'Shiro',full:'Utsugi Shiro',hair:'#b6bccd',ink:'#33384a',role:{cn:'经纪人',jp:'マネージャー',en:'MANAGER'},bio:{cn:'今年23岁，大四在读，和RYO是青梅竹马。他曾在月云事务所做过经纪人实习，留下了很好的业绩。因此在组成TSUKUMO99的时候，被RYO拜托课余时间担任经纪人。RYO似乎非常抗拒拜托这两个字，但总之SHIRO采访时是这样说的。'}}
+ {key:'Ryo',full:'Tsukumo Ryo',hair:'#9682d0',ink:'#190d33',role:{cn:'主唱',jp:'ボーカル',en:'VOCAL'},bio:{"cn":"17 岁的 RYO 把大家聚到一起，自己站上了主唱的位置。可在家人和同学的印象里，他以前对组乐队毫无兴趣。每次采访聊到这里，RYO 就不肯往下说了。他到底为什么要组这支乐队？","jp":"17歳の RYO はメンバーを集め、自らボーカルを務める。家族や同級生によれば、それまでバンドに興味を示したことはなかったという。取材でその話になると、彼は決まって口を閉ざす。なぜバンドを組んだのだろう。","en":"At 17, RYO brought the band together and took the mic. His family and classmates had never seen him show the slightest interest in starting a band. Ask him about it in an interview and he goes quiet. What changed his mind?"}},
+ {key:'Toma',full:'Inumaru Toma',hair:'#de6979',ink:'#280b13',role:{cn:'吉他',jp:'ギター',en:'GUITAR'},bio:{"cn":"从初中起，摇滚迷 TOMA 组过好几支乐队，没有一支撑过一年。他明明说过再也不碰音乐，如今却又背上了吉他。在 TSUKUMO99，除了弹吉他，他偶尔还唱和声、带大家排练。究竟是什么让他回来的？","jp":"ロック好きの TOMA は中学から何度もバンドを組んだが、どれも一年と続かなかった。もう音楽はやらないと宣言した彼が、今は TSUKUMO99 でギターを弾き、時にはコーラスやメンバーの指導も担う。何が彼を呼び戻したのだろう。","en":"A rock fan since middle school, TOMA never had a band last more than a year. He swore he was done with music. Now he plays guitar in TSUKUMO99, occasionally singing harmonies and coaching the others. What brought him back?"}},
+ {key:'Haruka',full:'Isumi Haruka',hair:'#a6c9ae',ink:'#274332',role:{cn:'鼓',jp:'ドラム',en:'DRUMS'},bio:{"cn":"HARUKA 小时候在海外学过美声。那段日子似乎并不愉快，采访时他总是避而不谈。回国读高中后，他利用课余时间自学架子鼓，很快就在音乐社团里崭露头角。现在他负责打鼓，偶尔也唱和声。","jp":"幼い頃、海外で声楽を学んだ HARUKA。当時のことは思い出したくないようで、取材でも語ろうとしない。帰国して高校に通いながら独学でドラムを始め、すぐに音楽部で頭角を現した。今はドラムのほか、時折コーラスも担当する。","en":"HARUKA studied classical singing abroad as a child. He seems to have little fondness for those years and avoids the subject in interviews. Back home, he taught himself drums after school and soon stood out in the music club. He sometimes sings harmonies, too."}},
+ {key:'Minami',full:'Natsume Minami',hair:'#e0cfab',ink:'#5c4622',role:{cn:'键盘',jp:'キーボード',en:'KEYBOARD'},bio:{"cn":"童星出身的 MINAMI 从小就认识 TORAO，虽然他自己说「不太熟」。初中出国学作曲，回国后人人都等他重返演艺圈，他却与过去断了联系，过起了普通高中生的生活。如今他坐在键盘前，乐队的每一首歌都出自他手。","jp":"かつて人気子役だった MINAMI は、幼い頃から TORAO を知っている。本人いわく「それほど親しくはない」らしい。中学時代に海外で作曲を学び、帰国後は復帰を望む声をよそに、ごく普通の高校生活を選んだ。現在はキーボードと全曲の作曲を担当。","en":"A former child star, MINAMI has known TORAO since childhood, though he says they were never close. He studied composition abroad in middle school. Everyone expected a comeback, but he chose an ordinary high school life. He plays keys and writes every song for the band."}},
+ {key:'Torao',full:'Mido Torao',hair:'#c99181',ink:'#27110c',role:{cn:'贝斯',jp:'ベース',en:'BASS'},bio:{"cn":"鱼塘家的小儿子 TORAO 从小就因家里在演艺圈的关系认识了 MINAMI。他成绩优异，又是学生会长，正好符合乐队想找的「闪闪发光的高中生」。三个月前他还没碰过贝斯，现在已经能弹 MINAMI 写的曲子了。老师们总说，TORAO 果然很优秀吧？","jp":"魚塘家の末っ子 TORAO は、家族の芸能界での縁で幼い頃から MINAMI を知っている。成績優秀で生徒会長の彼は、バンドが探していた「輝く高校生」にぴったり。三か月前にはベースに触れたこともなかったのに、今では MINAMI の曲を弾きこなす。先生たちも「さすが TORAO」と口をそろえる。","en":"The youngest son in his family, TORAO met MINAMI through family ties in show business. A top student and student council president, he was the bright young talent the band wanted. Three months ago he’d never touched a bass. Now he can play MINAMI’s songs, just as his teachers knew he could."}},
+ {key:'Shiro',full:'Utsugi Shiro',hair:'#b6bccd',ink:'#33384a',role:{cn:'经纪人',jp:'マネージャー',en:'MANAGER'},bio:{"cn":"23 岁的 SHIRO 正读大四，和 RYO 是青梅竹马。他在月云事务所实习时成绩出色，于是组建 TSUKUMO99 时，RYO 拜托他利用课余时间当经纪人。至少 SHIRO 接受采访时是这么说的。RYO 对「拜托」这两个字似乎很有意见。","jp":"23歳、大学四年生の SHIRO は RYO の幼なじみ。月雲事務所でのインターンで実績を上げ、結成時に RYO に頼まれて学業の合間にマネージャーを務めることに。少なくとも SHIRO は取材でそう話している。RYO は「頼んだ」という言い方に不満があるらしい。","en":"SHIRO, 23, is in his final year of university and grew up with RYO. His internship at the Tsukumo agency went so well that RYO asked him to manage the band between classes. At least, that’s how SHIRO tells it in interviews. RYO seems to object to the word “asked.”"}}
 ];
 var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-var field=document.getElementById('field'),stage=document.getElementById('stage'),overview=document.getElementById('overview'),
+var field=document.getElementById('field'),stage=document.getElementById('stage'),
     knob=document.getElementById('knob'),knobPips=document.getElementById('knobPips'),knobName=document.getElementById('knobName'),
     lyric=document.getElementById('lyric'),hint=document.getElementById('hint'),profile=document.getElementById('profile'),
     flash=document.getElementById('flash'),ring=document.getElementById('ring'),toggle=document.getElementById('toggle');
@@ -259,30 +260,37 @@ function setField(on){field.style.opacity=on?'1':'0';field.style.filter=on?'none
 function startRoll(soundLayer){
   if(window.DiZPlayInteractionSound)window.DiZPlayInteractionSound(soundLayer);
   phase='rolling';toggle.setAttribute('aria-checked','true');
-  overview.style.display='none';profile.style.display='none';document.getElementById('center').style.opacity='1';
-  hint.textContent='掷骰中…';knob.style.transition='left .5s cubic-bezier(.7,0,.2,1),background .4s';knob.style.left=(200-74-9)+'px';
+  updateProfile();
+  knob.style.transition='left .5s cubic-bezier(.7,0,.2,1),background .4s';knob.style.left=(200-74-9)+'px';
   stage.style.background='radial-gradient(130% 100% at 50% 40%,#3a0014,#0d0004 72%)';
   setField(true);buildField();ribbons('enter');
   clearInterval(ki);
   if(!reduce)ki=setInterval(function(){setKnobMember(MEMBERS[rnd(6)]);},110);
-  fireFx();scramble('ONCE AND FOR ALL, DICE AWAY.',1000);
+  if(!reduce){fireFx();scramble('ONCE AND FOR ALL, DICE AWAY.',1000);}
   field.style.transform='translate(-50%,-50%) rotate('+(-24+Math.round(Math.random()*30))+'deg) scale('+(1+Math.random()*0.16)+')';
   setTimeout(settle,reduce?0:1250);
 }
 function settle(){
   clearInterval(ki);var m=MEMBERS[rnd(6)];setKnobMember(m);phase='result';
   stage.style.background='radial-gradient(130% 100% at 50% 40%,'+m.hair+'3a,#0d0004 68%)';
-  showProfile(m);ribbons('exit');setField(false);hint.textContent='再拨一次 · 换一位';
+  currentMember=m;updateProfile();ribbons('exit');setField(false);
 }
-function showProfile(m){
-  currentMember=m;
-  var localRole=m.role[currentLang]||m.role.cn;
-  var roleText=localRole;
-  profile.innerHTML='<div class="pbg" style="background:linear-gradient(160deg,'+m.hair+'44,#170006 62%);">'+
-    '<div class="pinit" style="color:'+m.hair+';">'+m.key+'</div>'+
-    '<div class="ptop"><div class="prole" style="color:'+m.hair+';">TSUKUMO99 · '+m.role.en+'</div><div class="pname">'+m.full+'</div></div>'+
-    '<div class="pbot"><div class="pchip" style="color:'+m.hair+';border-color:'+m.hair+'66;">'+roleText+'</div><p>'+m.bio.cn+'</p></div></div>';
-  profile.style.display='block';
+var profileCopy={
+ cn:{intro:'2026 年 8 月 31 日，TSUKUMO99 正式出道。RYO 站在麦克风前，TOMA 弹吉他，HARUKA 打鼓，MINAMI 和 TORAO 分别负责键盘和贝斯。舞台之外，还有经纪人 SHIRO。',off:'点击或向右拨动，随机认识一位成员',result:'点击换一位，向左拨动回到乐队介绍',rolling:'掷骰中…',band:'乐队介绍'},
+ jp:{intro:'2026年8月31日にデビューした TSUKUMO99。ボーカルの RYO、ギターの TOMA、ドラムの HARUKA、キーボードの MINAMI、ベースの TORAO。舞台裏ではマネージャーの SHIRO が支える。',off:'タップか右スワイプでメンバーを抽選',result:'タップで次の人へ、左スワイプでバンド紹介へ',rolling:'抽選中…',band:'バンド紹介'},
+ en:{intro:'TSUKUMO99 debuted on August 31, 2026. RYO takes the mic, with TOMA on guitar, HARUKA on drums, MINAMI on keys and TORAO on bass. Behind the scenes is their manager, SHIRO.',off:'Tap or slide right to meet a member',result:'Tap to roll again or slide left for the band',rolling:'Rolling…',band:'The band'}
+};
+function updateProfile(){
+  var copy=profileCopy[currentLang],m=currentMember;
+  hint.textContent=copy[phase];
+  toggle.setAttribute('aria-label',hint.textContent);
+  stage.classList.toggle('rolling',phase==='rolling');
+  if(phase==='rolling')return;
+  document.getElementById('profileRole').textContent=m?'TSUKUMO99  /  '+m.role[currentLang]:'PROFILE  /  '+copy.band;
+  document.getElementById('profileTitle').textContent=m?m.full:'TSUKUMO99';
+  document.getElementById('monogram').textContent=m?m.key:'DiŹ';
+  stage.style.setProperty('--member',m?m.hair:'var(--hot)');
+  profile.textContent=m?m.bio[currentLang]:copy.intro;
 }
 /* interaction: tap = roll / re-roll · drag right to roll · drag left from a result to reset */
 var KLEFT=9,KRIGHT=200-74-9;
@@ -291,7 +299,7 @@ function resetToStart(){
   clearInterval(ki);phase='off';toggle.setAttribute('aria-checked','false');
   knob.style.transition='left .5s cubic-bezier(.7,0,.2,1),background .4s';
   knob.style.left=KLEFT+'px';knob.style.background='var(--hot)';setKnobPips(5);
-  profile.style.display='none';overview.style.display='block';setField(false);ribbons('park');
+  currentMember=null;updateProfile();setField(false);ribbons('park');
   stage.style.background='radial-gradient(130% 100% at 50% 40%,var(--wine),#0d0004 72%)';
   lyric.textContent='ONCE AND FOR ALL, DICE AWAY.';
 }
@@ -339,7 +347,8 @@ toggle.addEventListener('click',function(e){if(e.detail===0&&phase!=='rolling')s
 
 buildField();setKnobPips(5);setField(false);ribbons('park');
 
-document.querySelectorAll("button[data-lang]").forEach(function(btn){btn.onclick=function(){currentLang=btn.dataset.lang;if(window.DiZLanguage)window.DiZLanguage.set(currentLang);document.querySelectorAll("button[data-lang]").forEach(function(x){x.classList.toggle("on",x.dataset.lang===currentLang);});if(currentMember&&phase==='result')showProfile(currentMember);};});
+updateProfile();
+document.addEventListener('dizlanguagechange',function(e){currentLang=e.detail.lang;updateProfile();});
 
 var cheerFrames=[0,1,2,3,3,5,6].map(function(i){return i?"assets/cheer-frame-"+i+".webp":"assets/cheer-still.webp";});
 var cheer=document.getElementById("cheer"),cImg=document.getElementById("cheerImg"),playing=false,drag=null;
@@ -348,7 +357,7 @@ cheer.addEventListener("pointerdown",function(e){var r=cheer.getBoundingClientRe
 cheer.addEventListener("pointermove",function(e){if(!drag)return;if(Math.abs(e.movementX)+Math.abs(e.movementY)>1)drag.moved=true;var w=cheer.offsetWidth,h=cheer.offsetHeight;var nx=Math.max(4,Math.min(innerWidth-w-4,e.clientX-drag.dx)),ny=Math.max(4,Math.min(innerHeight-h-4,e.clientY-drag.dy));cheer.style.left=nx+"px";cheer.style.top=ny+"px";cheer.style.right="auto";cheer.style.bottom="auto";});
 cheer.addEventListener("pointerup",function(){if(drag&&!drag.moved)wave();drag=null;});
 </script>
-<script src="page-transition.js?v=20261221a"></script>
+<script src="page-transition.js?v=20261222d"></script>
 <script defer src="./cp33-return.js"></script>
 </body>
 </html>

@@ -3,7 +3,8 @@
 
   var STORAGE_KEY = "tsukumo99.site.language";
   var VALID = { cn: true, jp: true, en: true };
-  var current = readUrlLanguage() || readStoredLanguage() || "cn";
+  var savedLanguage = readStoredLanguage();
+  var current = readUrlLanguage() || savedLanguage || "cn";
   var observer = null;
 
   function normalize(value) {
@@ -113,6 +114,7 @@
   }
 
   window.DiZLanguage = {
+    hadSavedLanguage: !!savedLanguage,
     get: function () { return current; },
     set: set,
     url: routeUrl,
