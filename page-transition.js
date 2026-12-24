@@ -17,11 +17,11 @@
   var embedded=window.frameElement?.classList.contains("site-page");
   var conserveData=navigator.connection?.saveData||/2g/.test(navigator.connection?.effectiveType);
 
-  // Share the LIVE tap samples between the profile switch and Utsugi.
+  // The site mix has its own levels so the standalone LIVE samples stay unchanged.
   var interactionSoundLayers={
-    core:{src:"assets/audio/grape-nectar/main-core.wav",volume:.68},
-    bubble:{src:"assets/audio/grape-nectar/bubble-grain.wav",volume:1},
-    violet:{src:"assets/audio/grape-nectar/violet-pad.wav",volume:.92}
+    core:{src:"assets/audio/site-tap.mp3"},
+    bubble:{src:"assets/audio/site-light.mp3"},
+    violet:{src:"assets/audio/site-return.mp3"}
   };
   // Keep one audio element alive while the standalone HTML pages change.
   var player=embedded
@@ -32,8 +32,8 @@
     music.preload=conserveData?"none":"metadata";
     music.loop=true;
     music.volume=.35;
-    // Temporary public-domain recording: https://commons.wikimedia.org/wiki/File:Moonlight_Sonata.ogg
-    if(!music.src)music.src="assets/audio/site-bgm.mp3";
+    // Match the page's early request when data saver skips preloading.
+    if(!music.src)music.src="assets/audio/site-bgm.mp3?v=thukumo-original";
     var state={
       music:music,muted:true,musicEnabled:false,released:false,position:null,
       render:null,navigate:navigate,connectLights:connectLights
@@ -224,7 +224,6 @@
       if(!layer.audio){
         layer.audio=new Audio(layer.src);
         layer.audio.preload="auto";
-        layer.audio.volume=layer.volume;
       }
       if(activeSound&&activeSound!==layer.audio)rewindSound(activeSound);
       activeSound=layer.audio;
@@ -890,7 +889,7 @@
         return;
       }
       prefetch(link.href);
-      if(link.pathname.endsWith("/ticket.html"))prefetch("booking-20260830m.js?v=20261222e");
+      if(link.pathname.endsWith("/ticket.html"))prefetch("booking-20260830m.js?v=20261222g");
     }
     if(window.IntersectionObserver){
       var timers=new Map();

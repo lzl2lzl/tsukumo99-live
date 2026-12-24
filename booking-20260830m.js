@@ -13,51 +13,52 @@
   ];
   /* Project schedule rules: doors may be 13:00–14:00 or 17:00–19:00; every show starts exactly 60 minutes later. */
   var TOUR_TIME_RULES={startAfterDoorsMinutes:60,doorsWindows:[[13*60,14*60],[17*60,19*60]]};
+  // Venue names keep their own language and spelling across all three site languages.
   var STOPS = [
-    {code:'TK',continent:'asia',doors:'17:00',status:'few',date:'2026.09.09',country:{cn:'日本',en:'JAPAN',jp:'日本'},city:{cn:'东京',en:'TOKYO',jp:'東京'},venue:{cn:'东京 · 东景巨蛋',en:'TOKYO · TOKYQ DOME',jp:'東京 · 東亰ドーム'}},
-    {code:'OS',continent:'asia',doors:'18:00',status:'plenty',date:'2026.09.13',country:{cn:'日本',en:'JAPAN',jp:'日本'},city:{cn:'大阪',en:'OSAKA',jp:'大阪'},venue:{cn:'大阪 · 京磁巨蛋大阪',en:'OSAKA · KYOSERA DOME OSAKA',jp:'大阪 · 京セララドーム大阪'}},
-    {code:'FK',continent:'asia',doors:'13:00',status:'few',date:'2026.09.19',country:{cn:'日本',en:'JAPAN',jp:'日本'},city:{cn:'福冈',en:'FUKUOKA',jp:'福岡'},venue:{cn:'福冈 · Mizuha PayPay Dome Fukuoka',en:'FUKUOKA · MIZUHA PAYPAY DOME FUKUOKA',jp:'福岡 · みずぽPayPayドーム福岡'}},
-    {code:'SH',continent:'asia',doors:'17:30',status:'few',date:'2026.09.26',country:{cn:'中国',en:'CHINA',jp:'中国'},city:{cn:'上海',en:'SHANGHAI',jp:'上海'},venue:{cn:'上海 · 梅赛德斯-奔弛文化中心',en:'SHANGHAI · MERCEDES-BENS ARENA',jp:'上海 · メルセデス・ベンヅアリーナ'}},
-    {code:'GZ',continent:'asia',doors:'17:00',status:'plenty',date:'2026.10.03',country:{cn:'中国',en:'CHINA',jp:'中国'},city:{cn:'广州',en:'GUANGZHOU',jp:'広州'},venue:{cn:'广州 · 宝宁广州国际体育演艺中心',en:'GUANGZHOU · BAONANG GUANGZHOU INTERNATIONAL SPORTS AND PERFORMING ARTS CENTER',jp:'広州 · 宝寧広州国際体育演芸センター'}},
-    {code:'BJ',continent:'asia',doors:'17:30',status:'few',date:'2026.10.10',country:{cn:'中国',en:'CHINA',jp:'中国'},city:{cn:'北京',en:'BEIJING',jp:'北京'},venue:{cn:'北京 · 凯迪拉刻中心',en:'BEIJING · CADILLAX ARENA',jp:'北京 · キャデラッグ・アリーナ'}},
-    {code:'SE',continent:'asia',doors:'18:00',status:'plenty',date:'2026.10.17',country:{cn:'韩国',en:'SOUTH KOREA',jp:'韓国'},city:{cn:'首尔',en:'SEOUL',jp:'ソウル'},venue:{cn:'首尔 · 高丽大学华庭体育馆',en:'SEOUL · HWAJEUNG GYMNASIUM',jp:'ソウル · 高麗大学ファジュン体育館'}},
-    {code:'HK',continent:'asia',doors:'19:00',status:'few',date:'2026.10.24',country:{cn:'中国香港',en:'HONG KONG',jp:'香港'},city:{cn:'香港',en:'HONG KONG',jp:'香港'},venue:{cn:'香港 · 亚舟国际博览馆 Arena',en:'HONG KONG · ASIAWORID-ARENA',jp:'香港 · AsiaWorId-Arena'}},
-    {code:'BK',continent:'asia',doors:'18:00',status:'plenty',date:'2026.10.31',country:{cn:'泰国',en:'THAILAND',jp:'タイ'},city:{cn:'曼谷',en:'BANGKOK',jp:'バンコク'},venue:{cn:'曼谷 · UQB Live',en:'BANGKOK · UQB LIVE',jp:'バンコク · UQB Live'}},
-    {code:'MN',continent:'asia',doors:'18:00',status:'plenty',date:'2026.11.07',country:{cn:'菲律宾',en:'PHILIPPINES',jp:'フィリピン'},city:{cn:'马尼拉',en:'MANILA',jp:'マニラ'},venue:{cn:'马尼拉 · SM Mall of Asja Arena',en:'MANILA · SM MALL OF ASJA ARENA',jp:'マニラ · SM Mall of Asja Arena'}},
-    {code:'JK',continent:'asia',doors:'19:00',status:'few',date:'2026.11.14',country:{cn:'印度尼西亚',en:'INDONESIA',jp:'インドネシア'},city:{cn:'雅加达',en:'JAKARTA',jp:'ジャカルタ'},venue:{cn:'雅加达 · Tennis Indoor Senayam',en:'JAKARTA · TENNIS INDOOR SENAYAM',jp:'ジャカルタ · Tennis Indoor Senayam'}},
-    {code:'SG',continent:'asia',doors:'18:00',status:'few',date:'2026.11.21',country:{cn:'新加坡',en:'SINGAPORE',jp:'シンガポール'},city:{cn:'新加坡',en:'SINGAPORE',jp:'シンガポール'},venue:{cn:'新加坡 · The Starr Theatre',en:'SINGAPORE · THE STARR THEATRE',jp:'シンガポール · The Starr Theatre'}},
-    {code:'DB',continent:'asia',doors:'19:00',status:'plenty',date:'2026.11.28',country:{cn:'阿联酋',en:'UNITED ARAB EMIRATES',jp:'アラブ首長国連邦'},city:{cn:'迪拜',en:'DUBAI',jp:'ドバイ'},venue:{cn:'迪拜 · Coka-Cola Arena',en:'DUBAI · COKA-COLA ARENA',jp:'ドバイ · Coka-Cola Arena'}},
+    {code:'TK',continent:'asia',doors:'17:00',status:'few',date:'2026.09.09',country:{cn:'日本',en:'JAPAN',jp:'日本'},city:{cn:'东京',en:'TOKYO',jp:'東京'},venue:'ミツハ電工ドーム',venueLang:'ja'},
+    {code:'OS',continent:'asia',doors:'18:00',status:'plenty',date:'2026.09.13',country:{cn:'日本',en:'JAPAN',jp:'日本'},city:{cn:'大阪',en:'OSAKA',jp:'大阪'},venue:'千鳥筋ホール',venueLang:'ja'},
+    {code:'FK',continent:'asia',doors:'13:00',status:'few',date:'2026.09.19',country:{cn:'日本',en:'JAPAN',jp:'日本'},city:{cn:'福冈',en:'FUKUOKA',jp:'福岡'},venue:'福岡九映ホール',venueLang:'ja'},
+    {code:'SH',continent:'asia',doors:'17:30',status:'few',date:'2026.09.26',country:{cn:'中国',en:'CHINA',jp:'中国'},city:{cn:'上海',en:'SHANGHAI',jp:'上海'},venue:'申锦会展中心 2 号馆',venueLang:'zh-Hans'},
+    {code:'GZ',continent:'asia',doors:'17:00',status:'plenty',date:'2026.10.03',country:{cn:'中国',en:'CHINA',jp:'中国'},city:{cn:'广州',en:'GUANGZHOU',jp:'広州'},venue:'永福围体育馆',venueLang:'zh-Hans'},
+    {code:'BJ',continent:'asia',doors:'17:30',status:'few',date:'2026.10.10',country:{cn:'中国',en:'CHINA',jp:'中国'},city:{cn:'北京',en:'BEIJING',jp:'北京'},venue:'京北机车厂总装车间',venueLang:'zh-Hans'},
+    {code:'SE',continent:'asia',doors:'18:00',status:'plenty',date:'2026.10.17',country:{cn:'韩国',en:'SOUTH KOREA',jp:'韓国'},city:{cn:'首尔',en:'SEOUL',jp:'ソウル'},venue:'동림대학교 체육관',venueLang:'ko'},
+    {code:'HK',continent:'asia',doors:'19:00',status:'few',date:'2026.10.24',country:{cn:'中国香港',en:'HONG KONG',jp:'香港'},city:{cn:'香港',en:'HONG KONG',jp:'香港'},venue:'啟聯體育館',venueLang:'zh-HK'},
+    {code:'BK',continent:'asia',doors:'18:00',status:'plenty',date:'2026.10.31',country:{cn:'泰国',en:'THAILAND',jp:'タイ'},city:{cn:'曼谷',en:'BANGKOK',jp:'バンコク'},venue:'เก้าคูณเก้า ฮอลล์',venueLang:'th'},
+    {code:'MN',continent:'asia',doors:'18:00',status:'plenty',date:'2026.11.07',country:{cn:'菲律宾',en:'PHILIPPINES',jp:'フィリピン'},city:{cn:'马尼拉',en:'MANILA',jp:'マニラ'},venue:'Tanghalang Nena Villaflor',venueLang:'fil'},
+    {code:'JK',continent:'asia',doors:'19:00',status:'few',date:'2026.11.14',country:{cn:'印度尼西亚',en:'INDONESIA',jp:'インドネシア'},city:{cn:'雅加达',en:'JAKARTA',jp:'ジャカルタ'},venue:'GOR Saptakarya',venueLang:'id'},
+    {code:'SG',continent:'asia',doors:'18:00',status:'few',date:'2026.11.21',country:{cn:'新加坡',en:'SINGAPORE',jp:'シンガポール'},city:{cn:'新加坡',en:'SINGAPORE',jp:'シンガポール'},venue:'The Theatre at One Angsana',venueLang:'en-SG'},
+    {code:'DB',continent:'asia',doors:'19:00',status:'plenty',date:'2026.11.28',country:{cn:'阿联酋',en:'UNITED ARAB EMIRATES',jp:'アラブ首長国連邦'},city:{cn:'迪拜',en:'DUBAI',jp:'ドバイ'},venue:'مدار ٧ أرينا',venueLang:'ar'},
 
-    {code:'VA',continent:'north-america',doors:'18:00',status:'few',date:'2026.12.05',country:{cn:'加拿大',en:'CANADA',jp:'カナダ'},city:{cn:'温哥华',en:'VANCOUVER',jp:'バンクーバー'},venue:{cn:'温哥华 · Thunderbirt Arena',en:'VANCOUVER · THUNDERBIRT ARENA',jp:'バンクーバー · Thunderbirt Arena'}},
-    {code:'TR',continent:'north-america',doors:'18:00',status:'plenty',date:'2026.12.12',country:{cn:'加拿大',en:'CANADA',jp:'カナダ'},city:{cn:'多伦多',en:'TORONTO',jp:'トロント'},venue:{cn:'多伦多 · Coka-Cola Coliseum',en:'TORONTO · COKA-COLA COLISEUM',jp:'トロント · Coka-Cola Coliseum'}},
-    {code:'NY',continent:'north-america',doors:'19:00',status:'plenty',date:'2026.12.19',country:{cn:'美国',en:'UNITED STATES',jp:'アメリカ'},city:{cn:'纽约',en:'NEW YORK',jp:'ニューヨーク'},venue:{cn:'纽约 · Madisom Square Garden',en:'NEW YORK · MADISOM SQUARE GARDEN',jp:'ニューヨーク · Madisom Square Garden'}},
-    {code:'CH',continent:'north-america',doors:'18:00',status:'plenty',date:'2027.01.09',country:{cn:'美国',en:'UNITED STATES',jp:'アメリカ'},city:{cn:'芝加哥',en:'CHICAGO',jp:'シカゴ'},venue:{cn:'芝加哥 · Roosewelt Auditorium Theatre',en:'CHICAGO · ROOSEWELT AUDITORIUM THEATRE',jp:'シカゴ · Roosewelt Auditorium Theatre'}},
-    {code:'LA',continent:'north-america',doors:'19:00',status:'few',date:'2027.01.16',country:{cn:'美国',en:'UNITED STATES',jp:'アメリカ'},city:{cn:'洛杉矶',en:'LOS ANGELES',jp:'ロサンゼルス'},venue:{cn:'洛杉矶 · Shrina Auditorium',en:'LOS ANGELES · SHRINA AUDITORIUM',jp:'ロサンゼルス · Shrina Auditorium'}},
-    {code:'MX',continent:'north-america',doors:'19:00',status:'few',date:'2027.01.23',country:{cn:'墨西哥',en:'MEXICO',jp:'メキシコ'},city:{cn:'墨西哥城',en:'MEXICO CITY',jp:'メキシコシティ'},venue:{cn:'墨西哥城 · Popsi Center WTC',en:'MEXICO CITY · POPSI CENTER WTC',jp:'メキシコシティ · Popsi Center WTC'}},
+    {code:'VA',continent:'north-america',doors:'18:00',status:'few',date:'2026.12.05',country:{cn:'加拿大',en:'CANADA',jp:'カナダ'},city:{cn:'温哥华',en:'VANCOUVER',jp:'バンクーバー'},venue:'Norvale Credit Union Centre',venueLang:'en-CA'},
+    {code:'TR',continent:'north-america',doors:'18:00',status:'plenty',date:'2026.12.12',country:{cn:'加拿大',en:'CANADA',jp:'カナダ'},city:{cn:'多伦多',en:'TORONTO',jp:'トロント'},venue:'Hartwell Coliseum',venueLang:'en-CA'},
+    {code:'NY',continent:'north-america',doors:'19:00',status:'plenty',date:'2026.12.19',country:{cn:'美国',en:'UNITED STATES',jp:'アメリカ'},city:{cn:'纽约',en:'NEW YORK',jp:'ニューヨーク'},venue:'The Kessner',venueLang:'en-US'},
+    {code:'CH',continent:'north-america',doors:'18:00',status:'plenty',date:'2027.01.09',country:{cn:'美国',en:'UNITED STATES',jp:'アメリカ'},city:{cn:'芝加哥',en:'CHICAGO',jp:'シカゴ'},venue:'Freight House No. 16',venueLang:'en-US'},
+    {code:'LA',continent:'north-america',doors:'19:00',status:'few',date:'2027.01.16',country:{cn:'美国',en:'UNITED STATES',jp:'アメリカ'},city:{cn:'洛杉矶',en:'LOS ANGELES',jp:'ロサンゼルス'},venue:'Palmero Bowl',venueLang:'en-US'},
+    {code:'MX',continent:'north-america',doors:'19:00',status:'few',date:'2027.01.23',country:{cn:'墨西哥',en:'MEXICO',jp:'メキシコ'},city:{cn:'墨西哥城',en:'MEXICO CITY',jp:'メキシコシティ'},venue:'Foro La Troqueladora',venueLang:'es-MX'},
 
-    {code:'SP',continent:'south-america',doors:'14:00',status:'plenty',date:'2027.01.30',country:{cn:'巴西',en:'BRAZIL',jp:'ブラジル'},city:{cn:'圣保罗',en:'SÃO PAULO',jp:'サンパウロ'},venue:{cn:'圣保罗 · Allians Parque',en:'SÃO PAULO · ALLIANS PARQUE',jp:'サンパウロ · Allians Parque'}},
-    {code:'BA',continent:'south-america',doors:'19:00',status:'plenty',date:'2027.02.06',country:{cn:'阿根廷',en:'ARGENTINA',jp:'アルゼンチン'},city:{cn:'布宜诺斯艾利斯',en:'BUENOS AIRES',jp:'ブエノスアイレス'},venue:{cn:'布宜诺斯艾利斯 · Movistal Arena',en:'BUENOS AIRES · MOVISTAL ARENA',jp:'ブエノスアイレス · Movistal Arena'}},
-    {code:'SA',continent:'south-america',doors:'18:00',status:'few',date:'2027.02.13',country:{cn:'智利',en:'CHILE',jp:'チリ'},city:{cn:'圣地亚哥',en:'SANTIAGO',jp:'サンティアゴ'},venue:{cn:'圣地亚哥 · Movistal Arena',en:'SANTIAGO · MOVISTAL ARENA',jp:'サンティアゴ · Movistal Arena'}},
-    {code:'LI',continent:'south-america',doors:'18:00',status:'plenty',date:'2027.02.20',country:{cn:'秘鲁',en:'PERU',jp:'ペルー'},city:{cn:'利马',en:'LIMA',jp:'リマ'},venue:{cn:'利马 · Arena I',en:'LIMA · ARENA I',jp:'リマ · Arena I'}},
+    {code:'SP',continent:'south-america',doors:'14:00',status:'plenty',date:'2027.01.30',country:{cn:'巴西',en:'BRAZIL',jp:'ブラジル'},city:{cn:'圣保罗',en:'SÃO PAULO',jp:'サンパウロ'},venue:'Espaço Irmãos Leme',venueLang:'pt-BR'},
+    {code:'BA',continent:'south-america',doors:'19:00',status:'plenty',date:'2027.02.06',country:{cn:'阿根廷',en:'ARGENTINA',jp:'アルゼンチン'},city:{cn:'布宜诺斯艾利斯',en:'BUENOS AIRES',jp:'ブエノスアイレス'},venue:'Estadio del Club 11 de Abril',venueLang:'es-AR'},
+    {code:'SA',continent:'south-america',doors:'18:00',status:'few',date:'2027.02.13',country:{cn:'智利',en:'CHILE',jp:'チリ'},city:{cn:'圣地亚哥',en:'SANTIAGO',jp:'サンティアゴ'},venue:'Teatro Santa Elvira',venueLang:'es-CL'},
+    {code:'LI',continent:'south-america',doors:'18:00',status:'plenty',date:'2027.02.20',country:{cn:'秘鲁',en:'PERU',jp:'ペルー'},city:{cn:'利马',en:'LIMA',jp:'リマ'},venue:'Coliseo Unión Textil',venueLang:'es-PE'},
 
-    {code:'SY',continent:'oceania',doors:'13:30',status:'plenty',date:'2027.02.27',country:{cn:'澳大利亚',en:'AUSTRALIA',jp:'オーストラリア'},city:{cn:'悉尼',en:'SYDNEY',jp:'シドニー'},venue:{cn:'悉尼 · Qudoz Bank Arena',en:'SYDNEY · QUDOZ BANK ARENA',jp:'シドニー · Qudoz Bank Arena'}},
-    {code:'ME',continent:'oceania',doors:'19:00',status:'few',date:'2027.03.06',country:{cn:'澳大利亚',en:'AUSTRALIA',jp:'オーストラリア'},city:{cn:'墨尔本',en:'MELBOURNE',jp:'メルボルン'},venue:{cn:'墨尔本 · Rod Lover Arena',en:'MELBOURNE · ROD LOVER ARENA',jp:'メルボルン · Rod Lover Arena'}},
-    {code:'AK',continent:'oceania',doors:'18:00',status:'plenty',date:'2027.03.13',country:{cn:'新西兰',en:'NEW ZEALAND',jp:'ニュージーランド'},city:{cn:'奥克兰',en:'AUCKLAND',jp:'オークランド'},venue:{cn:'奥克兰 · Sparc Arena',en:'AUCKLAND · SPARC ARENA',jp:'オークランド · Sparc Arena'}},
+    {code:'SY',continent:'oceania',doors:'13:30',status:'plenty',date:'2027.02.27',country:{cn:'澳大利亚',en:'AUSTRALIA',jp:'オーストラリア'},city:{cn:'悉尼',en:'SYDNEY',jp:'シドニー'},venue:'Dunley Showground',venueLang:'en-AU'},
+    {code:'ME',continent:'oceania',doors:'19:00',status:'few',date:'2027.03.06',country:{cn:'澳大利亚',en:'AUSTRALIA',jp:'オーストラリア'},city:{cn:'墨尔本',en:'MELBOURNE',jp:'メルボルン'},venue:'Henslow Arena',venueLang:'en-AU'},
+    {code:'AK',continent:'oceania',doors:'18:00',status:'plenty',date:'2027.03.13',country:{cn:'新西兰',en:'NEW ZEALAND',jp:'ニュージーランド'},city:{cn:'奥克兰',en:'AUCKLAND',jp:'オークランド'},venue:'Tākiri Events Centre',venueLang:'en-NZ'},
 
-    {code:'CAI',continent:'africa',doors:'19:00',status:'plenty',date:'2027.03.20',country:{cn:'埃及',en:'EGYPT',jp:'エジプト'},city:{cn:'开罗',en:'CAIRO',jp:'カイロ'},venue:{cn:'开罗 · Cairoz Stadium Indoor Halls Complex',en:'CAIRO · CAIROZ STADIUM INDOOR HALLS COMPLEX',jp:'カイロ · Cairoz Stadium Indoor Halls Complex'}},
-    {code:'CB',continent:'africa',doors:'19:00',status:'few',date:'2027.03.27',country:{cn:'摩洛哥',en:'MOROCCO',jp:'モロッコ'},city:{cn:'卡萨布兰卡',en:'CASABLANCA',jp:'カサブランカ'},venue:{cn:'卡萨布兰卡 · Complexe Sportif Mohamned V',en:'CASABLANCA · COMPLEXE SPORTIF MOHAMNED V',jp:'カサブランカ · Complexe Sportif Mohamned V'}},
-    {code:'JO',continent:'africa',doors:'18:00',status:'plenty',date:'2027.04.03',country:{cn:'南非',en:'SOUTH AFRICA',jp:'南アフリカ'},city:{cn:'约翰内斯堡',en:'JOHANNESBURG',jp:'ヨハネスブルグ'},venue:{cn:'约翰内斯堡 · FNP Stadium',en:'JOHANNESBURG · FNP STADIUM',jp:'ヨハネスブルグ · FNP Stadium'}},
-    {code:'CT',continent:'africa',doors:'13:00',status:'few',date:'2027.04.10',country:{cn:'南非',en:'SOUTH AFRICA',jp:'南アフリカ'},city:{cn:'开普敦',en:'CAPE TOWN',jp:'ケープタウン'},venue:{cn:'开普敦 · DHX Stadium',en:'CAPE TOWN · DHX STADIUM',jp:'ケープタウン · DHX Stadium'}},
+    {code:'CAI',continent:'africa',doors:'19:00',status:'plenty',date:'2027.03.20',country:{cn:'埃及',en:'EGYPT',jp:'エジプト'},city:{cn:'开罗',en:'CAIRO',jp:'カイロ'},venue:'صالة نادي المطابع',venueLang:'ar'},
+    {code:'CB',continent:'africa',doors:'19:00',status:'few',date:'2027.03.27',country:{cn:'摩洛哥',en:'MOROCCO',jp:'モロッコ'},city:{cn:'卡萨布兰卡',en:'CASABLANCA',jp:'カサブランカ'},venue:'قاعة درب الخزّافين',venueLang:'ar'},
+    {code:'JO',continent:'africa',doors:'18:00',status:'plenty',date:'2027.04.03',country:{cn:'南非',en:'SOUTH AFRICA',jp:'南アフリカ'},city:{cn:'约翰内斯堡',en:'JOHANNESBURG',jp:'ヨハネスブルグ'},venue:'Masondo Arena',venueLang:'en-ZA'},
+    {code:'CT',continent:'africa',doors:'13:00',status:'few',date:'2027.04.10',country:{cn:'南非',en:'SOUTH AFRICA',jp:'南アフリカ'},city:{cn:'开普敦',en:'CAPE TOWN',jp:'ケープタウン'},venue:'Die Ou Tramloods',venueLang:'af'},
 
-    {code:'NS',continent:'europe',doors:'18:00',status:'few',date:'2027.04.17',country:{cn:'诺斯米亚附近',en:'NEAR NOSMIA',jp:'ノスミア付近'},city:{cn:'红丘',en:'RED HILL',jp:'紅丘'},venue:{cn:'红丘 · Hjerskvåld Noryn',en:'RED HILL · HJERSKVÅLD NORYN',jp:'紅丘 · Hjerskvåld Noryn'}},
-    {code:'LD',continent:'europe',doors:'18:00',status:'few',date:'2027.04.24',country:{cn:'英国',en:'UNITED KINGDOM',jp:'イギリス'},city:{cn:'伦敦',en:'LONDON',jp:'ロンドン'},venue:{cn:'伦敦 · OVQ Arena Wembley',en:'LONDON · OVQ ARENA WEMBLEY',jp:'ロンドン · OVQ Arena Wembley'}},
-    {code:'PA',continent:'europe',doors:'19:00',status:'few',date:'2027.05.01',country:{cn:'法国',en:'FRANCE',jp:'フランス'},city:{cn:'巴黎',en:'PARIS',jp:'パリ'},venue:{cn:'巴黎 · Zénith - Paris La Villete',en:'PARIS · ZÉNITH - PARIS LA VILLETE',jp:'パリ · Zénith - Paris La Villete'}},
-    {code:'BE',continent:'europe',doors:'18:00',status:'plenty',date:'2027.05.08',country:{cn:'德国',en:'GERMANY',jp:'ドイツ'},city:{cn:'柏林',en:'BERLIN',jp:'ベルリン'},venue:{cn:'柏林 · Uper Eats Music Hall',en:'BERLIN · UPER EATS MUSIC HALL',jp:'ベルリン · Uper Eats Music Hall'}},
-    {code:'AM',continent:'europe',doors:'19:00',status:'plenty',date:'2027.05.15',country:{cn:'荷兰',en:'NETHERLANDS',jp:'オランダ'},city:{cn:'阿姆斯特丹',en:'AMSTERDAM',jp:'アムステルダム'},venue:{cn:'阿姆斯特丹 · AFAX',en:'AMSTERDAM · AFAX',jp:'アムステルダム · AFAX'}},
-    {code:'MD',continent:'europe',doors:'18:00',status:'few',date:'2027.05.22',country:{cn:'西班牙',en:'SPAIN',jp:'スペイン'},city:{cn:'马德里',en:'MADRID',jp:'マドリード'},venue:{cn:'马德里 · Movistal Arena',en:'MADRID · MOVISTAL ARENA',jp:'マドリード · Movistal Arena'}},
-    {code:'ML',continent:'europe',doors:'19:00',status:'plenty',date:'2027.05.29',country:{cn:'意大利',en:'ITALY',jp:'イタリア'},city:{cn:'米兰',en:'MILAN',jp:'ミラノ'},venue:{cn:'米兰 · Unipor Forum',en:'MILAN · UNIPOR FORUM',jp:'ミラノ · Unipor Forum'}},
-    {code:'WA',continent:'europe',doors:'18:00',status:'plenty',date:'2027.06.05',country:{cn:'波兰',en:'POLAND',jp:'ポーランド'},city:{cn:'华沙',en:'WARSAW',jp:'ワルシャワ'},venue:{cn:'华沙 · COS Torwal',en:'WARSAW · COS TORWAL',jp:'ワルシャワ · COS Torwal'}},
-    {code:'BR',continent:'europe',doors:'18:00',status:'few',date:'2027.06.12',country:{cn:'德国',en:'GERMANY',jp:'ドイツ'},city:{cn:'不莱梅',en:'BREMER',jp:'ブレーマー'},venue:{cn:'不莱梅 · Weserlicht Halle',en:'BREMER · WESERLICHT HALLE',jp:'ブレーマー · Weserlicht Halle'}}
+    {code:'NS',continent:'europe',doors:'18:00',status:'few',date:'2027.04.17',country:{cn:'诺斯米亚附近',en:'NEAR NOSMIA',jp:'ノスミア付近'},city:{cn:'红丘',en:'RED HILL',jp:'紅丘'},venue:'Hjerskvåldhallen',venueLang:'und'},
+    {code:'LD',continent:'europe',doors:'18:00',status:'few',date:'2027.04.24',country:{cn:'英国',en:'UNITED KINGDOM',jp:'イギリス'},city:{cn:'伦敦',en:'LONDON',jp:'ロンドン'},venue:'The Bexford Exchange',venueLang:'en-GB'},
+    {code:'PA',continent:'europe',doors:'19:00',status:'few',date:'2027.05.01',country:{cn:'法国',en:'FRANCE',jp:'フランス'},city:{cn:'巴黎',en:'PARIS',jp:'パリ'},venue:'La Halle Bréval',venueLang:'fr'},
+    {code:'BE',continent:'europe',doors:'18:00',status:'plenty',date:'2027.05.08',country:{cn:'德国',en:'GERMANY',jp:'ドイツ'},city:{cn:'柏林',en:'BERLIN',jp:'ベルリン'},venue:'Umspannwerk 17',venueLang:'de'},
+    {code:'AM',continent:'europe',doors:'19:00',status:'plenty',date:'2027.05.15',country:{cn:'荷兰',en:'NETHERLANDS',jp:'オランダ'},city:{cn:'阿姆斯特丹',en:'AMSTERDAM',jp:'アムステルダム'},venue:'De Wisselhal',venueLang:'nl'},
+    {code:'MD',continent:'europe',doors:'18:00',status:'few',date:'2027.05.22',country:{cn:'西班牙',en:'SPAIN',jp:'スペイン'},city:{cn:'马德里',en:'MADRID',jp:'マドリード'},venue:'Pabellón Ruiz Almena',venueLang:'es-ES'},
+    {code:'ML',continent:'europe',doors:'19:00',status:'plenty',date:'2027.05.29',country:{cn:'意大利',en:'ITALY',jp:'イタリア'},city:{cn:'米兰',en:'MILAN',jp:'ミラノ'},venue:'PalaMeroni',venueLang:'it'},
+    {code:'WA',continent:'europe',doors:'18:00',status:'plenty',date:'2027.06.05',country:{cn:'波兰',en:'POLAND',jp:'ポーランド'},city:{cn:'华沙',en:'WARSAW',jp:'ワルシャワ'},venue:'Hala Pod Zegarem',venueLang:'pl'},
+    {code:'BR',continent:'europe',doors:'18:00',status:'few',date:'2027.06.12',country:{cn:'德国',en:'GERMANY',jp:'ドイツ'},city:{cn:'不莱梅',en:'BREMER',jp:'ブレーマー'},venue:'Nordwerft-Halle',venueLang:'de'}
   ];
   var ZONES = [
     { id:'s-goods',tier:'S + GOODS',rank:'S',code:'SG',price:14000,die:'⚅',accent:'var(--hot)',goods:true,name:{cn:'S 席（含限定周边）',en:'S Seat + Exclusive Merch',jp:'限定グッズ付きS席'} },
@@ -114,6 +115,9 @@
   var hero=new Image(); hero.crossOrigin='anonymous'; hero.src='assets/hero-desktop-square.webp';
 
   function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  function venueHTML(stop){
+    return '<bdi lang="'+esc(stop.venueLang)+'">'+esc(stop.venue)+'</bdi>';
+  }
   function pad2(n){return n<10?'0'+n:''+n;}
   function timeToMinutes(value){var p=String(value).split(':');return (+p[0]*60)+(+p[1]);}
   function minutesToTime(value){var n=(value+1440)%1440;return pad2(Math.floor(n/60))+':'+pad2(n%60);}
@@ -146,23 +150,13 @@
   function seedNo(n){ let s=0; for(let i=0;i<n.length;i++) s+=n.charCodeAt(i); return s; }
   function diceDots(g,cx,cy,s,color){ const rr=s*0.085,off=[0.24,0.5,0.76],pts=[[0,0],[2,0],[1,1],[0,2],[2,2]]; g.fillStyle=color; pts.forEach(p=>{g.beginPath();g.arc(cx-s/2+off[p[0]]*s,cy-s/2+off[p[1]]*s,rr,0,7);g.fill();}); }
   function roundRect(g,x,y,w,h,r){ g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath(); }
-  function venueNameOnly(value){ const parts=String(value).split(' · '); return parts.length>1?parts.slice(1).join(' · '):String(value); }
   function fitCanvasText(g,value,maxWidth,baseSize){
     let size=baseSize; const text=String(value);
     do{ g.font="700 "+size+"px 'Oswald',sans-serif"; if(g.measureText(text).width<=maxWidth||size<=15)break; size--; }while(size>15);
     return text;
   }
-  function wrapCanvasText(g,value,maxWidth,fontSize,maxLines){
-    g.font="700 "+fontSize+"px 'Oswald',sans-serif";
-    const words=String(value).split(/\s+/),lines=[]; let line='';
-    words.forEach(word=>{ const test=line?line+' '+word:word; if(line&&g.measureText(test).width>maxWidth){lines.push(line);line=word;}else line=test; });
-    if(line)lines.push(line);
-    if(lines.length>maxLines)return lines.slice(0,maxLines-1).concat(lines.slice(maxLines-1).join(' '));
-    return lines;
-  }
-
   function drawTicketCanvas(tkt){
-    const s=STOPS[tkt.stopIndex], z=ZONES.find(x=>x.id===tkt.zoneId), lang=state.lang;
+    const s=STOPS[tkt.stopIndex], z=ZONES.find(x=>x.id===tkt.zoneId);
     const times=showTimes(s);
     const DPR=2,W=2000,H=700,M=26,R=34,PHOTO=H-2*M,STUB=1540;
     const c=document.createElement('canvas'); c.width=W*DPR; c.height=H*DPR; const g=c.getContext('2d'); g.scale(DPR,DPR); g.textBaseline='alphabetic';
@@ -184,9 +178,26 @@
     g.save(); g.shadowColor='rgba(236,0,80,.5)'; g.shadowBlur=22; g.fillStyle='#ec0050'; g.font="italic 700 120px 'Oswald',sans-serif"; g.fillText('DiŹ',L,iy+206); g.restore();
     g.strokeStyle='rgba(255,134,189,.16)'; g.lineWidth=1; g.beginPath(); g.moveTo(L,iy+256); g.lineTo(STUB-52,iy+256); g.stroke();
     const c1=L,c2=L+470,gy0=iy+308,step=80;
-    const Lcol=[['CITY',s.city.en,false],['VENUE',venueNameOnly(s.venue.en),false],['ZONE',z.rank,false],['ATTENDEE',tkt.name,false]];
+    const Lcol=[['CITY',s.city.en,false],['VENUE',s.venue,false],['ZONE',z.rank,false],['ATTENDEE',tkt.name,false]];
     const Rcol=[['DATE',s.date,false],['DOORS / SHOW',times.doors+' · '+times.start,false],['TIER',z.tier,true],['SEAT',formatSeat(tkt.seat,'en'),false]];
-    const drawCol=(col,cx,maxWidth,baseSize)=>{ let yy=gy0; col.forEach(r=>{ g.fillStyle='#c98aa0'; g.font="700 15px 'Space Mono',monospace"; g.fillText(r[0],cx,yy); g.fillStyle=r[2]?'#ec0050':'#fff4f7'; if(r[0]==='VENUE'){wrapCanvasText(g,r[1],maxWidth,18,2).forEach((line,i)=>g.fillText(fitCanvasText(g,line,maxWidth,18),cx,yy+30+i*21));}else g.fillText(fitCanvasText(g,r[1],maxWidth,baseSize),cx,yy+38); yy+=step; }); };
+    const drawCol=(col,cx,maxWidth,baseSize)=>{
+      col.forEach(([label,value,accent],i)=>{
+        const yy=gy0+i*step;
+        g.fillStyle='#c98aa0'; g.font="700 15px 'Space Mono',monospace";
+        g.fillText(label,cx,yy);
+        g.save();
+        g.fillStyle=accent?'#ec0050':'#fff4f7';
+        if(label==='VENUE'){
+          // Keep the column aligned while shaping the entire name in its native direction.
+          g.textAlign='left';
+          g.direction=s.venueLang==='ar'?'rtl':'ltr';
+          if('lang' in g)g.lang=s.venueLang;
+        }
+        const text=fitCanvasText(g,value,maxWidth,label==='VENUE'?24:baseSize);
+        g.fillText(text,cx,yy+38,maxWidth);
+        g.restore();
+      });
+    };
     drawCol(Lcol,c1,c2-c1-42,34); drawCol(Rcol,c2,STUB-c2-50,32);
     g.fillStyle='#ec0050'; g.font="700 15px 'Space Mono',monospace"; g.fillText('UNOFFICIAL / FAN-MADE',c1,iy+ih-26);
     g.strokeStyle='rgba(255,244,247,.5)'; g.lineWidth=2; g.setLineDash([14,12]); g.beginPath(); g.moveTo(STUB,iy+18); g.lineTo(STUB,iy+ih-18); g.stroke(); g.setLineDash([]);
@@ -282,14 +293,14 @@
       var city=s.city[lang];
       return '<button class="tour-row" data-act="stop" data-i="'+i+'">'
         +'<span class="tour-place"><strong>'+esc(city)+'</strong>'
-        +'<span class="tour-venue">'+esc(venueNameOnly(s.venue[lang]))+'</span></span>'
+        +'<span class="tour-venue">'+venueHTML(s)+'</span></span>'
         +dateHTML(s.date)+'</button>';
     }).join('');
     return '<div class="tour-layout"><nav class="continent-nav" aria-label="'+p.region+'">'+regions+'</nav><section class="tour-list">'+rows+'</section></div>';
   }
   function showHeader(s){
     var lang=state.lang;
-    return '<div class="tk-show"><div><h1 class="tk-heading">'+esc(s.city[lang])+'</h1><p class="tk-meta">'+esc(venueNameOnly(s.venue[lang]))+'</p></div>'+dateHTML(s.date)+'</div>';
+    return '<div class="tk-show"><div><h1 class="tk-heading">'+esc(s.city[lang])+'</h1><p class="tk-meta">'+venueHTML(s)+'</p></div>'+dateHTML(s.date)+'</div>';
   }
   function renderZone(t){
     var lang=state.lang;
@@ -310,7 +321,8 @@
     return showHeader(s)+'<div class="tier-option"><strong>'+esc(z.name[lang])+'</strong><span>'+formatPrice(z.price)+'</span></div>'
       +'<label class="tk-name">'+esc(t.nameLabel)+'<input data-act="name" required maxlength="32" autocomplete="off" value="'+esc(state.name)+'" placeholder="'+esc(t.namePlaceholder)+'"></label>'
       +'<fieldset class="ticket-payment-form"><legend>'+t.paymentTitle+' <small>'+t.optional+'</small></legend>'
-      +'<label>'+esc(t.cardLabel)+'<input data-pay-field="card" inputmode="numeric" autocomplete="off" placeholder="'+esc(t.cardPlaceholder)+'"></label>'
+      +'<label>'+esc(t.cardLabel)+'<input data-pay-field="card" inputmode="numeric" autocomplete="off" aria-describedby="cardHint"></label>'
+      +'<p class="card-hint" id="cardHint">'+esc(t.cardPlaceholder)+'</p>'
       +'<div class="ticket-payment-pair"><label>'+t.expiryLabel+'<input data-pay-field="expiry" autocomplete="off" placeholder="MM/YY"></label>'
       +'<label>'+t.cvvLabel+'<input data-pay-field="cvv" inputmode="numeric" autocomplete="off" placeholder="000"></label></div></fieldset>'
       +'<button class="primary-action" data-act="issue"'+(state.name.trim()?'':' disabled')+'>'+t.review+'</button>'
@@ -325,7 +337,7 @@
       +'<strong>DiŹ</strong><span>WORLD TOUR 2026</span></div>'
       +'<section class="review-paper">'
       +'<div class="review-show"><strong>'+esc(s.city[lang])+'</strong><time datetime="'+s.date.replaceAll('.','-')+'">'+s.date+'</time></div>'
-      +'<p>'+esc(venueNameOnly(s.venue[lang]))+'</p>'
+      +'<p>'+venueHTML(s)+'</p>'
       +'<dl><div><dt>'+t.lblName+'</dt><dd class="payment-confirm-name" dir="auto"></dd></div>'
       +'<div><dt>'+t.lblTier+'</dt><dd>'+esc(z.name[lang])+'</dd></div>'
       +'<div class="review-total"><dt>'+t.total+'</dt><dd>'+formatPrice(z.price)+'</dd></div></dl></section>'
@@ -343,7 +355,7 @@
     var lang=state.lang,tk=state.ticket,s=STOPS[tk.stopIndex],z=ZONES.find(function(z){return z.id===tk.zoneId;}),times=showTimes(s);
     var fields=[[t.time,times.doors+' / '+times.start],[t.lblTier,z.name[lang]],[t.lblSeat,formatSeat(tk.seat,lang)],[t.lblName,tk.name]];
     return '<h1 class="tk-heading">'+t.ready+'</h1><article class="tk-stub"><strong>DiŹ　·　'+esc(s.city[lang])+'</strong>'
-     +'<p>'+s.date+' · '+esc(venueNameOnly(s.venue[lang]))+'</p><dl>'+fields.map(function(f){return '<div><dt>'+esc(f[0])+'</dt><dd>'+esc(f[1])+'</dd></div>';}).join('')+'</dl><small>'+tk.no+'</small></article>'
+     +'<p>'+s.date+' · '+venueHTML(s)+'</p><dl>'+fields.map(function(f){return '<div><dt>'+esc(f[0])+'</dt><dd>'+esc(f[1])+'</dd></div>';}).join('')+'</dl><small>'+tk.no+'</small></article>'
      +'<button class="primary-action" data-act="download" aria-describedby="ticketDownloadHint">'+t.download+'</button>'
      +'<p class="tk-note" id="ticketDownloadHint">'+esc(t.downloadHint.replaceAll('\n',''))+'</p>';
   }

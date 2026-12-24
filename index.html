@@ -8,13 +8,13 @@
 <title>DiŹ WORLD TOUR 2026 — TSUKUMO99 [proto]</title>
 <link rel="preload" as="image" href="assets/hero-desktop-square.webp" type="image/webp" media="(min-width: 761px)" fetchpriority="high" />
 <link rel="preload" as="image" href="assets/hero-mobile.webp" type="image/webp" media="(max-width: 760px)" fetchpriority="high" />
-<link rel="preload" as="script" href="page-transition.js?v=20261222d" fetchpriority="high" />
+<link rel="preload" as="script" href="page-transition.js?v=20261222k" fetchpriority="high" />
 <script>
 // Start one silent range request while the page scripts are still downloading.
 if(window===window.top&&!navigator.connection?.saveData&&!/2g/.test(navigator.connection?.effectiveType)){
   window.DiZMusic=new Audio();
   window.DiZMusic.preload="metadata";
-  window.DiZMusic.src="assets/audio/site-bgm.mp3";
+  window.DiZMusic.src="assets/audio/site-bgm.mp3?v=thukumo-original";
 }
 </script>
 <link rel="stylesheet" href="page-transition.css" />
@@ -112,7 +112,7 @@ body.menu-open .burger span:nth-child(3){transform:translateY(-9px) rotate(-45de
   align-items:center;
   gap:.625rem;
   min-height:44px;
-  font:600 .875rem/1.5 var(--body);
+  font:650 .9375rem/1.5 var(--body);
   letter-spacing:.05em;
   text-decoration:none;
   color:var(--paper);
@@ -187,7 +187,13 @@ main>.sec:first-child{border-top:0;padding-top:clamp(4.4rem,11vh,7.5rem);}
 .sec-ey{font:700 .75rem/1.4 var(--mono);letter-spacing:.2em;color:var(--pink);text-transform:uppercase;margin:0;}
 .sec-ey b{color:var(--muted);margin-right:.6rem;font-weight:400;}
 .sec-title{font:700 clamp(2rem,1.5rem + 2vw,3.25rem)/1.2 var(--body);margin:.375rem 0 0;letter-spacing:.015em;text-wrap:balance;}
-.sec-intro{max-width:36rem;margin:-.25rem 0 1rem;color:var(--muted);font-size:1rem;line-height:1.7;}
+html:lang(en) .sec-ey{display:none;}
+html:lang(en) .sec-title{font:700 clamp(2.125rem,1.45rem + 3.4vw,4rem)/1.1 var(--display);margin:0;letter-spacing:-.015em;}
+html:lang(en) :is(.hero-more,.more,.portal-enter){font-size:.875rem;font-weight:700;letter-spacing:.07em;}
+html:lang(ja) .sec-title{font-size:clamp(1.75rem,1.4rem + 2vw,3rem);line-height:1.35;}
+.sec-intro{max-width:36rem;margin:-.25rem 0 1rem;color:var(--ui-note);font-size:1rem;line-height:var(--reading-line);}
+.sec :is(.sec-intro,.portal-desc,.sf-title,.sf-sub){text-wrap:balance;}
+.copy-phrase{display:inline-block;max-width:100%;}
 .more{white-space:nowrap;transition:color .25s;}
 .more:hover{color:var(--pink);}
 .reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1);}
@@ -195,10 +201,11 @@ main>.sec:first-child{border-top:0;padding-top:clamp(4.4rem,11vh,7.5rem);}
 .news-row{display:flex;gap:1.2rem;align-items:baseline;padding:1rem 0;border-bottom:1px solid rgba(255,134,189,.1);text-decoration:none;color:var(--paper);transition:color .2s;}
 .news-row:hover{color:var(--pink);}
 .news-row time{font:400 .8125rem/1.5 var(--mono);color:var(--muted);letter-spacing:.04em;flex-shrink:0;}
-.news-row p{margin:0;font-size:1rem;line-height:1.6;}
+.news-row p{margin:0;font-size:clamp(1.0625rem,1rem + .28vw,1.25rem);font-weight:600;line-height:1.5;}
 .live-row{display:flex;gap:1rem;align-items:center;padding:1rem 0;border-bottom:1px solid rgba(255,134,189,.1);}
 .live-row .no{font-family:var(--mono);color:var(--muted);font-size:.7rem;width:2rem;}
-.live-row .city{font:600 clamp(1rem,.9rem + .35vw,1.125rem)/1.6 var(--body);flex:1;text-wrap:pretty;}
+.live-row .city{font:700 clamp(1.0625rem,1rem + .28vw,1.25rem)/1.5 var(--body);flex:1;text-wrap:pretty;}
+.live-row .city [lang]{font-size:.9375rem;font-weight:400;color:#edced8;}
 .live-row .date{font:400 .8125rem/1.5 var(--mono);letter-spacing:.04em;color:var(--muted);}
 .live-row .st{font-family:var(--mono);font-size:.58rem;letter-spacing:.1em;text-transform:uppercase;padding:.22rem .55rem;border-radius:99px;}
 .st.ok{color:var(--pink);border:1px solid rgba(255,134,189,.4);}
@@ -226,14 +233,16 @@ main>.sec:first-child{border-top:0;padding-top:clamp(4.4rem,11vh,7.5rem);}
 .sf-badge{position:absolute;top:.6rem;left:.6rem;font-family:var(--mono);font-weight:700;font-size:.75rem;letter-spacing:.06em;color:var(--paper);background:rgba(236,0,80,.92);padding:.28rem .5rem;border-radius:999px;}
 .sf-cat{font:600 .75rem/1.5 var(--body);letter-spacing:.1em;color:var(--muted);margin:0;}
 .sf-title{font-family:var(--display);font-weight:700;font-style:italic;text-transform:uppercase;font-size:clamp(1.5rem,2.2vw,2.4rem);line-height:1.16;text-wrap:balance;margin:.3rem 0 0;color:var(--paper);}
-.sf-sub{font:400 1rem/1.65 var(--body);color:var(--pink);margin:.5rem 0 0;}
-.sf-price{font-family:var(--display);font-weight:700;font-size:1.6rem;color:var(--hot);margin:.6rem 0 0;}
+.sf-sub{font:400 1rem/1.65 var(--body);color:#edcad8;margin:.5rem 0 0;}
+.sf-price{font:700 1.25rem/1.4 var(--mono);font-variant-numeric:tabular-nums;color:var(--ui-accent);margin:.6rem 0 0;}
+html:not(:lang(en)) .sf-title[data-home]{font-family:var(--site-sans);font-style:normal;line-height:1.4;}
+html:lang(ja) .sf-cat{letter-spacing:.02em;}
 .portal-preview{position:relative;isolation:isolate;min-height:clamp(13rem,25vw,19rem);display:grid;grid-template-columns:minmax(0,1fr) minmax(17rem,.72fr);align-items:stretch;overflow:hidden;border-top:1px solid rgba(255,134,189,.2);border-bottom:1px solid rgba(255,134,189,.2);color:var(--paper);text-decoration:none;background:rgba(255,244,247,.015);transition:border-color .25s,background-color .25s;}
 .portal-preview:hover{border-color:rgba(255,134,189,.7);background-color:rgba(255,134,189,.025);}
 .portal-preview:focus-visible{outline:2px solid var(--paper);outline-offset:4px;}
 .portal-copy{position:relative;z-index:2;display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(1.4rem,3.5vw,2.8rem);}
-.portal-title{margin:0;font-family:var(--display);font-size:clamp(2rem,5.2vw,4.2rem);font-weight:700;font-style:italic;line-height:.9;letter-spacing:-.02em;text-transform:uppercase;text-wrap:balance;}
-.portal-desc{max-width:34rem;margin:.9rem 0 0;color:var(--muted);font-size:1rem;line-height:1.7;}
+.portal-title{margin:0;font-family:var(--display);font-size:clamp(2rem,1rem + 4vw,4rem);font-weight:700;font-style:italic;line-height:1.1;letter-spacing:-.02em;text-transform:uppercase;text-wrap:balance;}
+.portal-desc{max-width:34rem;margin:.9rem 0 0;color:var(--muted);font-size:1rem;line-height:var(--reading-line);}
 .portal-enter{width:fit-content;margin-top:.875rem;}
 .profile-preview{grid-template-columns:minmax(17rem,.72fr) minmax(0,1fr);}
 .profile-copy{grid-column:2;grid-row:1;}
@@ -283,7 +292,7 @@ main>.sec:first-child{border-top:0;padding-top:clamp(4.4rem,11vh,7.5rem);}
   .hero-copy{top:auto;bottom:0;height:auto;max-width:100%;padding:0 var(--site-edge) clamp(2.4rem,8vh,3.6rem);}
   .hero-eyebrow{font-size:.75rem;letter-spacing:.26em;}
   .hero-title{font-size:clamp(4.4rem,30vw,8rem);}
-  .hero-tourline{font-size:11px;margin-top:14px;}
+  .hero-tourline{font-size:.75rem;margin-top:14px;letter-spacing:.26em;}
   .hero-tagline{font-size:clamp(1rem,4.4vw,1.35rem);}
   .hero-more{display:inline-flex;min-height:44px;margin-top:.65rem;padding:.45rem 0;}
   .hero-flow{opacity:calc(var(--hero-stage-opacity,1) * .45);}
@@ -295,11 +304,17 @@ main>.sec:first-child{border-top:0;padding-top:clamp(4.4rem,11vh,7.5rem);}
   .live-row .date{order:-1;}
   .live-row .city{flex:auto;}
   .shop-feature{padding:.85rem;gap:.9rem;}
-  .sf-title{font-size:clamp(1.05rem,4.7vw,1.5rem);}
-  .sf-badge{font-size:.54rem;left:.4rem;top:.4rem;}
-  .sf-cat{font-size:.62rem;}
-  .sf-sub{font-size:.8rem;line-height:1.45;}
-  .sf-price{font-size:1.2rem;margin-top:.25rem;}
+  .sf-title{font-size:clamp(1.125rem,.8rem + 1.65vw,1.5rem);line-height:1.22;}
+  .sf-badge{font-size:.75rem;left:.4rem;top:.4rem;line-height:1.35;letter-spacing:.02em;padding:.18rem .42rem;background:#bc0043;}
+  .sf-cat{font-size:.75rem;letter-spacing:.045em;}
+  .sf-sub{font-size:.875rem;line-height:1.55;}
+  .sf-price{font-size:1.25rem;margin-top:.375rem;}
+}
+@media(max-width:360px){
+  .shop-feature{grid-template-columns:36% minmax(0,1fr);gap:.75rem;padding:.75rem;}
+  .sf-badge{left:0;top:0;border-radius:.4rem 0 .4rem 0;}
+  html:lang(en) .sec-title{font-size:1.875rem;}
+  .more{gap:.5rem;}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.2s!important;}
@@ -310,8 +325,8 @@ main>.sec:first-child{border-top:0;padding-top:clamp(4.4rem,11vh,7.5rem);}
 .menu-lang button.on{color:var(--paper);opacity:1;}
 .menu-lang button.on::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:2px;background:var(--hot);}
 </style>
-<link rel="stylesheet" href="site-chrome.css?v=20261222a" />
-<script src="site-language.js?v=20261221b"></script>
+<link rel="stylesheet" href="site-chrome.css?v=20261222g" />
+<script src="site-language.js?v=20261222g"></script>
 </head>
 <body>
 <!--
@@ -382,9 +397,9 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
     </div>
     <p class="sec-intro reveal" data-home="ticketDesc">选择场次和票档，领取你的纪念票根。</p>
     <div class="reveal">
-      <div class="live-row"><span class="city" data-home="venue0">上海 · 梅赛德斯-奔弛文化中心</span><span class="date">2026.09.26</span></div>
-      <div class="live-row"><span class="city" data-home="venue1">广州 · 宝宁广州国际体育演艺中心</span><span class="date">2026.10.03</span></div>
-      <div class="live-row"><span class="city" data-home="venue2">北京 · 凯迪拉刻中心</span><span class="date">2026.10.10</span></div>
+      <div class="live-row"><span class="city"><span data-home="city0">上海</span> · <span lang="zh-Hans">申锦会展中心 2 号馆</span></span><span class="date">2026.09.26</span></div>
+      <div class="live-row"><span class="city"><span data-home="city1">广州</span> · <span lang="zh-Hans">永福围体育馆</span></span><span class="date">2026.10.03</span></div>
+      <div class="live-row"><span class="city"><span data-home="city2">北京</span> · <span lang="zh-Hans">京北机车厂总装车间</span></span><span class="date">2026.10.10</span></div>
     </div>
   </section>
 
@@ -434,13 +449,13 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
   </section>
 
   <footer class="foot reveal">
-    <p class="disc" data-home="disclaimer">非官方粉丝同人企划，与任何真实艺人、乐队、场馆或票务平台无关，仅供娱乐。所有场次、地址、座位、票券、商品与支付均为虚构模拟。不收集用户信息，不涉及真实支付。</p>
+    <p class="disc" data-site-copy="disclaimer">非官方粉丝同人企划，与任何真实艺人、乐队、场馆或票务平台无关，仅供娱乐。所有场次、地址、座位、票券、商品与支付均为虚构模拟。不收集用户信息，不涉及真实支付。</p>
     <div class="frow">
       <div class="cred">
       <div><span>Contact</span>xhs@并不知道什么叫做可爱</div>
-      <div><span data-home="creditWeb">网页设计</span>github@lzl2lzl</div>
-      <div><span data-home="creditVisual">主视觉</span>兰澜</div>
-      <div><span data-home="creditSound">互动音效</span>夏一页</div>
+      <div><span data-site-copy="creditWeb">网页设计</span>github@lzl2lzl</div>
+      <div><span data-site-copy="creditVisual">主视觉</span>兰澜</div>
+      <div><span data-site-copy="creditSound">互动音效</span>夏一页</div>
     </div>
       <div class="mk">UNOFFICIAL FANMADE</div>
     </div>
@@ -491,38 +506,46 @@ var HOME_COPY={
     heroMore:"了解更多",viewAll:"查看全部",newsTitle:"情报",ticketTitle:"巡演场次",profileTitle:"巡演阵容",goodsTitle:"周边",
     ticketDesc:"选择场次和票档，领取你的纪念票根。",
     news:["东京 · 出道演唱会公告"],
-    venues:["上海 · 梅赛德斯-奔弛文化中心","广州 · 宝宁广州国际体育演艺中心","北京 · 凯迪拉刻中心"],
+    tourCities:["上海","广州","北京"],
     profileDesc:"拨动骰子开关，看看这次会遇到谁。",profileEnter:"查看成员档案",roles:["主唱","吉他","鼓","键盘","贝斯","经纪人"],
     goodsBadge:"限定 / LIMITED",goodsCat:"专辑 · CD",goodsSub:"DiŹ 首张世界巡演纪念专辑",
     speakerCat:"音响装置 · SPEAKER",speakerTitle:"月云鸟牌音响",speakerSub:"巡演的下一站，你的房间。",
-    disclaimer:"非官方粉丝同人企划，与任何真实艺人、乐队、场馆或票务平台无关，仅供娱乐。所有场次、地址、座位、票券、商品与支付均为虚构模拟。不收集用户信息，不涉及真实支付。",
-    creditWeb:"网页设计",creditVisual:"主视觉",creditSound:"互动音效",aria:{heroMore:"了解更多"}
+    aria:{heroMore:"了解更多"}
   },
   jp:{
-    heroMore:"詳しく見る",viewAll:"一覧を見る",newsTitle:"お知らせ",ticketTitle:"公演日程",profileTitle:"ツアーラインナップ",goodsTitle:"",
-    ticketDesc:"参加したい公演を選び、電子チケットをダウンロードしてください。",
+    heroMore:"詳しく見る",viewAll:"一覧を見る",newsTitle:"お知らせ",ticketTitle:"公演日程",profileTitle:"ツアーメンバー",goodsTitle:"グッズ",
+    ticketDesc:["参加したい公演を選び、","電子チケットを","ダウンロードしてください。"],
     news:["東京 · デビューライブのお知らせ"],
-    venues:["上海 · メルセデス・ベンヅアリーナ","広州 · 宝寧広州国際体育演芸センター","北京 · キャデラッグ・アリーナ"],
-    profileDesc:"サイコロのスイッチを動かして、メンバーに会いに行こう。",profileEnter:"メンバーを見る",roles:["ボーカル","ギター","ドラム","キーボード","ベース","マネージャー"],
-    goodsBadge:"限定",goodsCat:"アルバム · CD",goodsSub:"DiŹ 初のワールドツアー記念アルバム",
-    speakerCat:"オーディオ · スピーカー",speakerTitle:"月雲鳥印のスピーカー",speakerSub:"ツアーの次の会場は、あなたの部屋。",
-    disclaimer:"本サイトは非公式のファン企画であり、実在する出演者、バンド、会場、チケット販売事業者とは関係ありません。公演、住所、座席、チケット、商品、決済はすべて架空のシミュレーションです。個人情報の収集や実際の決済は行いません。",
-    creditWeb:"ウェブデザイン",creditVisual:"メインビジュアル",creditSound:"インタラクティブ音響",aria:{heroMore:"詳しく見る"}
+    tourCities:["上海","広州","北京"],
+    profileDesc:["サイコロをスライドして、","メンバーに会いに行こう。"],profileEnter:"メンバーを見る",roles:["ボーカル","ギター","ドラム","キーボード","ベース","マネージャー"],
+    goodsBadge:"限定",goodsCat:"アルバム · CD",goodsSub:["DiŹ 初の","ワールドツアー","記念アルバム"],
+    speakerCat:"オーディオ · スピーカー",speakerTitle:["月雲鳥印の","スピーカー"],speakerSub:["ツアーの次の会場は、","あなたの部屋。"],
+    aria:{heroMore:"詳しく見る"}
   },
   en:{
-    heroMore:"DISCOVER",viewAll:"VIEW ALL",newsTitle:"",ticketTitle:"TOUR DATES",profileTitle:"TOUR LINEUP",goodsTitle:"",
+    heroMore:"DISCOVER",viewAll:"VIEW ALL",newsTitle:"NEWS",ticketTitle:"TOUR DATES",profileTitle:"PROFILE",goodsTitle:"GOODS",
     ticketDesc:"Choose the show you want to attend and download your e-ticket.",
     news:["Tokyo · Debut concert announcement"],
-    venues:["SHANGHAI · MERCEDES-BENS ARENA","GUANGZHOU · BAONANG GUANGZHOU INTERNATIONAL SPORTS AND PERFORMING ARTS CENTER","BEIJING · CADILLAX ARENA"],
+    tourCities:["SHANGHAI","GUANGZHOU","BEIJING"],
     profileDesc:"Slide the die to meet a member of the band.",profileEnter:"VIEW MEMBER FILES",roles:["VOCAL","GUITAR","DRUMS","KEYBOARD","BASS","MANAGER"],
     goodsBadge:"LIMITED",goodsCat:"ALBUM · CD",goodsSub:"DiŹ First World Tour Album",
     speakerCat:"AUDIO · SPEAKER",speakerTitle:"TSUKUMO BIRD SPEAKER",speakerSub:"Next stop on the tour: your room.",
-    disclaimer:"This is an unofficial fan-made project for entertainment only and is not affiliated with any real performers, bands, venues or ticketing platforms. All shows, addresses, seats, tickets, goods and payment flows are fictional simulations. No personal information is collected and no real payment is made.",
-    creditWeb:"WEB DESIGN",creditVisual:"KEY VISUAL",creditSound:"INTERACTIVE SOUND",aria:{heroMore:"Discover more"}
+    aria:{heroMore:"Discover more"}
   }
 };
 function setHomeText(key,value){
-  document.querySelectorAll('[data-home="'+key+'"]').forEach(function(el){el.textContent=value;el.hidden=!value;});
+  document.querySelectorAll('[data-home="'+key+'"]').forEach(function(el){
+    // Allow natural breaks between short Japanese phrases without forcing a desktop line break.
+    if(Array.isArray(value)){
+      el.replaceChildren(...value.map(function(text){
+        var span=document.createElement("span");
+        span.className="copy-phrase";
+        span.textContent=text;
+        return span;
+      }));
+    }else el.textContent=value;
+    el.hidden=!value;
+  });
 }
 function setHomeLead(key,value){
   document.querySelectorAll('[data-home="'+key+'"]').forEach(function(el){
@@ -535,10 +558,10 @@ function applyHomeLanguage(L){
   document.documentElement.lang=L==="jp"?"ja":L==="en"?"en":"zh-CN";
   window.DiZLang=L;
   document.querySelectorAll("button[data-lang]").forEach(function(x){x.classList.toggle("on",x.dataset.lang===L);});
-  ["newsTitle","ticketTitle","ticketDesc","profileTitle","goodsTitle","profileDesc","goodsBadge","goodsCat","goodsSub","speakerCat","speakerTitle","speakerSub","disclaimer","creditWeb","creditVisual","creditSound"].forEach(function(key){setHomeText(key,c[key]);});
+  ["newsTitle","ticketTitle","ticketDesc","profileTitle","goodsTitle","profileDesc","goodsBadge","goodsCat","goodsSub","speakerCat","speakerTitle","speakerSub"].forEach(function(key){setHomeText(key,c[key]);});
   ["heroMore","viewAll","profileEnter"].forEach(function(key){setHomeLead(key,c[key]);});
   c.news.forEach(function(value,i){setHomeText("news"+i,value);});
-  c.venues.forEach(function(value,i){setHomeText("venue"+i,value);});
+  c.tourCities.forEach(function(value,i){setHomeText("city"+i,value);});
   c.roles.forEach(function(value,i){setHomeText("role"+i,value);});
   document.querySelectorAll("[data-home-aria]").forEach(function(el){var value=c.aria[el.dataset.homeAria];if(value)el.setAttribute("aria-label",value);});
 }
@@ -666,7 +689,7 @@ cheer.addEventListener("pointerup",function(){if(drag&&!drag.moved)wave();drag=n
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}});},{threshold:.12,rootMargin:"0px 0px -8% 0px"});
 document.querySelectorAll(".reveal").forEach(function(el){io.observe(el);});
 </script>
-<script src="page-transition.js?v=20261222d"></script>
+<script src="page-transition.js?v=20261222k"></script>
 <script defer src="./cp33-return.js"></script>
 </body>
 </html>

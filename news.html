@@ -6,17 +6,17 @@
 <meta name="theme-color" content="#120005" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='13' fill='%233a0014'/%3E%3Ccircle cx='20' cy='20' r='5' fill='%23fff4f7'/%3E%3Ccircle cx='44' cy='20' r='5' fill='%23fff4f7'/%3E%3Ccircle cx='32' cy='32' r='5' fill='%23ff86bd'/%3E%3Ccircle cx='20' cy='44' r='5' fill='%23fff4f7'/%3E%3Ccircle cx='44' cy='44' r='5' fill='%23fff4f7'/%3E%3C/svg%3E">
 <title>NEWS — TSUKUMO99 · DiŹ</title>
-<link rel="preload" as="script" href="page-transition.js?v=20261222d" fetchpriority="high" />
+<link rel="preload" as="script" href="page-transition.js?v=20261222k" fetchpriority="high" />
 <script>
 // Start one silent range request while the page scripts are still downloading.
 if(window===window.top&&!navigator.connection?.saveData&&!/2g/.test(navigator.connection?.effectiveType)){
   window.DiZMusic=new Audio();
   window.DiZMusic.preload="metadata";
-  window.DiZMusic.src="assets/audio/site-bgm.mp3";
+  window.DiZMusic.src="assets/audio/site-bgm.mp3?v=thukumo-original";
 }
 </script>
 <link rel="stylesheet" href="page-transition.css" />
-<link rel="stylesheet" href="design-pages.css?v=20261221c" />
+<link rel="stylesheet" href="design-pages.css?v=20261222g" />
 <style>
 @font-face{font-family:"Oswald";font-weight:300 700;font-display:swap;src:url("assets/fonts/oswald-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+2122;}
 @font-face{font-family:"Oswald";font-weight:300 700;font-display:swap;src:url("assets/fonts/oswald-latin-ext.woff2") format("woff2");unicode-range:U+0100-024F,U+1E00-1EFF,U+2C60-2C7F,U+A720-A7FF;}
@@ -99,8 +99,8 @@ body.menu-open .menu-list li:nth-child(5) a{transition-delay:.40s}
 .foot .cred span{color:var(--pink);font-size:.5rem;letter-spacing:.22em;text-transform:uppercase;margin-right:.7rem;}
 .foot .mk{font-family:var(--mono);font-size:.5rem;letter-spacing:.2em;color:var(--muted);opacity:.6;text-transform:uppercase;text-align:right;}
 </style>
-<link rel="stylesheet" href="site-chrome.css?v=20261222a" />
-<script src="site-language.js?v=20261221b"></script>
+<link rel="stylesheet" href="site-chrome.css?v=20261222g" />
+<script src="site-language.js?v=20261222g"></script>
 </head>
 <body>
 
@@ -143,13 +143,13 @@ body.menu-open .menu-list li:nth-child(5) a{transition-delay:.40s}
 
 
 <footer class="foot">
-  <p class="disc">非官方粉丝同人企划，与任何真实艺人、乐队、场馆或票务平台无关，仅供娱乐。所有场次、地址、座位、票券、商品与支付均为虚构模拟。不收集用户信息，不涉及真实支付。</p>
+  <p class="disc" data-site-copy="disclaimer">非官方粉丝同人企划，与任何真实艺人、乐队、场馆或票务平台无关，仅供娱乐。所有场次、地址、座位、票券、商品与支付均为虚构模拟。不收集用户信息，不涉及真实支付。</p>
   <div class="frow">
     <div class="cred">
       <div><span>Contact</span>xhs@并不知道什么叫做可爱</div>
-      <div><span>网页设计</span>github@lzl2lzl</div>
-      <div><span>主视觉</span>兰澜</div>
-      <div><span>互动音效</span>夏一页</div>
+      <div><span data-site-copy="creditWeb">网页设计</span>github@lzl2lzl</div>
+      <div><span data-site-copy="creditVisual">主视觉</span>兰澜</div>
+      <div><span data-site-copy="creditSound">互动音效</span>夏一页</div>
     </div>
     <div class="mk">UNOFFICIAL FANMADE</div>
   </div>
@@ -157,7 +157,7 @@ body.menu-open .menu-list li:nth-child(5) a{transition-delay:.40s}
 
 <button id="cheer" aria-label="应援挥舞荧光棒"><img id="cheerImg" src="assets/cheer-still.webp" fetchpriority="low" alt="荧光棒" /></button>
 
-<script src="design-pages-20260830e.js?v=20261222b"></script>
+<script src="design-pages-20260830e.js?v=20261222c"></script>
 <script>
 var b=document.body;
 document.getElementById("burger").onclick=function(){b.classList.toggle("menu-open");};
@@ -175,7 +175,7 @@ cheer.addEventListener("pointerdown",function(e){var r=cheer.getBoundingClientRe
 cheer.addEventListener("pointermove",function(e){if(!drag)return;if(Math.abs(e.movementX)+Math.abs(e.movementY)>1)drag.moved=true;var w=cheer.offsetWidth,h=cheer.offsetHeight;var nx=Math.max(4,Math.min(innerWidth-w-4,e.clientX-drag.dx)),ny=Math.max(4,Math.min(innerHeight-h-4,e.clientY-drag.dy));cheer.style.left=nx+"px";cheer.style.top=ny+"px";cheer.style.right="auto";cheer.style.bottom="auto";});
 cheer.addEventListener("pointerup",function(){if(drag&&!drag.moved)wave();drag=null;});
 </script>
-<script src="page-transition.js?v=20261222d"></script>
+<script src="page-transition.js?v=20261222k"></script>
 <script defer src="./cp33-return.js"></script>
 </body>
 </html>

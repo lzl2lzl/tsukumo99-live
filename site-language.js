@@ -6,6 +6,39 @@
   var savedLanguage = readStoredLanguage();
   var current = readUrlLanguage() || savedLanguage || "cn";
   var observer = null;
+  var sharedCopy = {
+    cn: {
+      disclaimer: "非官方粉丝同人企划，与任何真实艺人、乐队、场馆或票务平台无关，仅供娱乐。所有场次、地址、座位、票券、商品与支付均为虚构模拟。不收集用户信息，不涉及真实支付。",
+      creditWeb: "网页设计", creditVisual: "主视觉", creditSound: "互动音效",
+      burger: "菜单", close: "关闭菜单", cheer: "挥舞荧光棒", language: "语言"
+    },
+    jp: {
+      disclaimer: "本サイトは非公式のファン企画であり、実在する出演者、バンド、会場、チケット販売事業者とは関係ありません。公演、住所、座席、チケット、商品、決済はすべて架空のシミュレーションです。個人情報の収集や実際の決済は行いません。",
+      creditWeb: "ウェブデザイン", creditVisual: "メインビジュアル", creditSound: "操作音",
+      burger: "メニュー", close: "メニューを閉じる", cheer: "ペンライトを振る", language: "言語"
+    },
+    en: {
+      disclaimer: "This is an unofficial fan-made project for entertainment only and is not affiliated with any real performers, bands, venues or ticketing platforms. All shows, addresses, seats, tickets, goods and payment flows are fictional simulations. No personal information is collected and no real payment is made.",
+      creditWeb: "Web design", creditVisual: "Key visual", creditSound: "UI sounds",
+      burger: "Menu", close: "Close menu", cheer: "Wave the glow sticks", language: "Language"
+    }
+  };
+
+  function syncSharedCopy() {
+    if (!document.querySelector("[data-site-copy]")) return;
+    var copy = sharedCopy[current];
+    document.querySelectorAll("[data-site-copy]").forEach(function (el) {
+      el.textContent = copy[el.dataset.siteCopy];
+    });
+    ["burger", "close", "cheer"].forEach(function (id) {
+      var button = document.getElementById(id);
+      if (button) button.setAttribute("aria-label", copy[id]);
+    });
+    document.querySelectorAll(".menu-lang, .topbar .lang").forEach(function (group) {
+      group.setAttribute("role", "group");
+      group.setAttribute("aria-label", copy.language);
+    });
+  }
 
   function normalize(value) {
     value = String(value || "").toLowerCase();
@@ -95,12 +128,14 @@
     storeLanguage(lang);
     if (options.updateUrl !== false) updateCurrentUrl(lang);
     sync(document);
+    syncSharedCopy();
     if (options.emit !== false) emitChange(lang);
     return current;
   }
 
   function boot() {
     sync(document);
+    syncSharedCopy();
     if (window.MutationObserver && !observer) {
       observer = new MutationObserver(function (mutations) {
         mutations.forEach(function (mutation) {

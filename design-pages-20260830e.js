@@ -33,6 +33,7 @@
       note:"すべて架空ファン企画の無料コレクションです。実商品・住所収集・決済はありません。" }
   };
 
+  var debutVenue = "ミツハ電工ドーム";
   var NEWS = [
     {id:"news-guide",date:"2026.08.31",cat:"guide",title:{cn:"站内导览",en:"How to use NEWS",jp:"NEWSページのご案内"},body:{
       cn:[
@@ -52,9 +53,9 @@
       ]
     }},
     {date:"2026.08.31",cat:"tour",title:{cn:"东京 · 出道演唱会公告",en:"Tokyo · Debut concert announcement",jp:"東京 · デビューライブのお知らせ"},body:{
-      cn:["2026 年 9 月 9 日，TSUKUMO99 将在东京的东景巨蛋举行出道演唱会。DiŹ 世界巡演从这里启程，下一站是大阪。"],
-      en:["TSUKUMO99 opens the DiŹ World Tour with their debut concert at TOKYQ DOME in Tokyo on September 9, 2026. Next stop, Osaka."],
-      jp:["2026年9月9日、TSUKUMO99 は東京・東亰ドームでデビューライブを開催します。DiŹ ワールドツアーはここから始まり、次は大阪へ。"]
+      cn:["2026 年 9 月 9 日，TSUKUMO99 将在东京的「"+debutVenue+"」举行出道演唱会。DiŹ 世界巡演从这里启程，下一站是大阪。"],
+      en:["TSUKUMO99 opens the DiŹ World Tour with their debut concert at "+debutVenue+" in Tokyo on September 9, 2026. Next stop, Osaka."],
+      jp:["2026年9月9日、TSUKUMO99 は東京・"+debutVenue+"でデビューライブを開催します。DiŹ ワールドツアーはここから始まり、次は大阪へ。"]
     }},
     {id:"guide-ticket-download",date:"2026.07.15",cat:"site",title:{cn:"电子票券下载与浏览器兼容",en:"E-ticket downloads and browser compatibility",jp:"電子チケットの保存とブラウザ互換性"},body:{
       cn:[
