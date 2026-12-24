@@ -53,9 +53,26 @@
       ]
     }},
     {date:"2026.08.31",cat:"tour",title:{cn:"东京 · 出道演唱会公告",en:"Tokyo · Debut concert announcement",jp:"東京 · デビューライブのお知らせ"},body:{
-      cn:["2026 年 9 月 9 日，TSUKUMO99 将在东京的「"+debutVenue+"」举行出道演唱会。DiŹ 世界巡演从这里启程，下一站是大阪。"],
-      en:["TSUKUMO99 opens the DiŹ World Tour with their debut concert at "+debutVenue+" in Tokyo on September 9, 2026. Next stop, Osaka."],
-      jp:["2026年9月9日、TSUKUMO99 は東京・"+debutVenue+"でデビューライブを開催します。DiŹ ワールドツアーはここから始まり、次は大阪へ。"]
+      cn:["2026 年 9 月 9 日，TSUKUMO99 将在东京的「"+debutVenue+"」举行出道演唱会。DiŹ 世界巡演从这里启程！"],
+      en:["TSUKUMO99 will hold their debut concert at "+debutVenue+" in Tokyo on September 9, 2026. The DiŹ World Tour starts here!"],
+      jp:["2026年9月9日、TSUKUMO99 は東京・"+debutVenue+"でデビューライブを開催します。DiŹ ワールドツアーはここから始まります！"]
+    }},
+    {id:"tour-music-release",date:"2026.12.24",cat:"site",title:{cn:"DiŹ 世界巡演首支曲目上线！",en:"The first DiŹ World Tour track is here!",jp:"DiŹ ワールドツアーの第1弾楽曲を公開！"},body:{
+      cn:[
+        "本次巡演的第一首歌由 @夏一页 作曲。本站默认静音，点击右上角的扬声器即可收听。",
+        "点击唱片可暂停音乐，再点一次就能从暂停处继续播放。音乐会自动循环，切换站内页面也能接着听。",
+        "想同时关闭音乐和互动音效，再点一下右上角的扬声器即可。"
+      ],
+      en:[
+        "The first track of the tour, composed by @夏一页, is now available on this site! The site starts muted. Tap the speaker in the top right to listen.",
+        "Tap the record to pause the music, then tap it again to pick up where you left off. The track loops and keeps playing as you browse the site.",
+        "Tap the speaker again to mute both the music and the sound effects."
+      ],
+      jp:[
+        "ツアー第1弾の楽曲は @夏一页 さんが作曲を担当しました。サイトを開いたときはミュートになっています。右上のスピーカーをタップすると再生が始まります。",
+        "レコードをタップすると一時停止し、もう一度タップすると続きから再生できます。楽曲はループ再生され、サイト内でページを移動しても途切れません。",
+        "音楽と効果音を両方オフにするには、右上のスピーカーをもう一度タップしてください。"
+      ]
     }},
     {id:"guide-ticket-download",date:"2026.07.15",cat:"site",title:{cn:"电子票券下载与浏览器兼容",en:"E-ticket downloads and browser compatibility",jp:"電子チケットの保存とブラウザ互換性"},body:{
       cn:[
@@ -185,15 +202,15 @@
     }},
     {id:"notice-collaboration",date:"2026.07.08",cat:"notice",title:{cn:"共创与署名",en:"Collaboration notice",jp:"共同制作について"},body:{
       cn:[
-        "本站主视觉图由@兰澜提供，LIVE游戏的互动音效由@夏一页提供。",
+        "本站主视觉图由@兰澜提供。音乐与音效均由@夏一页提供。",
         "如希望参与共创、引用本站内容、申请授权，或补充、更正署名，请联系小红书@并不知道什么叫做可爱；提交素材前请确认自己拥有相应权利，并说明可使用范围与署名方式。"
       ],
       en:[
-        "The site's key visual was provided by @兰澜, and the interactive sound effects for the LIVE game were provided by @夏一页.",
+        "@兰澜 provided the site's key visual. @夏一页 provided all music and sound effects used on the site.",
         "To contribute, quote site content, request permission, or add or correct a credit, contact Xiaohongshu @并不知道什么叫做可爱. Before submitting material, confirm that you hold the necessary rights and state the permitted scope of use and preferred credit."
       ],
       jp:[
-        "本サイトのメインビジュアルは @兰澜、LIVEゲームのインタラクティブ音響素材は @夏一页 より提供されています。",
+        "メインビジュアルは @兰澜 さんに、サイト内のすべての音楽と効果音は @夏一页 さんにご提供いただきました。",
         "共同制作への参加、内容の引用、利用許諾、クレジットの追加・訂正をご希望の場合は、小紅書 @并不知道什么叫做可爱 までご連絡ください。素材を提供する際は、必要な権利を保有していることを確認し、利用範囲と希望する表記をお知らせください。"
       ]
     }},

@@ -523,22 +523,54 @@
     render();
   })();
 
+  // Load wave frames offscreen. A slow or failed request must never replace
+  // the last good pose, even on a returning visit without the intro preload.
+  var cheerFrames={};
+  function getCheerFrame(n){
+    if(!cheerFrames[n]){
+      var img=new Image();
+      img.alt="";
+      img.fetchPriority="low";
+      img.onerror=function(){
+        if(img.src.endsWith(".webp"))img.src="assets/cheer-frame-"+n+".png";
+        else delete cheerFrames[n];
+      };
+      img.src="assets/cheer-frame-"+n+".webp";
+      cheerFrames[n]=img;
+    }
+    return cheerFrames[n];
+  }
+
   // Utsugi plays three quiet taps, then one louder tap.
   (function initCheerSounds(){
     var cheer=document.getElementById("cheer");
-    var originalWave=window.wave;
-    if(!cheer||typeof originalWave!=="function")return;
+    var still=document.getElementById("cheerImg");
+    if(!cheer||!still)return;
 
     var cheerLayers=["bubble","bubble","bubble","core"];
     var soundStep=0;
     var lastTap=0;
     var resetTimer=0;
 
-    // Keep one visual-only entry point for first-visit discovery. Manual taps
-    // still use window.wave below, which adds sound to this exact animation.
-    window.__tsukumoWaveCheerVisual=function(){
-      return originalWave.apply(this,arguments);
-    };
+    function waveVisual(){
+      if(cheer.classList.contains("waving")||!still.naturalWidth)return;
+      var frames=[0,1,2,3,3,5,6].map(function(n){return n?getCheerFrame(n):still;});
+      var tick=0;
+      cheer.classList.add("waving");
+      var timer=setInterval(function(){
+        var frame=frames[tick++%frames.length];
+        if(tick===frames.length*2){
+          clearInterval(timer);
+          frame=still;
+          cheer.classList.remove("waving");
+        }
+        var current=cheer.querySelector("img");
+        if(frame!==current&&frame.complete&&frame.naturalWidth){
+          cheer.replaceChild(frame,current);
+        }
+      },80);
+    }
+    window.__tsukumoWaveCheerVisual=waveVisual;
 
     function playCheerSound(){
       if(player.muted)return;
@@ -560,12 +592,11 @@
       // browsers throw while a WAV element is still loading, so animate first
       // and isolate every audio failure from the interaction.
       var wasWaving=cheer.classList.contains("waving");
-      var result=originalWave.apply(this,arguments);
+      waveVisual();
       if(!wasWaving&&!reduce&&player.lights.classList.contains("on")){
         player.lights.classList.add("cheering");
       }
       playCheerSound();
-      return result;
     };
 
     // Native buttons emit a detail=0 click for keyboard and assistive-tech
@@ -575,9 +606,7 @@
     });
   })();
 
-  // Own the helper's pointer gesture in one shared implementation. The older
-  // page-local handlers treated a 1px touch wobble as a drag, which made taps
-  // unreliable on phones. Capture-phase listeners supersede those handlers.
+  // Allow a little touch wobble before treating a tap as a drag.
   (function initCheerPointerGesture(){
     var cheer=document.getElementById("cheer");
     if(!cheer||cheer.dataset.pointerGesture==="3")return;
@@ -598,7 +627,6 @@
       [[.21,.55],[.27,.53],[.32,.54],[.37,.56],[.82,.51]]
     ];
     var colors=["#85f2ff","#ff335e","#fff2ff","#ff9d90","#cf7aff"];
-    var image=cheer.querySelector("img");
     var exposure=null;
     var historyPoints=[];
     var exposureUntil=0;
@@ -616,7 +644,7 @@
 
     function drawExposure(now){
       var rect=cheer.getBoundingClientRect();
-      var frame=/cheer-frame-([0-6])/.exec(image.src);
+      var frame=/cheer-frame-([0-6])/.exec(cheer.querySelector("img").src);
       var pose=poses[frame?Number(frame[1]):0];
       if(now<exposureUntil)historyPoints.unshift({x:rect.left,y:rect.top,time:now,pose:pose});
       while(historyPoints.length&&now-historyPoints[historyPoints.length-1].time>=exposureTime)historyPoints.pop();
@@ -759,10 +787,28 @@
   // One visit clock belongs to the persistent player, not to each cached section.
   (function initCheerDiscovery(){
     var cheer=document.getElementById("cheer");
-    if(!cheer)return;
+    var still=document.getElementById("cheerImg");
+    if(!cheer||!still)return;
     function sync(){
-      cheer.classList.toggle("cheer-ready",!!player.cheerReady);
+      cheer.hidden=!(player.cheerReady&&still.complete&&still.naturalWidth);
+      cheer.classList.toggle("cheer-ready",!cheer.hidden);
     }
+    // A failed cached image is also "complete" and may have fired error
+    // before this script ran. Try the PNG, then one delayed retry.
+    var attempts=0;
+    function recover(){
+      sync();
+      if(attempts===0){
+        attempts++;
+        still.src="assets/cheer-still.png";
+      }else if(attempts===1){
+        attempts++;
+        setTimeout(function(){still.src="assets/cheer-still.webp?retry=1";},2500);
+      }
+    }
+    still.addEventListener("load",sync);
+    still.addEventListener("error",recover);
+    if(still.complete&&!still.naturalWidth)recover();
     window.addEventListener("dizsectionshow",sync);
     if(embedded){sync();return;}
 
@@ -783,9 +829,7 @@
       var images=[];
       for(var n of [1,2,3,5,6]){
         while(document.hidden||player.isLoading())await wait(600);
-        var img=new Image();
-        img.fetchPriority="low";
-        img.src="assets/cheer-frame-"+n+".webp";
+        var img=getCheerFrame(n);
         await img.decode();
         images.push(img);
       }
@@ -801,12 +845,14 @@
       var page=view.document;
       var actor=page.getElementById("cheer");
       if(!actor||document.documentElement.hasAttribute("aria-busy")||
-         page.body.matches(".menu-open")||page.querySelector(".payment-confirm-dialog[open]")||
-         !actor.querySelector("img").complete){
+         page.body.matches(".menu-open")||page.querySelector(".payment-confirm-dialog[open]")){
         setTimeout(enter,400,images);
         return;
       }
       player.cheerReady=true;
+      var pose=actor.querySelector("img");
+      if(!pose.complete||!pose.naturalWidth)return;
+      actor.hidden=false;
       actor.classList.add("cheer-ready");
       if(!images||!actor.animate||!view.__tsukumoWaveCheerVisual)return;
 

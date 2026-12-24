@@ -26,10 +26,12 @@
     price:199,
     cat:{cn:"音响装置 · SPEAKER",jp:"オーディオ · スピーカー",en:"AUDIO · SPEAKER"},
     title:{cn:"月云鸟牌音响",jp:"月雲鳥印のスピーカー",en:"TSUKUMO BIRD SPEAKER"},
-    sub:{cn:"巡演的下一站，你的房间。",jp:"ツアーの次の会場は、あなたの部屋。",en:"Next stop on the tour: your room."},
-    desc:{cn:"吉他先响，鼓点跟上，铜管一齐吹响。散场以后，把月云鸟牌音响带回家，想听几次安可都行。",
-          jp:"ギターにドラムが続き、ブラスが一斉に鳴り出す。終演後は月雲鳥印のスピーカーで、何度でもアンコールを。",
-          en:"The guitar leads, the drums kick in, and the brass comes roaring through. Take the Tsukumo Bird speaker home for as many encores as you like."},
+    sub:{cn:"哈哈！发出噪音~乐队游戏 ~",
+         jp:"ハハッ！音を鳴らせ〜！バンドごっこだ〜！",
+         en:"Ha ha! Make some noise! Let’s play band!"},
+    desc:{cn:"内置吉他、架子鼓、键盘和贝斯四种音色，播放月光一郎的歌曲，即可自动演奏。",
+          jp:"ギター、ドラム、キーボード、ベースの4種類の音色を搭載。月光一郎の楽曲を再生すると、自動で演奏が始まります。",
+          en:"Includes four instrument sounds for guitar, drums, keyboards and bass. Play a song by 月光一郎 and the speaker automatically plays along."},
     format:{cn:"月云鸟牌扬声器 × 1",jp:"月雲鳥印スピーカー × 1台",en:"1 × Tsukumo Bird speaker"}
   };
   var PRODUCTS=Object.create(null);
